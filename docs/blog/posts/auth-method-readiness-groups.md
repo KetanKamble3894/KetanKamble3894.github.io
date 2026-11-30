@@ -1,5 +1,5 @@
 ---
-title: "Entra SMS/voice MFA retirement: find phone-only users"
+title: "Entra SMS MFA retirement: phone-only users"
 description: "Microsoft-provided SMS and voice MFA retires 1 Feb 2027 (MC1426371). This runbook finds phone-only Entra users and groups them by passkey readiness."
 date:
   created: 2026-10-22
@@ -24,7 +24,7 @@ tags:
 
 ![Cover: Microsoft retiring its own SMS and voice delivery and defaulting to passkeys, and a runbook, read-only by default, that sorts every Entra user into method-strength groups so the telephony-only list is ready to act on](../../assets/img/banners/auth-method-readiness-groups.webp){ .post-cover width="1200" height="630" fetchpriority=high }
 
-Microsoft has put dates on retiring its own SMS and voice delivery for MFA, and the first question that comes up is who is still on a phone code. Microsoft's analyzer tells you if the tenant is in scope, this runbook tells you who, and keeps those people in Entra groups you can use for a registration campaign and for system-preferred authentication.
+Microsoft stops delivering SMS and voice MFA codes itself on 1 February 2027, and on 1 July 2027 for Global Administrators and external users. After that, phone codes only keep working if you set up a telephony provider, from the Microsoft Security Store or your own. The first question that comes up is who's still on a phone code. Microsoft's analyzer tells you if the tenant is in scope, this runbook tells you who, and keeps those people in Entra groups you can use for a registration campaign and for system-preferred authentication.
 
 <!-- more -->
 
@@ -39,7 +39,7 @@ Microsoft has put dates on retiring its own SMS and voice delivery for MFA, and 
 
 Passkeys became the default on 1 September 2026. Microsoft stops delivering SMS and voice codes itself on 1 February 2027, and Global Administrators and external users follow on 1 July 2027 ([MC1426371](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement), [FAQ](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement-faq)). Internal guests stay on the February date with members, so the runbook keeps them in scope. The SMS and voice methods themselves aren't being removed, only Microsoft's delivery service for them. They keep working if you configure your own telephony provider through the Microsoft Security Store, which opens on 30 October 2026, and if you don't, anyone whose only method is a phone number loses their way in.
 
-Microsoft's [entra-sms-voice-usage-analyzer](https://github.com/microsoft/entra-sms-voice-usage-analyzer) gives you a yes or no for the tenant. To act on it you need the people, so for every active user we take their strongest registered method and put them in one of four buckets:
+Microsoft's [entra-sms-voice-usage-analyzer](https://github.com/microsoft/entra-sms-voice-usage-analyzer) gives you a yes or no for the tenant. To act on it you need the people, so for every active user the runbook takes their strongest registered method and puts them in one of four buckets:
 
 - phishing-resistant: a passkey (device-bound or synced), FIDO2 key, Windows Hello for Business or platform credential
 - strong: Authenticator push or passwordless, a one-time passcode, or third-party MFA like Duo
@@ -48,7 +48,7 @@ Microsoft's [entra-sms-voice-usage-analyzer](https://github.com/microsoft/entra-
 
 ## Why a dynamic group can't do this
 
-A dynamic membership rule only sees attributes on the user object, and registered methods come from a separate report, so there's no rule for "strongest method is a phone number". We hit the same gap with [app-based Entra groups](app-based-entra-groups.md). The answer is assigned groups you create once by hand, with the runbook keeping their membership in sync, which is the operational-groups idea. It only adds and removes members, it never creates, renames or deletes a group.
+A dynamic membership rule only sees attributes on the user object, and registered methods come from a separate report, so there's no rule for "strongest method is a phone number". I hit the same gap with [app-based Entra groups](app-based-entra-groups.md). The answer is assigned groups you create once by hand, with the runbook keeping their membership in sync, which is the operational-groups idea. It only adds and removes members, it never creates, renames or deletes a group.
 
 ## Permissions
 
@@ -123,7 +123,7 @@ Here that's 408 real people on phone codes once the 22 non-human accounts are ta
 --8<-- "assets/diagrams/auth-method-readiness-groups-use.svg"
 </div>
 
-We use the groups in two places in the authentication methods policy. The telephony-only group is the include target of the registration campaign, so everyone in it gets nudged at sign-in to set up a passkey or Microsoft Authenticator, and with limited snoozes on they can skip it three times before they have to register. A campaign targets one method at a time, passkey or Microsoft Authenticator, so pick the one you want this group to land on. The phishing-resistant and strong groups are nested inside one parent, System Preferred MFA Users (CG), because system-preferred authentication takes only one include group, and pointing it at the parent means people who already have something stronger than a phone get asked for that instead of a code.
+I use the groups in two places in the authentication methods policy. The telephony-only group is the include target of the registration campaign, so everyone in it gets nudged at sign-in to set up a passkey or Microsoft Authenticator, and with limited snoozes on they can skip it three times before they have to register. A campaign targets one method at a time, passkey or Microsoft Authenticator, so pick the one you want this group to land on. The phishing-resistant and strong groups are nested inside one parent, System Preferred MFA Users (CG), because system-preferred authentication takes only one include group, and pointing it at the parent means people who already have something stronger than a phone get asked for that instead of a code.
 
 A registration campaign only asks people to register, it doesn't stop anyone signing in with SMS or voice. Once the telephony-only group is close to empty, enforce it with Conditional Access, using an authentication strength or phishing-resistant MFA for the apps that matter, and exclude your break-glass accounts and test them before you switch it on.
 
