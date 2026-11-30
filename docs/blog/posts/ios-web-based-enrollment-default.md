@@ -43,7 +43,7 @@ From early 2027, web-based enrollment is the default when you create a new iOS/i
 
 Company Portal stays. It's still there after enrollment and you can keep deploying it as a required or available app.
 
-Safari is the only supported browser for this kind of enrollment, Learn says it's needed to download the management profile and finish enrolling. The flow also still goes through the Company Portal website, so users don't need the app but the website is still part of it.
+Safari is the only supported browser for this kind of enrollment, Learn says it's needed to download the management profile and finish enrolling. The flow still goes through the Company Portal website, at `https://portal.manage.microsoft.com/enrollment/webenrollment/ios`, so users don't need the Company Portal app but the website is still part of it.
 
 ## Who will notice
 
@@ -134,6 +134,9 @@ From early 2027, for new iOS/iPadOS enrollment profiles (MC1476216). Existing pr
 **Which iOS versions support web-based device enrollment?**
 iOS/iPadOS 15 or later. Devices on 14.9 or earlier that get a web-based profile are enrolled with app-based device enrollment, which needs the Company Portal app.
 
+**What is the iOS web enrollment URL?**
+It's https://portal.manage.microsoft.com/enrollment/webenrollment/ios. Users open it in Safari, the only supported browser for this enrollment, on iOS/iPadOS 15 or later.
+
 ## Sources
 
 - [Use web-based device enrollment for BYOD enrollment on iOS/iPadOS](https://techcommunity.microsoft.com/blog/intunecustomersuccess/use-web-based-device-enrollment-for-byod-enrollment-on-iosipados/4576027), Rishita Sarin, Intune Customer Success blog, 23 November 2026
@@ -155,7 +158,8 @@ iOS/iPadOS 15 or later. Devices on 14.9 or earlier that get a web-based profile 
   "mainEntity": [
     {"@type": "Question", "name": "Is Company Portal being deprecated on iOS/iPadOS?", "acceptedAnswer": {"@type": "Answer", "text": "No, it stays. You just don't start web-based enrollment from it, and you can still deploy it as a required or available app."}},
     {"@type": "Question", "name": "When does web-based enrollment become the default in Intune?", "acceptedAnswer": {"@type": "Answer", "text": "From early 2027, for new iOS/iPadOS enrollment profiles (MC1476216). Existing profiles aren't affected. The updated web-based experience comes first, in late January 2027 (MC1565959)."}},
-    {"@type": "Question", "name": "Which iOS versions support web-based device enrollment?", "acceptedAnswer": {"@type": "Answer", "text": "iOS/iPadOS 15 or later. Devices on 14.9 or earlier that get a web-based profile are enrolled with app-based device enrollment, which needs the Company Portal app."}}
+    {"@type": "Question", "name": "Which iOS versions support web-based device enrollment?", "acceptedAnswer": {"@type": "Answer", "text": "iOS/iPadOS 15 or later. Devices on 14.9 or earlier that get a web-based profile are enrolled with app-based device enrollment, which needs the Company Portal app."}},
+    {"@type": "Question", "name": "What is the iOS web enrollment URL?", "acceptedAnswer": {"@type": "Answer", "text": "It's https://portal.manage.microsoft.com/enrollment/webenrollment/ios. Users open it in Safari, the only supported browser for this enrollment, on iOS/iPadOS 15 or later."}}
   ]
 }
 </script>
