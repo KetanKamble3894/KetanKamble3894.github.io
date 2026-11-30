@@ -1,5 +1,5 @@
 ---
-title: "Intune policy assignments: map every target"
+title: "Intune policy assignments at scale: map every target"
 slug: every-policy-every-target-the-assignment-map-intune-wont-draw-for-you
 description: "Map Intune policies and profiles to every group they target, with dynamic rules and assignments to deleted groups, in one read-only Power BI report."
 date: 2026-05-25
