@@ -1,0 +1,131 @@
+---
+title: "Intune DDM: Available apps in Company Portal"
+description: "Intune DDM apps can now be assigned as Available, and the iOS/iPadOS Company Portal lists those VPP and LOB apps. What to check first, plus a read-only script."
+date: 2026-12-01
+slug: intune-company-portal-ddm-available-apps-ios
+draft: false
+comments: true
+categories:
+  - Intune
+tags:
+  - Intune
+  - iOS
+  - Microsoft Graph
+  - PowerShell
+---
+
+# Intune can now offer DDM apps as Available in the iOS Company Portal
+
+![Available DDM apps now show in the iOS Company Portal for VPP and LOB apps, as long as Company Portal is on DDM as well](../../assets/img/banners/company-portal-ddm-available-apps.webp){ .post-cover width="1200" height="630" fetchpriority=high }
+
+Intune now lets you assign iPhone and iPad apps managed through declarative device management (DDM) as Available, so users can install them from Company Portal themselves. It covers volume-purchased (VPP) and line-of-business (LOB) apps, but Company Portal won't show Available DDM assignments unless it's DDM-managed too.
+
+Until Intune's what's new for the week of 30 November 2026, a VPP app set to DDM could only be Required or Uninstall, and users had nothing to pick from. I'd check how Company Portal is deployed first. The script further down finds it for you, along with every VPP and LOB app and how it's assigned.
+
+<!-- more -->
+
+<div class="hook-embed" markdown="0">
+<iframe scrolling="no" src="/assets/hooks/company-portal-ddm-available-apps.html" title="Before: DDM VPP apps could only be Required or Uninstall, so none showed in the Company Portal Apps tab. Now Available VPP and LOB apps on DDM show up there, if Company Portal is DDM-managed too" loading="lazy" style="display:block;width:100%;aspect-ratio:1200/470;border:0;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)"></iframe>
+</div>
+
+## What changed for Available DDM apps
+
+Set a VPP or LOB app to DDM, assign it as Available to a user group, and it now shows in the Apps tab of Company Portal on enrolled iPhones and iPads, where users can choose and install it.
+
+Heads up, the VPP page on Learn still says DDM apps can't be Available. It was last updated before this change.
+
+## Who it affects
+
+You'll care about this if you manage enrolled iPhones and iPads with Intune and already use DDM for apps, or were waiting for Available support before trying it. If you're also planning for [web-based enrollment becoming the iOS default](ios-web-based-enrollment-default.md) in early 2027, that one moves the start of enrollment away from the Company Portal app. I'd plan both together.
+
+You pick MDM or DDM on the VPP token and on each LOB app's information page, and both default to MDM. Available VPP assignments only go to user groups, which means you'll be rolling this out by user, not by device.
+
+## Before you move any apps
+
+1. Find out how Company Portal is deployed. Is it a VPP app, and if so, on which token and with user or device licensing? Device-licensed VPP apps only install and update through MDM, and I haven't seen Microsoft say how that plays with Available DDM installs. Sort out licensing for Company Portal and the apps you're moving before anything else.
+2. Count the iPhones and iPads below iOS/iPadOS 18. DDM app management needs 18 or later, so those devices keep their MDM apps.
+3. Make a list of what has to stay on MDM regardless: any app with an app configuration policy, and LOB apps integrated with the Intune App SDK.
+4. Decide on the token. Microsoft recommends a separate token in Apple Business just for DDM apps. Re-upload a token that already has Available assignments and you lose them.
+
+Once a LOB app is on DDM you can't switch it back to MDM (it's in the Graph beta docs). Try it on a throwaway test app and a pilot user group before anything people rely on.
+
+## A script to list your iOS apps and how they're assigned
+
+You get every iOS/iPadOS VPP and LOB app with its bundle ID and how many Available and Required assignments it has. LOB apps also show their delivery type, and anything named Company Portal is flagged. It's read-only and asks for `DeviceManagementApps.Read.All`.
+
+```powershell
+# Uses the Graph beta mobileApps endpoint. Needs Microsoft.Graph.Authentication.
+Connect-MgGraph -Scopes 'DeviceManagementApps.Read.All' -NoWelcome
+
+$base = 'https://graph.microsoft.com/beta/deviceAppManagement/mobileApps'
+$uri  = $base
+$apps = @()
+do {
+    $page  = Invoke-MgGraphRequest -Method GET -Uri $uri
+    $apps += $page.value
+    $uri   = $page.'@odata.nextLink'
+} while ($uri)
+
+$ios = $apps | Where-Object { $_.'@odata.type' -in '#microsoft.graph.iosVppApp', '#microsoft.graph.iosLobApp' }
+
+$report = foreach ($app in $ios) {
+    $assigned = @((Invoke-MgGraphRequest -Method GET -Uri "$base/$($app.id)/assignments").value)
+    $type     = $app.'@odata.type' -replace '#microsoft.graph.', ''
+    [pscustomobject]@{
+        Name          = $app.displayName
+        BundleId      = $app.bundleId
+        Type          = $type
+        # LOB apps (beta): default, mobileDeviceManagement or declarativeDeviceManagement.
+        Delivery      = if ($type -eq 'iosLobApp') { $app.appleDeviceAppDeliveryProtocolType } else { 'see VPP token' }
+        Available     = @($assigned | Where-Object { $_.intent -eq 'available' }).Count
+        Required      = @($assigned | Where-Object { $_.intent -eq 'required' }).Count
+        CompanyPortal = $app.displayName -like '*Company Portal*'
+    }
+}
+
+$report | Sort-Object Name | Format-Table -AutoSize
+```
+
+I couldn't find a Graph property that shows MDM or DDM for VPP apps or tokens, so for VPP apps you'll have to look at the token in the admin center, which is where the management type is set. If your Company Portal app has a different display name, look for it by bundle ID in the output.
+
+## Questions people ask
+
+**Can DDM-managed apps be assigned as Available in Intune?**
+Yes, for iOS/iPadOS VPP and LOB apps, according to Intune's what's new for the week of 30 November 2026. You assign them to user groups and users install them from the Apps tab.
+
+**Why don't Available DDM apps show in Company Portal?**
+Company Portal itself has to be configured as a DDM-managed app. Until it is, it doesn't list Available DDM assignments.
+
+**Which iOS versions support DDM app management in Intune?**
+iOS/iPadOS 18 and later. Older devices stay on MDM.
+
+**Should I use a new VPP token for DDM apps?**
+Microsoft's advice is a separate token in Apple Business just for DDM apps. Re-uploading a token that already has Available assignments loses those assignments.
+
+**Can I change an iOS LOB app from DDM back to MDM?**
+No. The Graph beta docs say that once a LOB app is set to DDM, it can't be changed back to MDM.
+
+## Sources
+
+- [What's new in Microsoft Intune](https://learn.microsoft.com/en-us/intune/whats-new/), week of 30 November 2026, "Install available declarative VPP and LOB apps in Company Portal", Microsoft Learn
+- [Manage Apple volume-purchased apps](https://learn.microsoft.com/en-us/intune/app-management/deployment/manage-vpp-apple), Microsoft Learn
+- [Add an iOS/iPadOS line-of-business app](https://learn.microsoft.com/en-us/intune/app-management/deployment/add-lob-ios), Microsoft Learn
+- [iosLobApp resource type (beta)](https://learn.microsoft.com/en-us/graph/api/resources/intune-apps-ioslobapp?view=graph-rest-beta), Microsoft Graph
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Can DDM-managed apps be assigned as Available in Intune?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, for iOS/iPadOS VPP and LOB apps, according to Intune's what's new for the week of 30 November 2026. You assign them to user groups and users install them from the Apps tab."}},
+    {"@type": "Question", "name": "Why don't Available DDM apps show in Company Portal?", "acceptedAnswer": {"@type": "Answer", "text": "Company Portal itself has to be configured as a DDM-managed app. Until it is, it doesn't list Available DDM assignments."}},
+    {"@type": "Question", "name": "Which iOS versions support DDM app management in Intune?", "acceptedAnswer": {"@type": "Answer", "text": "iOS/iPadOS 18 and later. Older devices stay on MDM."}},
+    {"@type": "Question", "name": "Should I use a new VPP token for DDM apps?", "acceptedAnswer": {"@type": "Answer", "text": "Microsoft's advice is a separate token in Apple Business just for DDM apps. Re-uploading a token that already has Available assignments loses those assignments."}},
+    {"@type": "Question", "name": "Can I change an iOS LOB app from DDM back to MDM?", "acceptedAnswer": {"@type": "Answer", "text": "No. The Graph beta docs say that once a LOB app is set to DDM, it can't be changed back to MDM."}}
+  ]
+}
+</script>
+
+---
+
+*Personal write-up. The script calls Graph beta, so run it in a lab tenant first. Written from what Microsoft had published by 1 December 2026. Independent content, not affiliated with, sponsored by, or endorsed by Microsoft or Apple. Microsoft, Intune and Microsoft Graph are trademarks of the Microsoft group of companies, and Apple, Apple Business, iPhone, iPad, iOS and iPadOS are trademarks of Apple Inc.*
