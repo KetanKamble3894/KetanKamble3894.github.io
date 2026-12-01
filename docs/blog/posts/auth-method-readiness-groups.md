@@ -29,7 +29,7 @@ Microsoft stops delivering SMS and voice MFA codes itself on 1 February 2027, an
 <!-- more -->
 
 <div class="hook-embed" markdown="0">
-<iframe scrolling="no" src="/assets/hooks/auth-method-readiness-groups.html" title="Before and after: authentication method registration data sitting flat, then sorted into live Entra groups per method strength, with the telephony-only group ready to target before Microsoft-provided SMS and voice retire" loading="lazy" style="display:block;width:100%;aspect-ratio:1200/470;border:0;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)">Before and after: a flat authentication-method registration report sorted into Entra readiness groups, with the telephony-only group as the migration list.</iframe>
+<iframe scrolling="no" src="/assets/hooks/auth-method-readiness-groups.html" title="Animation: from 1 February 2027 (1 July 2027 for Global Administrators and external users) a user with a passkey or Authenticator still signs in, while a user on SMS only with no telephony provider gets no code and is in the telephony-only group" loading="lazy" style="display:block;width:100%;aspect-ratio:1200/470;border:0;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)">Animation: from 1 February 2027 (1 July 2027 for Global Administrators and external users) a user with a passkey or Authenticator still signs in, while a user on SMS only with no telephony provider gets no code and is in the telephony-only group.</iframe>
 </div>
 
 !!! success "The payoff"

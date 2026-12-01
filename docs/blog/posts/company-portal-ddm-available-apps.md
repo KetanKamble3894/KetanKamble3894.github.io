@@ -25,7 +25,7 @@ Until Intune's what's new for the week of 30 November 2026, a VPP app set to DDM
 <!-- more -->
 
 <div class="hook-embed" markdown="0">
-<iframe scrolling="no" src="/assets/hooks/company-portal-ddm-available-apps.html" title="Before: DDM VPP apps could only be Required or Uninstall, so none showed in the Company Portal Apps tab. Now Available VPP and LOB apps on DDM show up there, if Company Portal is DDM-managed too" loading="lazy" style="display:block;width:100%;aspect-ratio:1200/470;border:0;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)"></iframe>
+<iframe scrolling="no" src="/assets/hooks/company-portal-ddm-available-apps.html" title="Animation: an Available DDM app reaches the Apps tab when Company Portal is on DDM, and stops as not listed when Company Portal is still an MDM app" loading="lazy" style="display:block;width:100%;aspect-ratio:1200/470;border:0;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)"></iframe>
 </div>
 
 ## What changed for Available DDM apps

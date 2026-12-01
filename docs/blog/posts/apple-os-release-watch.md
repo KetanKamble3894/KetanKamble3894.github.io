@@ -28,7 +28,7 @@ Then Apple changed how it numbers things. iOS 18 didn't become iOS 19, it jumped
 <!-- more -->
 
 <div class="hook-embed" markdown="0">
-<iframe scrolling="no" src="/assets/hooks/apple-os-release-watch.html" title="Before and after: a new major Apple OS ships and the n-1 compliance floor silently falls behind; a read-only watcher catches the release overnight and emails a human the next morning to raise the Intune minimum" loading="lazy" style="display:block;width:100%;aspect-ratio:1200/470;border:0;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)"></iframe>
+<iframe scrolling="no" src="/assets/hooks/apple-os-release-watch.html" title="Animation: working out the n-1 iOS floor when iOS 26 shipped, 26 minus 1 gives iOS 25, which never shipped, while reading the previous major from the feed gives 18.0, emailed to the service desk for a human to update Intune" loading="lazy" style="display:block;width:100%;aspect-ratio:1200/470;border:0;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)"></iframe>
 </div>
 
 !!! success "The payoff"

@@ -26,7 +26,7 @@ Microsoft announced it on the Intune Customer Success blog on 23 November 2026, 
 <!-- more -->
 
 <div class="hook-embed" markdown="0">
-<iframe scrolling="no" src="/assets/hooks/ios-web-based-enrollment-default.html" title="Today a personal iPhone enrollment starts in the Company Portal app. From early 2027, new iOS/iPadOS enrollment profiles default to web-based enrollment, started from Teams, Outlook or Safari with the aim of one sign-in prompt, and existing profiles stay as they are" loading="lazy" style="display:block;width:100%;aspect-ratio:1200/470;border:0;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)"></iframe>
+<iframe scrolling="no" src="/assets/hooks/ios-web-based-enrollment-default.html" title="Animation: a new iOS/iPadOS enrollment profile defaults to web-based enrollment, an iPhone on iOS 17 enrolls in Safari, and an iPhone on iOS 14 gets app-based enrollment with the Company Portal app instead" loading="lazy" style="display:block;width:100%;aspect-ratio:1200/470;border:0;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)"></iframe>
 </div>
 
 ## The new flow first, then the new default

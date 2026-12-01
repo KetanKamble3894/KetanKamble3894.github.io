@@ -25,7 +25,7 @@ Someone asks which policies hit a particular dynamic group, or whether anything 
 <!-- more -->
 
 <div class="hook-embed" markdown="0">
-<iframe scrolling="no" src="/assets/hooks/policy-assignments.html" title="Animated: invisible policy wiring versus every target mapped" loading="lazy" style="display:block;width:100%;aspect-ratio:1200/470;border:0;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)"></iframe>
+<iframe scrolling="no" src="/assets/hooks/policy-assignments.html" title="Animation: a read-only collector resolves every policy target, a policy aimed at a dynamic group lands in the Power BI table with its rule, and one aimed at a group that no longer exists is still listed, flagged as deleted or missing" loading="lazy" style="display:block;width:100%;aspect-ratio:1200/470;border:0;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)"></iframe>
 </div>
 
 !!! success "The payoff"
@@ -42,9 +42,9 @@ Someone asks which policies hit a particular dynamic group, or whether anything 
 
 ## What's different about this report
 
-One row per **policy and target pair**, with the policy type, whether it's an **Include or Exclude** assignment (the assignment *mode*, not to be confused with app "intent"), the target type (group / All Devices / All Users), whether the group is **dynamic**, and the group's **status** (Active / missing / deleted). That's the coverage-and-gaps view the console can't assemble.
+One row per **policy and target pair**, with the policy type, whether it's an **Include or Exclude** assignment (the assignment *mode*, not to be confused with app "intent"), the target type (group / All Devices / All Users), whether the group is **dynamic**, and the group's **status** (`Active` or `DeletedOrMissing`). That's the coverage-and-gaps view the console can't assemble.
 
-For example, a single row might read **Win-Compliance-Baseline | Exclude | Sales-Dynamic (dynamic) | Active**, which tells you at a glance that your compliance baseline is *excluding* a live dynamic group. Another might read **BitLocker-Config | Include | (deleted group) | missing**, an assignment that points at nothing. Neither is visible from any single policy blade.
+For example, a single row might read **Win-Compliance-Baseline | Exclude | Sales-Dynamic (dynamic) | Active**, which tells you at a glance that your compliance baseline is *excluding* a live dynamic group. Another might read **BitLocker-Config | Include | (the group's ID) | DeletedOrMissing**, an assignment that points at nothing. Neither is visible from any single policy blade.
 
 ## How it works: a read-only collector
 
@@ -82,7 +82,7 @@ There are no secrets or app registrations, and nothing here can change your tena
 
 - **Exclude assignments matter as much as includes.** An Exclude on a big group can silently gut a policy's reach, so slice on the Include / Exclude mode to catch it.
 - **"All Devices" is not a group.** It targets everything with no membership rule; treat it as its own target type, not a group lookup.
-- **A missing target is a finding.** `(deleted group)` in the status column is an assignment doing nothing. Clean it up.
+- **A missing target is a finding.** `DeletedOrMissing` in the status column is an assignment doing nothing. Clean it up.
 
 ## Reproduce it yourself
 
@@ -93,7 +93,7 @@ fictional `PolicyAssignments.csv` so you can build and demo the whole report bef
 
 **Does it change any assignments?** No, it only reads policies, assignments and group metadata (`.Read.All`) and writes a CSV.
 
-**How do I find Intune assignments pointing at deleted groups?** Look for `(deleted group)` in the status column. That's an assignment whose target group was deleted later. It does nothing, and the portal won't show it to you.
+**How do I find Intune assignments pointing at deleted groups?** Look for `DeletedOrMissing` in the status column. Usually the target group was deleted later, but a group the collector couldn't read lands there too, so check the run's warnings. If the group really is gone, the assignment targets nobody and the portal doesn't show it.
 
 **Does it resolve dynamic group rules?** Yes, it pulls each group's dynamic membership rule and status, so you can see what actually decides membership.
 
@@ -122,7 +122,7 @@ fictional `PolicyAssignments.csv` so you can build and demo the whole report bef
       "name": "How do I find Intune assignments pointing at deleted groups?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Look for (deleted group) in the status column. That's an assignment whose target group was deleted later. It does nothing, and the portal won't show it to you."
+        "text": "Look for DeletedOrMissing in the status column. Usually the target group was deleted later, but a group the collector couldn't read lands there too, so check the run's warnings. If the group really is gone, the assignment targets nobody and the portal doesn't show it."
       }
     },
     {

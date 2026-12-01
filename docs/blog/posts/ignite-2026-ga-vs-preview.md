@@ -28,7 +28,7 @@ Four items are generally available now, according to the Book of News: Windows 3
 <!-- more -->
 
 <div class="hook-embed" markdown="0">
-<iframe scrolling="no" src="/assets/hooks/ignite-2026-ga-vs-preview.html" title="Before and after: every Ignite 2026 announcement looks ready for production; sorted by Microsoft's own status, the generally available items go to change next week and the preview items go to a pilot group" loading="lazy" style="display:block;width:100%;aspect-ratio:1200/470;border:0;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)"></iframe>
+<iframe scrolling="no" src="/assets/hooks/ignite-2026-ga-vs-preview.html" title="Animation: Ignite 2026 items checked against Microsoft's own status, a generally available item goes into the normal change process and a preview item stays in a pilot group" loading="lazy" style="display:block;width:100%;aspect-ratio:1200/470;border:0;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)"></iframe>
 </div>
 
 ## Generally available at Ignite 2026
