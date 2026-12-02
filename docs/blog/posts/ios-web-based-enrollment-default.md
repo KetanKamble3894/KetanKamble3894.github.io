@@ -6,6 +6,7 @@ slug: web-based-ios-enrollment-default-early-2027
 draft: false
 comments: true
 categories:
+  - Microsoft changes
   - Intune
 tags:
   - Intune
