@@ -31,7 +31,7 @@ Autopatch manages .NET Framework updates only on Windows 11 devices in a quality
 
 ## What the report shows
 
-The release list has every .NET Framework update Microsoft published in the past six months, whether you deployed it or not. Each device gets a status. Installed, Failed and Not applicable mean what they say. Paused means an admin paused the release before the device installed it. Needs review means the release is waiting for an admin to approve it, and you only see it with manual approval. In progress means it's approved and offered but not installed yet.
+The release list has every .NET Framework update Microsoft published in the past six months, whether you deployed it or not. Each device gets a status. Installed, Failed and Not applicable mean what they say. Paused means an admin stopped the release before the device installed it, and In progress means it's approved and offered but not installed yet. Needs review shows up only with manual approval, and it means the release is waiting for an admin to approve it.
 
 The data refreshes every four hours, so a device that just installed may not show Installed until the next refresh. You can export the device list to CSV.
 
@@ -50,7 +50,7 @@ Scope tags and role-based access control apply to the report too. If your role c
 
 With that filter on, I'd start with Needs review. Some of those releases will be held on purpose and some just never got approved, and you want to know which is which. Then look at Failed and check the Alerts and Last scan time columns, because a device that hasn't scanned in weeks has a different problem from one with an install error.
 
-Last, clear the filter and look for Windows 11 devices where Quality update policy shows None. They aren't in any quality update policy, so Autopatch doesn't manage their .NET Framework updates and their own Windows Update settings decide what they get. A device removed from its last policy stays enrolled in Autopatch for 24 hours before that happens.
+Last, clear the filter and look for Windows 11 devices where Quality update policy shows None. They aren't in any quality update policy, so Autopatch doesn't manage their .NET Framework updates and their own Windows Update settings decide what they get. A device you've just removed from its last policy stays enrolled in Autopatch for 24 hours before its own settings take over.
 
 ## When a device is in more than one policy
 
@@ -62,7 +62,7 @@ You also can't change the approval method on an existing policy. To move from ma
 
 ## Finding the policies that hold releases
 
-To see which policies are set to manual, and for which update types, you have to look at the policies themselves. This script lists the approval settings in each quality update policy. It only reads, and it needs `DeviceManagementConfiguration.Read.All` on a Graph beta endpoint.
+The report doesn't show approval methods, so you have to check each policy to see which ones are manual and for which update types. This script lists the approval settings in each quality update policy. It's read-only and needs `DeviceManagementConfiguration.Read.All`. The endpoint is Graph beta.
 
 ```powershell
 # Only Microsoft.Graph.Authentication is required.
@@ -91,7 +91,7 @@ $rows = foreach ($policy in $policies) {
 $rows | Sort-Object @{ Expression = 'Approval'; Descending = $true }, Policy | Format-Table -AutoSize
 ```
 
-Microsoft recommends automatic approval for security updates, with manual approval for optional or non-security updates in special cases. If a security row comes back manual and nobody can tell you why, that's the one I'd chase first.
+Microsoft recommends automatic approval for security updates. It suggests manual approval for optional or non-security updates, and then only in special cases. If a security row comes back manual and nobody can tell you why, that's the one I'd chase.
 
 ## Questions people ask
 
@@ -108,7 +108,7 @@ Only on Windows 11. Windows 10 ESU devices keep getting them from Windows Update
 Not through quality update policies, and those updates don't show up in the quality updates workflow.
 
 **How often does the .NET Framework updates report refresh?**
-Every four hours, so a device that just installed may not show Installed until the next refresh.
+Every four hours. A fresh install may not show up until the next refresh.
 
 ## Sources
 
@@ -126,11 +126,11 @@ Every four hours, so a device that just installed may not show Installed until t
     {"@type": "Question", "name": "Why does a device show Needs review?", "acceptedAnswer": {"@type": "Answer", "text": "Its quality update policy uses manual approval for that update type, and no one has approved the release yet."}},
     {"@type": "Question", "name": "Does Windows Autopatch manage .NET Framework updates on Windows 10?", "acceptedAnswer": {"@type": "Answer", "text": "Only on Windows 11. Windows 10 ESU devices keep getting them from Windows Update through their own settings, and the report lists them as Not applicable."}},
     {"@type": "Question", "name": "Can Windows Autopatch manage .NET Framework 3.5 updates?", "acceptedAnswer": {"@type": "Answer", "text": "Not through quality update policies, and those updates don't show up in the quality updates workflow."}},
-    {"@type": "Question", "name": "How often does the .NET Framework updates report refresh?", "acceptedAnswer": {"@type": "Answer", "text": "Every four hours, so a device that just installed may not show Installed until the next refresh."}}
+    {"@type": "Question", "name": "How often does the .NET Framework updates report refresh?", "acceptedAnswer": {"@type": "Answer", "text": "Every four hours. A fresh install may not show up until the next refresh."}}
   ]
 }
 </script>
 
 ---
 
-*Personal write-up. If a column comes back blank, Graph beta has probably moved under the script, so check the beta docs before you blame it. Independent content, not affiliated with, sponsored by, or endorsed by Microsoft. Microsoft, Windows, Windows Autopatch, Intune, .NET and Microsoft Graph are trademarks of the Microsoft group of companies.*
+*Personal write-up. If a column comes back blank, Graph beta has probably moved under the script. Check the beta docs before you blame it. Independent content, not affiliated with, sponsored by, or endorsed by Microsoft. Microsoft, Windows, Windows Autopatch, Intune, .NET and Microsoft Graph are trademarks of the Microsoft group of companies.*
