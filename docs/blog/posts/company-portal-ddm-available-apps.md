@@ -6,6 +6,7 @@ slug: intune-company-portal-ddm-available-apps-ios
 draft: false
 comments: true
 categories:
+  - Microsoft changes
   - Intune
 tags:
   - Intune

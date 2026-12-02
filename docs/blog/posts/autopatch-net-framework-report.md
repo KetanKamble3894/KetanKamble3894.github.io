@@ -6,6 +6,7 @@ slug: windows-autopatch-net-framework-updates-report
 draft: false
 comments: true
 categories:
+  - Microsoft changes
   - Intune
 tags:
   - Windows Autopatch

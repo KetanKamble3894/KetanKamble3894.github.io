@@ -6,6 +6,7 @@ slug: ignite-2026-ga-vs-preview-admins
 draft: false
 comments: true
 categories:
+  - Microsoft changes
   - Intune
   - Entra ID
 tags:
