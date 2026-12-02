@@ -16,4 +16,5 @@ Most of what I write lands in a few areas: **[Behind the portal](category/behind
 [Behind the portal](category/behind-the-portal/){ .topic-chip }
 [Compliance](category/compliance/){ .topic-chip }
 [Power BI](category/power-bi/){ .topic-chip }
+[Microsoft changes](category/microsoft-changes/){ .topic-chip }
 </nav>
