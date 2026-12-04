@@ -1,6 +1,6 @@
 ---
 title: "Windows Autopatch Client Broker retirement"
-description: "Windows Autopatch Client Broker retirement: what the Intune Remove option does, the 1 February 2027 date, and a read-only check of the app's assignments."
+description: "Windows Autopatch Client Broker retirement: what Intune's Remove option does, the 1 February 2027 date, and what to do with a Win32 package and endpoints."
 date: 2026-12-04
 slug: windows-autopatch-client-broker-retirement-mc1577060
 draft: false
@@ -28,6 +28,12 @@ If you'd rather have it off your connected devices sooner, uninstall it before y
 <div class="hook-embed" markdown="0">
 <iframe scrolling="no" src="/assets/hooks/autopatch-client-broker-retirement.html" title="Animation: the Intune Remove option deletes Client Broker from Intune and the app stays on a Windows device until a later app update. An Uninstall assignment removes it from connected devices." loading="lazy" style="display:block;width:100%;aspect-ratio:1200/470;border:0;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)"></iframe>
 </div>
+
+## How I got it onto every device
+
+Client Broker didn't install for me at first. Installs only started working once I got the Autopatch endpoints allowed through the proxy and firewall. Microsoft's manual install script first downloads a manifest from `device.autopatch.microsoft.com`, with a blob storage address as a fallback. If neither is reachable, the script stops before installing.
+
+Then I wanted to be sure every device had it, so I packaged Client Broker as a Win32 app and assigned it as Required to all devices. Now Microsoft is retiring it, and KB5138362 is about the app Intune calls Windows Autopatch Client Broker. My package isn't that app.
 
 ## The retirement timeline
 
@@ -59,9 +65,17 @@ KB5138362 uses the same order, and I'd stick to it. Deleting the app takes its a
 
 For devices that are often offline, you can keep the Uninstall assignment in place longer, or use the PowerShell script in KB5138362. That script removes Client Broker from the device it runs on and leaves the Intune app and its assignments alone. Read it and try it on a test device before you run it anywhere else.
 
+## If you deployed your own Win32 package
+
+The Remove option under Manage client broker only deals with the Intune app named Windows Autopatch Client Broker, and the Learn page doesn't cover your own package. While your Win32 app stays assigned as Required, I'd expect Intune to put Client Broker back after the app update removes it. KB5138362 warns that a Required assignment can reinstall its own app during an uninstall, but it says nothing about yours.
+
+I'm handling my package the same way as the steps above. I'm moving its Required assignment to Uninstall, waiting for the install status to clear, and then deleting it. That only works if the package has a working uninstall command. If yours doesn't, you'll need another way to take it off devices. The KB5138362 script looks for the installed app by the name Windows Autopatch Client Broker, and the KB doesn't say whether the script finds a copy that your own package installed.
+
+Leave the endpoints alone for now. The addresses on Microsoft's Autopatch network list, `device.autopatch.microsoft.com` included, serve Autopatch as a whole, and you still need them while you use Autopatch. The install script's fallback blob storage address isn't on that list, and I can't find anything saying whether it's still needed after the retirement.
+
 ## Who has it assigned as Required
 
-Step 2 means finding every group that has Client Broker as Required. The script below pulls the app and its assignments from Graph v1.0 with `DeviceManagementApps.Read.All`. Like the policy check in my [.NET Framework updates report post](autopatch-net-framework-report.md), it only sends GET requests.
+Step 2 means finding every group that has Client Broker as Required, in Microsoft's app and in any package of your own. The script below pulls the app and its assignments from Graph v1.0 with `DeviceManagementApps.Read.All`. Like the policy check in my [.NET Framework updates report post](autopatch-net-framework-report.md), it only sends GET requests.
 
 ```powershell
 # Uses Invoke-MgGraphRequest from Microsoft.Graph.Authentication.
@@ -92,7 +106,7 @@ foreach ($app in $found) {
 }
 ```
 
-If it finds nothing, the app may already have been deleted from Intune, and devices can still have it installed until the app update reaches them.
+It matches any app with Client Broker in its name, which catches a package of your own too unless you named it something else. If it finds nothing, the app may already have been deleted from Intune, and devices can still have it installed until the app update reaches them.
 
 ## Questions people ask
 
@@ -102,19 +116,20 @@ Only if you want it gone early. Microsoft says no action is required to keep Aut
 **Does the Remove option uninstall Client Broker from devices?**
 It deletes the app from Intune but doesn't uninstall it from devices straight away. Devices lose it through the later app update, or through an Uninstall assignment if you set one up before deleting the app.
 
-**When will Client Broker be removed from devices?**
-Shortly after 1 February 2027, through a planned app update that devices get as they connect and become eligible. There's no per-device date.
-
 **Where is the Client Broker removal option in Intune?**
 Under Tenant administration > Tenant management > Actions > Manage client broker, from 1 December 2026 until 1 February 2027. It reaches tenants at different times.
 
-**What happens to Client Broker on offline devices?**
-They can't get the app update while they're offline and might keep Client Broker. Autopatch keeps working on them.
+**Does the Remove option cover a Client Broker Win32 app I deployed myself?**
+As far as I can tell, no. The Remove option deletes the Intune app named Windows Autopatch Client Broker. A package you built yourself needs its own Uninstall assignment, or it may put Client Broker back while it's assigned as Required.
+
+**Can I remove the Client Broker endpoints from my firewall?**
+Keep the Autopatch ones. Addresses like device.autopatch.microsoft.com are on Microsoft's network list for Autopatch as a whole, and I haven't seen Microsoft say any of them can go after the retirement.
 
 ## Sources
 
 - [KB5138362: Windows Autopatch Client Broker retirement](https://support.microsoft.com/en-us/servicing/os/windows/docs/2026/12/kb5138362-retirement-of-windows-autopatch-client-broker), Microsoft Support, 1 December 2026
 - [Windows Autopatch Client Broker (retiring)](https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/deploy/windows-autopatch-client-broker), Microsoft Learn
+- [Configure your network](https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/prepare/windows-autopatch-configure-network), Windows Autopatch, Microsoft Learn
 - [MC1577060](https://mc.merill.net/message/MC1577060), Microsoft 365 message center
 - [List mobileApps](https://learn.microsoft.com/en-us/graph/api/intune-apps-mobileapp-list?view=graph-rest-1.0) and [List mobileAppAssignments](https://learn.microsoft.com/en-us/graph/api/intune-apps-mobileappassignment-list?view=graph-rest-1.0), Microsoft Graph v1.0
 
@@ -125,9 +140,9 @@ They can't get the app update while they're offline and might keep Client Broker
   "mainEntity": [
     {"@type": "Question", "name": "Do I need to remove Windows Autopatch Client Broker?", "acceptedAnswer": {"@type": "Answer", "text": "Only if you want it gone early. Microsoft says no action is required to keep Autopatch working, and plans an app update that removes Client Broker from devices shortly after 1 February 2027."}},
     {"@type": "Question", "name": "Does the Remove option uninstall Client Broker from devices?", "acceptedAnswer": {"@type": "Answer", "text": "It deletes the app from Intune but doesn't uninstall it from devices straight away. Devices lose it through the later app update, or through an Uninstall assignment if you set one up before deleting the app."}},
-    {"@type": "Question", "name": "When will Client Broker be removed from devices?", "acceptedAnswer": {"@type": "Answer", "text": "Shortly after 1 February 2027, through a planned app update that devices get as they connect and become eligible. There's no per-device date."}},
     {"@type": "Question", "name": "Where is the Client Broker removal option in Intune?", "acceptedAnswer": {"@type": "Answer", "text": "Under Tenant administration > Tenant management > Actions > Manage client broker, from 1 December 2026 until 1 February 2027. It reaches tenants at different times."}},
-    {"@type": "Question", "name": "What happens to Client Broker on offline devices?", "acceptedAnswer": {"@type": "Answer", "text": "They can't get the app update while they're offline and might keep Client Broker. Autopatch keeps working on them."}}
+    {"@type": "Question", "name": "Does the Remove option cover a Client Broker Win32 app I deployed myself?", "acceptedAnswer": {"@type": "Answer", "text": "As far as I can tell, no. The Remove option deletes the Intune app named Windows Autopatch Client Broker. A package you built yourself needs its own Uninstall assignment, or it may put Client Broker back while it's assigned as Required."}},
+    {"@type": "Question", "name": "Can I remove the Client Broker endpoints from my firewall?", "acceptedAnswer": {"@type": "Answer", "text": "Keep the Autopatch ones. Addresses like device.autopatch.microsoft.com are on Microsoft's network list for Autopatch as a whole, and I haven't seen Microsoft say any of them can go after the retirement."}}
   ]
 }
 </script>
