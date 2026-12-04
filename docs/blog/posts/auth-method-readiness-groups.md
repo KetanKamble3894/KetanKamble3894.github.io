@@ -1,9 +1,10 @@
 ---
-title: "Entra SMS MFA retirement: phone-only users"
-description: "Microsoft-provided SMS and voice MFA retires 1 Feb 2027 (MC1426371). This runbook finds phone-only Entra users and groups them by passkey readiness."
+title: "Entra SMS/voice MFA retirement: find phone-only users"
+title_suffix: false
+description: "Entra SMS/voice MFA retirement on 1 Feb 2027 (MC1426371): a runbook that finds phone-only users and groups them by passkey readiness, dry run by default."
 date:
   created: 2026-10-22
-  updated: 2026-10-25
+  updated: 2026-12-04
 slug: passkey-readiness-entra-auth-method-groups
 draft: false
 comments: true
@@ -24,7 +25,7 @@ tags:
 
 ![Cover: Microsoft retiring its own SMS and voice delivery and defaulting to passkeys, and a runbook, read-only by default, that sorts every Entra user into method-strength groups so the telephony-only list is ready to act on](../../assets/img/banners/auth-method-readiness-groups.webp){ .post-cover width="1200" height="630" fetchpriority=high }
 
-Microsoft stops delivering SMS and voice MFA codes itself on 1 February 2027, and on 1 July 2027 for Global Administrators and external users. After that, phone codes only keep working if you set up a telephony provider, from the Microsoft Security Store or your own. The first question that comes up is who's still on a phone code. Microsoft's analyzer tells you if the tenant is in scope, this runbook tells you who, and keeps those people in Entra groups you can use for a registration campaign and for system-preferred authentication.
+Microsoft stops delivering SMS and voice MFA codes itself on 1 February 2027 for most users, and on 1 July 2027 for Global Administrators and external users. After each date, phone codes only keep working if you configure a telephony provider through the Microsoft Security Store. The first question that comes up is who's still on a phone code. Microsoft's `entra-sms-voice-usage-analyzer` finds users enabled for SMS or voice. This runbook tells you who has nothing stronger, and keeps those people in Entra groups you can use for a registration campaign and for system-preferred authentication. The script and setup steps are on the [runbook page](../../scripts/auth-method-readiness-groups.md).
 
 <!-- more -->
 
@@ -37,9 +38,9 @@ Microsoft stops delivering SMS and voice MFA codes itself on 1 February 2027, an
 
 ## What's retiring, and when
 
-Passkeys became the default on 1 September 2026. Microsoft stops delivering SMS and voice codes itself on 1 February 2027, and Global Administrators and external users follow on 1 July 2027 ([MC1426371](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement), [FAQ](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement-faq)). Internal guests stay on the February date with members, so the runbook keeps them in scope. The SMS and voice methods themselves aren't being removed, only Microsoft's delivery service for them. They keep working if you configure your own telephony provider through the Microsoft Security Store, which opens on 30 October 2026, and if you don't, anyone whose only method is a phone number loses their way in.
+Passkeys became the default on 1 September 2026. Microsoft stops delivering SMS and voice codes itself on 1 February 2027, and Global Administrators and external users follow on 1 July 2027 ([MC1426371](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement), [FAQ](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement-faq)). Internal guests stay on the February date with members, so the runbook keeps them in scope. The SMS and voice methods themselves aren't being removed, only Microsoft's delivery service for them. They keep working if you configure your own telephony provider through the Microsoft Security Store, available from 30 October 2026, and if you don't, anyone whose only method is a phone number loses their way in.
 
-Microsoft's [entra-sms-voice-usage-analyzer](https://github.com/microsoft/entra-sms-voice-usage-analyzer) gives you a yes or no for the tenant. To act on it you need the people, so for every active user the runbook takes their strongest registered method and puts them in one of four buckets:
+To get from the [entra-sms-voice-usage-analyzer](https://github.com/microsoft/entra-sms-voice-usage-analyzer) list to the people who need help, the runbook takes each active user's strongest registered method and puts them in one of four buckets:
 
 - phishing-resistant: a passkey (device-bound or synced), FIDO2 key, Windows Hello for Business or platform credential
 - strong: Authenticator push or passwordless, a one-time passcode, or third-party MFA like Duo
@@ -135,7 +136,7 @@ System-preferred authentication only changes which registered method Entra promp
 
 - The registration report can lag by up to 36 hours, so a passkey registered this morning can still show as telephony-only.
 - Windows Hello for Business on one laptop counts as phishing-resistant, but it won't help that person on a phone browser. The runbook flags people whose only strong credential is tied to one machine. The practical fix for them is a passkey on their phone, in Microsoft Authenticator or as a synced passkey if your tenant allows them, or a FIDO2 security key if they sign in from mobile browsers a lot.
-- Passkeys for internal guests start rolling out in late October 2026 and should be complete by late November 2026 ([MC1459133](https://mc.merill.net/message/MC1459133)). Microsoft Authenticator app passkeys are coming to internal guests but not to external users, and Microsoft hasn't announced the timing for external users yet. Until the rollout reaches your tenant, the registration campaign nudges guests for Authenticator rather than a passkey.
+- Passkeys for internal guests were scheduled to roll out from late October 2026 and finish by late November 2026 ([MC1459133](https://mc.merill.net/message/MC1459133)). Microsoft Authenticator app passkeys are coming to internal guests but not to external users, and Microsoft hasn't announced the timing for external users yet. Until the rollout reaches your tenant, the registration campaign nudges guests for Authenticator rather than a passkey.
 - The name-pattern fallback can catch real people. Short fragments like "sa" aren't checked against display names, but with `employeeType` empty a person signing in as sa.nguyen still lands in the exclusion group. `employeeType` always wins over the patterns, so filling it in for people is the fix.
 
 ## Get the complete runbook
@@ -153,7 +154,7 @@ After go-live, check weekly until the people count in the run summary reaches ze
 **When is Microsoft-provided SMS and voice MFA retiring?**
 On 1 February 2027 for most users and 1 July 2027 for Global Administrators and external users. You can keep SMS and voice by configuring your own telephony provider from 30 October 2026.
 
-**How do I find users who only have SMS or voice MFA?**
+**How do I find users who only use SMS or voice?**
 Read `userRegistrationDetails` from Microsoft Graph and take each user's strongest method from `methodsRegistered`. This runbook does that and keeps the phone-only users in a group.
 
 **Can a dynamic group target users by their authentication method?**
@@ -165,13 +166,19 @@ Include the telephony-only group in the registration campaign and the parent of 
 **Does this runbook change anything in my tenant?**
 Not by default. It starts as a dry run, and when you turn that off it only changes membership of groups you created, after four gates pass.
 
+## More on Entra
+
+- [App-based Entra groups to replace SCCM collections](app-based-entra-groups.md), the same assigned-groups pattern for apps
+- [Entra local agents calling APIs as the user](entra-local-agent-call-apis.md), consent and agent identities in the Agent ID preview
+- [Auth Method Readiness Groups](../../scripts/auth-method-readiness-groups.md), the script page
+
 ## References
 
 - [MC1426371](https://mc.merill.net/message/MC1426371), Passkeys by default and retirement of Microsoft-provided SMS and voice (message center)
 - [SMS and voice retirement](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement) and its [FAQ](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement-faq) (Microsoft Learn, the authoritative dates)
 - [MC1519855](https://mc.merill.net/message/MC1519855), Choose your own telephony provider for SMS and voice (message center)
 - [MC1459133](https://mc.merill.net/message/MC1459133), Passkey support for B2B users, including the internal-guest rollout dates (message center)
-- [entra-sms-voice-usage-analyzer](https://github.com/microsoft/entra-sms-voice-usage-analyzer) (Microsoft, tells you if the tenant is in scope)
+- [entra-sms-voice-usage-analyzer](https://github.com/microsoft/entra-sms-voice-usage-analyzer) (Microsoft, finds users enabled for SMS or voice)
 - [Authentication methods activity](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-methods-activity) (P1 or P2 licence, 36-hour latency) and [userRegistrationDetails](https://learn.microsoft.com/en-us/graph/api/resources/userregistrationdetails) (Microsoft Graph)
 - [Registration campaign](https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-mfa-registration-campaign) for a passkey or Microsoft Authenticator (Microsoft Learn)
 - [System-preferred authentication](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-system-preferred-authentication) and [QR code authentication](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-qr-code) (Microsoft Learn)
@@ -192,7 +199,7 @@ Not by default. It starts as a dry run, and when you turn that off it only chang
     },
     {
       "@type": "Question",
-      "name": "How do I find users who only have SMS or voice MFA?",
+      "name": "How do I find users who only use SMS or voice?",
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Read userRegistrationDetails from Microsoft Graph and take each user's strongest method from methodsRegistered. This runbook does that and keeps the phone-only users in a group."
@@ -228,4 +235,4 @@ Not by default. It starts as a dry run, and when you turn that off it only chang
 
 ---
 
-*Personal lab pattern. All examples use synthetic values, there is no real tenant, user or storage account here. Verify authentication-method behaviour and the retirement dates in your own tenant and on Microsoft Learn. Independent content, not affiliated with, sponsored by, or endorsed by Microsoft. Microsoft, Entra, Microsoft Graph and Azure are trademarks of the Microsoft group of companies.*
+*Personal lab pattern. All examples use synthetic values, there is no real tenant, user or storage account here. Verify authentication-method behaviour and the retirement dates in your own tenant and on Microsoft Learn. Independent content, not affiliated with, sponsored by, or endorsed by Microsoft. Microsoft, Entra, Microsoft Graph, Azure, Windows, Microsoft Authenticator and Power BI are trademarks of the Microsoft group of companies. Duo is a trademark of Cisco Systems, Inc.*

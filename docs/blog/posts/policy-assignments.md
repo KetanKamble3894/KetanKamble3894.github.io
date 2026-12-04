@@ -1,8 +1,11 @@
 ---
-title: "Intune policy assignments at scale: map every target"
+title: "Challenges with Intune policy assignments at scale: one map"
+title_suffix: false
 slug: every-policy-every-target-the-assignment-map-intune-wont-draw-for-you
-description: "Map Intune policies and profiles to every group they target, with dynamic rules and assignments to deleted groups, in one read-only Power BI report."
-date: 2026-05-25
+description: "Why Intune policy assignments get hard at scale, and a read-only Graph report that lists every policy, every target and every exclusion in a single table."
+date:
+  created: 2026-05-25
+  updated: 2026-12-04
 draft: false
 comments: true
 categories:
@@ -20,7 +23,7 @@ tags:
 
 ![Cover: mapping every Intune policy to every target group, dynamic and broken alike](../../assets/img/banners/policy-assignments.webp){ .post-cover width="1200" height="630" fetchpriority=high }
 
-Someone asks which policies hit a particular dynamic group, or whether anything still targets a group that was deleted, and Intune can't tell you, it only shows assignments one policy at a time. This read-only collector walks every compliance policy, configuration profile, Settings Catalog policy, endpoint security intent and ADMX template, resolves each target group, flags the dynamic and deleted ones, and writes it all into one table for Power BI.
+At scale, Intune policy assignments get hard to read. The portal only shows them one policy at a time, so an Exclude on a big group or an assignment to a deleted group never stands out across the fleet. This read-only collector walks every compliance policy, configuration profile, Settings Catalog policy, endpoint security intent and ADMX template, resolves each target group, flags the dynamic and deleted ones, and writes it all into one table for Power BI.
 
 <!-- more -->
 
@@ -34,7 +37,7 @@ Someone asks which policies hit a particular dynamic group, or whether anything 
 !!! tip "The short version"
     Intune shows assignments one policy at a time. This scheduled, read-only collector walks every **compliance policy, configuration profile, Settings Catalog policy, endpoint-security intent and ADMX template**, resolves every target group (static or dynamic), flags broken and dynamic targets, and writes one flat assignment table, **no write access, no live tenant in the report.**
 
-## Why the portal doesn't hand you this
+## Challenges with Intune policy assignments at scale
 
 - **It's per-policy, never fleet-wide.** You can see what a single profile targets, but not "every policy hitting the *Sales-Dynamic* group", or "every assignment pointing at a deleted group".
 - **Dynamic groups hide their logic.** A policy assigned to a dynamic group tells you nothing about the *rule* that decides membership. That lives in Entra, on the group.
@@ -84,6 +87,16 @@ There are no secrets or app registrations, and nothing here can change your tena
 - **"All Devices" is not a group.** It targets everything with no membership rule; treat it as its own target type, not a group lookup.
 - **A missing target is a finding.** `DeletedOrMissing` in the status column is an assignment doing nothing. Clean it up.
 
+## Automating policy assignment for AVD session hosts
+
+Session hosts running Windows Enterprise multi-session take device-scope policy through device groups. Microsoft says device-based configuration can't be assigned to users, and user-scope settings go in the Settings catalog, assigned to groups of users. Most configuration templates aren't supported on multi-session, apart from certificate profiles and device-tunnel VPN, so the Settings catalog is where most of this ends up. The hosts also have to be enrolled with device credentials.
+
+To get new session hosts picked up without anyone adding them by hand, I'd look at an assignment filter or a dynamic device group.
+
+For the filter, assign the policy to All Devices or to a group that holds your session hosts, then add the filter `(device.operatingSystemSKU -eq "ServerRdsh")`, which matches Windows 10/11 Enterprise multi-session. Filters are evaluated at every check-in, so a new host gets the policy without waiting for group membership to update. They only work inside Intune, though. A dynamic device group, for example on a naming prefix your hosts share, takes longer to update after a host is added, but the same group works for Conditional Access and licensing too.
+
+The assignment map shows which policies include or exclude your session-host group. It doesn't record assignment filters, so a policy narrowed with a filter shows up against its group or All Devices without the filter. If you also want to know when users can't connect to those hosts, my [AVD connection failure alert](avd-connection-failure-alert.md) covers that.
+
 ## Reproduce it yourself
 
 The [synthetic fleet generator](../../scripts/synthetic-fleet.md) can emit a realistic, entirely
@@ -96,6 +109,10 @@ fictional `PolicyAssignments.csv` so you can build and demo the whole report bef
 **How do I find Intune assignments pointing at deleted groups?** Look for `DeletedOrMissing` in the status column. Usually the target group was deleted later, but a group the collector couldn't read lands there too, so check the run's warnings. If the group really is gone, the assignment targets nobody and the portal doesn't show it.
 
 **Does it resolve dynamic group rules?** Yes, it pulls each group's dynamic membership rule and status, so you can see what actually decides membership.
+
+**What are the challenges with Intune policy assignments at scale?** Mostly things you can't see one policy at a time: Excludes that cut a policy's reach, dynamic groups whose rules decide membership, and assignments still pointing at deleted groups. The collector puts them in one table so you can see them together.
+
+**How do I target Intune policies at AVD session hosts?** Assign device-scope policy to a device group. Add a filter on `operatingSystemSKU` equal to `ServerRdsh` to the policy that targets that group or All Devices, and the filter picks up Windows Enterprise multi-session hosts at check-in.
 
 ## More in this series
 
@@ -132,6 +149,22 @@ fictional `PolicyAssignments.csv` so you can build and demo the whole report bef
         "@type": "Answer",
         "text": "Yes, it pulls each group's dynamic membership rule and status, so you can see what actually decides membership."
       }
+    },
+    {
+      "@type": "Question",
+      "name": "What are the challenges with Intune policy assignments at scale?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Mostly things you can't see one policy at a time: Excludes that cut a policy's reach, dynamic groups whose rules decide membership, and assignments still pointing at deleted groups. The collector puts them in one table so you can see them together."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I target Intune policies at AVD session hosts?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Assign device-scope policy to a device group. Add a filter on operatingSystemSKU equal to ServerRdsh to the policy that targets that group or All Devices, and the filter picks up Windows Enterprise multi-session hosts at check-in."
+      }
     }
   ]
 }
@@ -152,6 +185,9 @@ The Microsoft Learn documentation behind this one, if you want to go to the sour
 - **Assign device profiles**: [Assign device profiles in Microsoft Intune](https://learn.microsoft.com/en-us/intune/device-configuration/assign-device-profile), how Intune assigns profiles to groups
 - **Include/exclude assignments**: [Include and exclude assignments in Microsoft Intune](https://learn.microsoft.com/en-us/intune/app-management/deployment/configure-assignment-scope), the include/exclude group model
 - **Assignment filters**: [Create assignment filters in Microsoft Intune](https://learn.microsoft.com/en-us/intune/fundamentals/filters/overview), narrowing targets with filters
+- **Filter properties**: [Assignment filter properties and operators reference](https://learn.microsoft.com/en-us/intune/fundamentals/filters/ref-device-properties), including `operatingSystemSKU` and `ServerRdsh`
+- **Filters or groups**: [Choose the right targeting method in Microsoft Intune](https://learn.microsoft.com/en-us/intune/fundamentals/choose-targeting-method), when filters beat dynamic groups
+- **AVD multi-session**: [Using Azure Virtual Desktop multi-session with Microsoft Intune](https://learn.microsoft.com/en-us/intune/solutions/azure-virtual-desktop-multi-session), device and user scope, supported templates and enrollment
 - **List assignments (Graph)**: [List deviceConfigurationAssignments](https://learn.microsoft.com/en-us/graph/api/intune-deviceconfig-deviceconfigurationassignment-list?view=graph-rest-1.0), reading assignments from Graph
 - **Assignment resource (Graph)**: [Get deviceConfigurationAssignment](https://learn.microsoft.com/en-us/graph/api/intune-deviceconfig-deviceconfigurationassignment-get?view=graph-rest-1.0), the assignment object and its target
 
@@ -159,4 +195,4 @@ The Microsoft Learn documentation behind this one, if you want to go to the sour
 
 *Screenshots use synthetic data from a personal lab, no real tenant, users, or devices. Independent
 content, not affiliated with, sponsored by, or endorsed by Microsoft. Microsoft, Intune, Entra,
-Microsoft Graph, Azure, Defender and Power BI are trademarks of the Microsoft group of companies.*
+Microsoft Graph, Azure, Azure Virtual Desktop, Windows, Defender and Power BI are trademarks of the Microsoft group of companies.*
