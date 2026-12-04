@@ -9,6 +9,16 @@
   keeps its own bespoke card.
 #}
 
+{# Pages can set `title_suffix: false` in front matter to drop " - Ketan Kamble"
+   from the <title>, so a long, search-matched title isn't cut in results. #}
+{% block htmltitle %}
+  {% if page and page.meta and page.meta.title and page.meta.title_suffix == false %}
+    <title>{{ page.meta.title }}</title>
+  {% else %}
+    {{ super() }}
+  {% endif %}
+{% endblock %}
+
 {% block extrahead %}
   {{ super() }}
   {# Self-hosted fonts (preload => ready at first paint, zero CLS; no Google Fonts). #}
