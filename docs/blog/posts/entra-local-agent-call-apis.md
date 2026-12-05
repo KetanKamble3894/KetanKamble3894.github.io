@@ -1,7 +1,9 @@
 ---
 title: "Entra local agents calling APIs as the user"
 description: "Entra local agents calling APIs as the user is in preview. Check consent, blueprint mode and stored credentials before a pilot, with a read-only Graph check."
-date: 2026-12-04
+date:
+  created: 2026-12-04
+  updated: 2026-12-05
 slug: entra-local-agent-call-apis-as-user-preview
 draft: false
 comments: true
@@ -43,7 +45,7 @@ Local agents are public clients and only get delegated access. They can't use cl
 
 ## Who this lands on
 
-Entra admins get this first, because they own consent, app permissions and agent identities. Developers building agents for user devices will care too, and so will API owners, who decide which delegated permissions their API offers. If you're on the endpoint side and want to know which local AI tools users already run, my [read-only local AI agent inventory](local-ai-agent-inventory.md) lists them by device and user. My [Ignite 2026 GA vs preview roundup](ignite-2026-ga-vs-preview.md) covers a related preview too, Agent ID for discovered local agents.
+Entra admins get this first, because they own consent, app permissions and agent identities. Developers building agents for user devices will care too, and so will API owners, who decide which delegated permissions their API offers. If you're on the endpoint side and want to know which local AI tools users already run, my [read-only local AI agent inventory](local-ai-agent-inventory.md) lists them by device and user. My [Ignite 2026 GA vs preview roundup](ignite-2026-ga-vs-preview.md) covers a related preview too, Agent ID for discovered local agents. Microsoft MCP Server for IT Admins, which is generally available, also works only with delegated permissions, and I covered [what to check before piloting it](microsoft-mcp-server-it-admins.md).
 
 ## Pilot checklist
 
