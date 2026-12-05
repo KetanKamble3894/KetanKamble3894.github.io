@@ -31,7 +31,7 @@ hide:
 I'm **Ketan Kamble**, a Modern Workplace Architect with **10 years** across End-User Computing and IT, designing and running Intune, Entra ID, Microsoft Graph, Autopilot, Defender, Azure Automation and Power BI environments. I build tooling **in the open** and write about what the portal is actually doing underneath: the Graph calls it fires and the permission each one needs.
 
 <div class="pillars">
-  <div class="pillar"><span class="pi-k">Practical</span><p>The tool posts come from my personal lab and use synthetic data, and they keep the parts I got wrong. Posts about Microsoft changes are written from Microsoft's announcements and documentation. Every post says near the top how it was tested.</p></div>
+  <div class="pillar"><span class="pi-k">Practical</span><p>The tool posts come from my personal lab and use synthetic data, and they keep the parts I got wrong. Posts about Microsoft changes are written from Microsoft's announcements and documentation.</p></div>
   <div class="pillar"><span class="pi-k">Read-only first</span><p>Most scripts use only read Graph permissions and run under a Managed Identity, with no stored secrets. A few can write, and each starts in a dry-run or report-only mode: the <a href="../scripts/auth-method-readiness-groups/">passkey readiness runbook</a>, the <a href="../scripts/app-based-entra-groups/">app-based Entra groups runbooks</a> and the <a href="../scripts/lenovo-warranty-enrichment/">Lenovo warranty tool</a>. Each one names its write permission on its own page.</p></div>
   <div class="pillar"><span class="pi-k">In the open</span><p>Scripts, reports and the flagship project are open source (MIT) on GitHub. If it helps you ship with more confidence, that's the point.</p></div>
 </div>
