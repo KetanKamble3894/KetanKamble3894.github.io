@@ -51,6 +51,7 @@ theme:
 hooks:
   - hooks/og_banner.py
   - hooks/tag_feed.py
+  - hooks/post_extras.py
 
 extra_css:
   - stylesheets/extra.css
