@@ -33,6 +33,12 @@
      inherit the site-wide description and short titles, which otherwise trip
      "duplicate meta description" / "title too short" reports. Links are still
      followed, so link equity flows to the real posts. #}
+  {# Retired URLs: a page with `redirect_to` in front matter sends visitors on.
+     hooks/post_extras.py points its canonical at the target; the sitemap skips it. #}
+  {% if page and page.meta and page.meta.redirect_to %}
+  <meta http-equiv="refresh" content="0; url={{ page.meta.redirect_to }}">
+  <script>location.replace({{ page.meta.redirect_to | tojson }});</script>
+  {% endif %}
   {% if page and page.url and ('category/' in page.url or 'archive/' in page.url or '/page/' in page.url or page.url.rstrip('/') == 'tags') %}
   <meta name="robots" content="noindex, follow">
   {% endif %}
