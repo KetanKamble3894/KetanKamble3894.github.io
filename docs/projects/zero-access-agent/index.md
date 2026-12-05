@@ -20,13 +20,13 @@ sanitized, pre-aggregated snapshots; the agent answers only from those.
 
 ## The pattern, in one screen
 
-1. **Source** — Intune / Entra. read-only (`.Read.All`) via Managed Identity; the AI never touches it.
-2. **Collect** — scheduled Azure Automation runbooks pull read-only from Graph and *pre-aggregate* into slim CSV snapshots.
-3. **Store** — Azure Blob: full CSVs for Power BI, slim snapshots for the agent.
-4. **Retrieve** — Azure AI Search over the snapshots, RBAC read-only.
-5. **Answer** — an Azure AI Foundry agent that holds no scopes and no keys, and answers only from the index.
+1. **Source**: Intune / Entra, read-only (`.Read.All`) via Managed Identity; the AI never touches it.
+2. **Collect**: scheduled Azure Automation runbooks pull read-only from Graph and *pre-aggregate* into slim CSV snapshots.
+3. **Store**: Azure Blob, with full CSVs for Power BI and slim snapshots for the agent.
+4. **Retrieve**: Azure AI Search over the snapshots, RBAC read-only.
+5. **Answer**: a Microsoft Foundry agent that holds no scopes and no keys, and answers only from the index.
 
-It trades freshness for containment — snapshots are as current as the last run, not live. That trade is the whole point.
+It trades freshness for containment, so snapshots are only as current as the last run. I think that's the right trade for an agent that answers questions about your tenant.
 
 ## The ten collectors
 

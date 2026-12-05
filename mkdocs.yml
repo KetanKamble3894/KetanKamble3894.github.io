@@ -52,6 +52,7 @@ hooks:
   - hooks/og_banner.py
   - hooks/tag_feed.py
   - hooks/post_extras.py
+  - hooks/lastmod.py
 
 extra_css:
   - stylesheets/extra.css
@@ -77,7 +78,9 @@ plugins:
   - rss:
       match_path: "blog/posts/.*"
       date_from_meta:
-        as_creation: date
+        # Set per post by hooks/lastmod.py from the front matter dates.
+        as_creation: rss_created
+        as_update: rss_updated
       categories:
         - categories
         - tags
