@@ -1,7 +1,9 @@
 ---
 title: "Ignite 2026 GA vs preview: Intune and Entra"
 description: "What Ignite 2026 made generally available for Intune, Windows 365, Defender and Entra admins, what's still preview, and a short plan for next week."
-date: 2026-11-20
+date:
+  created: 2026-11-20
+  updated: 2026-12-05
 slug: ignite-2026-ga-vs-preview-admins
 draft: false
 comments: true
@@ -63,6 +65,8 @@ Microsoft marks these as generally available too. They're lower on my list, but 
 - Entra: Microsoft MCP Server for Enterprise, and agentic traffic acquisition in Global Secure Access.
 - Agent 365: the tools registry. Connecting external catalogs is due in December, in private preview.
 
+Since then, Microsoft's November 2026 Entra what's new lists Microsoft MCP Server for IT Admins as generally available at a new `/admin` endpoint, and the older Microsoft MCP Server for Enterprise endpoint is deprecated. I wrote up [what I'd check before a pilot](microsoft-mcp-server-it-admins.md).
+
 ## Still in preview after Ignite 2026
 
 Microsoft marks these as preview, apart from the last one, so keep them to a pilot group for now.
@@ -107,6 +111,7 @@ The Book of News says it will be available to Defender for Endpoint P2 customers
 - [What's new in Microsoft Agent 365: Ignite 2026](https://techcommunity.microsoft.com/blog/agent-365-blog/whats-new-in-microsoft-agent-365-ignite-2026/4571753), Agent 365 Blog
 - [Ignite 2026: What's new in Microsoft Defender & Sentinel](https://techcommunity.microsoft.com/blog/microsoftthreatprotectionblog/ignite-2026-whats-new-in-microsoft-defender--sentinel/4569975), Microsoft Defender Blog
 - [Microsoft Defender for Endpoint AI agent support matrix](https://learn.microsoft.com/en-us/defender-endpoint/ai-agent-support-matrix), Microsoft Learn
+- [Microsoft Entra releases and announcements](https://learn.microsoft.com/en-us/entra/fundamentals/whats-new), November 2026, Microsoft Learn
 
 <script type="application/ld+json">
 {
