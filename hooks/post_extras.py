@@ -3,7 +3,7 @@ Two small site-wide extras for blog posts.
 
 1. "How this was tested" label after each post's answer-first opener (the
    ``<!-- more -->`` marker, or the H1 if there's no marker). Microsoft changes
-   posts default to ``docs``, every other post defaults to ``lab``. A post can
+   posts default to ``docs`` (no label shown), every other post defaults to ``lab``. A post can
    override it with front matter
    ``tested: lab | mock | docs | docs-mock | pattern``.
 
@@ -24,13 +24,13 @@ LABELS = {
     "lab": "Built in my personal lab. Examples use synthetic data.",
     "mock": "Built in my personal lab with synthetic data. The script has only "
             "run against mocked Graph responses so far.",
-    "docs": "Written from Microsoft's announcements and documentation. "
-            "I haven't reproduced it in my lab.",
-    "docs-mock": "Written from Microsoft's announcements and documentation. "
-                 "I haven't reproduced it in my lab, and the script has only run "
-                 "against mocked Graph responses.",
-    "pattern": "A pattern I've used, shown here with synthetic values. I haven't "
-               "reproduced it in my lab, so check the behaviour in your own tenant.",
+    # Microsoft changes posts ("docs", "docs-mock") get no label: each one
+    # already says in its own text and footer that it's written from
+    # Microsoft's documentation, and how far its script was tested.
+    "docs": None,
+    "docs-mock": None,
+    "pattern": "A pattern I've used, shown here with synthetic values. Check the "
+               "behaviour in your own tenant.",
 }
 LATEST_COUNT = 3
 _posts = {}
@@ -78,12 +78,15 @@ def on_page_markdown(markdown, page, config, files):
         "cat": cats[0] if cats else "",
         "date": _created(page.meta),
     }
+    text = LABELS[_tested(page.meta)]
+    if not text:
+        return markdown
     # Placed after the answer-first opener (the <!-- more --> marker), kept out
     # of search snippets and the site search index.
     label = (
         '<div class="kk-tested" role="note" data-nosnippet data-search-exclude>'
         '<span class="kk-tested__k">How this was tested</span> '
-        + html.escape(LABELS[_tested(page.meta)])
+        + html.escape(text)
         + "</div>"
     )
     lines = markdown.split("\n")
