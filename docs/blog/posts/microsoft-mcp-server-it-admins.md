@@ -6,6 +6,7 @@ date:
   created: 2026-12-05
   updated: 2026-12-05
 slug: microsoft-mcp-server-it-admins-ga-read-only-first
+tested: docs-mock
 draft: false
 comments: true
 categories:
@@ -66,7 +67,7 @@ If you want to see which AI tools people already run on their devices, my [read-
 
 ## Before the first sign-in
 
-1. Keep the client read-only at first. Its app registration needs `MCP.Server.Access`, `User.Read` and `EntitlementMgmt-SubjectAccess.ReadWrite`, plus the Graph permissions for what you want it to do. I'd add only read ones there, such as `User.Read.All` or `DeviceManagementManagedDevices.Read.All`, and leave the write tools off in the client. Microsoft's [overview](https://learn.microsoft.com/en-us/graph/mcp-server/overview) gives the same advice for a read-only setup, and you can add permissions later.
+1. Keep the client read-only at first. Its app registration needs `MCP.Server.Access`, `User.Read` and `EntitlementMgmt-SubjectAccess.ReadWrite`, plus the Graph permissions for what you want it to do. I'd add only read ones there, such as `User.Read.All` or `DeviceManagementManagedDevices.Read.All`, and leave the write tools off in the client. The write-tools toggle only lives in the client, though. The server checks the Graph permissions you consented to, along with the user's own rights, so read-only consented permissions are what actually stop writes. That only holds if your consent settings stop `request_access` from adding write permissions (step 2). Microsoft's [overview](https://learn.microsoft.com/en-us/graph/mcp-server/overview) gives the same advice for a read-only setup, and you can add permissions later.
 2. Look at what `request_access` can ask for. `EntitlementMgmt-SubjectAccess.ReadWrite` lets that tool request access packages for the signed-in user, and the tool can also request a PIM role activation or a new permission grant for the client. Microsoft says your access package approvals, PIM activation settings and consent settings apply to each request, so check those before the pilot starts.
 3. Limit who can sign in. On the client's enterprise application, set **Assignment required?** to Yes and assign a pilot group. Microsoft lists this step as optional, but I'd still do it.
 4. Turn on Microsoft Graph activity logs. Every request from the server uses the app ID `e8c77dc2-69b3-43f4-bc51-3213c9d915b4` and a dedicated user agent, so you can filter on it. The `Scopes` column lists every permission in the access token, so it won't tell you which one allowed a given call.

@@ -1,7 +1,10 @@
 ---
 title: "Watch Apple OS releases to keep Intune compliant"
 description: "Apple jumped iOS 18 to 26, so arithmetic n-1 compliance rules break. A read-only Power Automate flow watches a public feed and emails you when to update Intune."
-date: 2026-10-18
+date:
+  created: 2026-10-18
+  updated: 2026-12-05
+tested: pattern
 slug: apple-os-release-watch-for-intune-compliance
 draft: false
 comments: true
@@ -239,4 +242,4 @@ This is the same move we make with everything on this site. The automation reads
 
 ---
 
-*Personal lab pattern. All examples use synthetic values, there is no real tenant, mailbox, policy or device here. Verify version behaviour and enrollment-restriction support in your own tenant. Independent content, not affiliated with, sponsored by, or endorsed by Microsoft or Apple. Microsoft, Intune and Power Automate are trademarks of the Microsoft group of companies, and Apple, iOS, iPadOS and macOS are trademarks of Apple Inc.*
+*All examples use synthetic values. There's no real tenant, mailbox, policy or device here. Verify version behaviour and enrollment-restriction support in your own tenant. Independent content, not affiliated with, sponsored by, or endorsed by Microsoft or Apple. Microsoft, Intune and Power Automate are trademarks of the Microsoft group of companies, and Apple, iOS, iPadOS and macOS are trademarks of Apple Inc.*
