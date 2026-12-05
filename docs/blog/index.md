@@ -18,3 +18,5 @@ Most of what I write lands in a few areas: **[Behind the portal](category/behind
 [Power BI](category/power-bi/){ .topic-chip }
 [Microsoft changes](category/microsoft-changes/){ .topic-chip }
 </nav>
+
+New posts also go out on the [RSS feed](/feed_rss_created.xml), and there's an [Intune-only feed](/feed_intune.xml) too.
