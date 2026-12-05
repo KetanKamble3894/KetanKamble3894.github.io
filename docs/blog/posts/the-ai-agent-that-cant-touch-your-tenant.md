@@ -14,7 +14,7 @@ categories:
 tags:
   - Intune
   - Microsoft Graph
-  - Azure AI Foundry
+  - Microsoft Foundry
   - Azure AI Search
   - Zero Trust
 ---
@@ -36,7 +36,7 @@ This is the capstone of everything else on this site. An AI agent that answers q
 </div>
 
 !!! tip "The short version"
-    An Azure AI Foundry agent answers natural-language questions about the whole endpoint estate, but it
+    A Microsoft Foundry (formerly Azure AI Foundry) agent answers natural-language questions about the whole endpoint estate, but it
     has no Graph scopes, no keys, and no connection to Intune or Entra, and it cannot act. It reads only from
     two Azure AI Search indexes built from the read-only, sanitized snapshots that the ten collectors on this
     site produce. The worst it can ever do is read a dated, minimised snapshot. It can never see or touch the
@@ -69,7 +69,7 @@ answering can only ever see a sanitized, dated copy.
 
 ## The architecture: collect read-only, answer from snapshots
 
-![The Zero-Access Pattern: the M365 tenant (Intune, Entra, Defender) is read by read-only collectors on Azure Automation Managed Identity, which write minimised, dated sanitized CSV snapshots to immutable Blob Storage; Azure AI Search indexes them and an AI Foundry agent answers in plain English, while Power BI reads the same snapshot. The guarantee bar reads read-only, only .Read.All Graph scopes, no write or action, the AI never touches a live system](../../assets/img/zero-access-architecture.svg){ .kk-zoom width="1280" height="640" fetchpriority=high }
+![The Zero-Access Pattern: the M365 tenant (Intune, Entra, Defender) is read by read-only collectors on Azure Automation Managed Identity, which write minimised, dated sanitized CSV snapshots to immutable Blob Storage; Azure AI Search indexes them and a Microsoft Foundry agent answers in plain English, while Power BI reads the same snapshot. The guarantee bar reads read-only, only .Read.All Graph scopes, no write or action, the AI never touches a live system](../../assets/img/zero-access-architecture.svg){ .kk-zoom width="1280" height="640" fetchpriority=high }
 
 Five stages, and the containment lives in the seams between them:
 
@@ -86,7 +86,7 @@ Five stages, and the containment lives in the seams between them:
       detections). This is the "how many / which / where" half.
     - a **documents index**, the rendered Intune configuration documentation, chunked and **vector embedded**
       (`text-embedding-3-small`) with semantic ranking. This is the "how is it configured / why" half.
-4. **Answer.** An **Azure AI Foundry agent** (a GPT model) whose **only tool is Azure AI Search**. No Graph
+4. **Answer.** A **Microsoft Foundry agent** (a GPT model) whose **only tool is Azure AI Search**. No Graph
    connector, no code interpreter, no way to call out. It can search the two indexes and nothing else.
 5. **Ask.** You type a question, the agent searches, grounds its answer in the rows it retrieved, and always
    names the report the fact came from.
@@ -383,7 +383,7 @@ second layer.
 
 The primary Microsoft Learn sources behind this build, if you want to go to the source:
 
-- **Foundry Agent Service**, the agent and its tool model: [What is Microsoft Foundry Agent Service?](https://learn.microsoft.com/en-us/azure/foundry/agents/overview)
+- **Foundry Agent Service**, the agent and its tool model: [What is Foundry Agent Service?](https://learn.microsoft.com/en-us/azure/foundry/agents/overview)
 - **Azure AI Search, vector search**, the vector-embedded documents index: [Vector search in Azure AI Search](https://learn.microsoft.com/en-us/azure/search/vector-search-overview)
 - **Azure AI Search, semantic ranking**, how retrieved results are re-ranked: [Semantic ranking in Azure AI Search](https://learn.microsoft.com/en-us/azure/search/semantic-search-overview)
 - **Azure Automation, managed identity**, how the collectors run with no stored secrets: [Managed identities for an Azure Automation account](https://learn.microsoft.com/en-us/azure/automation/enable-managed-identity-for-automation)
@@ -394,4 +394,4 @@ The primary Microsoft Learn sources behind this build, if you want to go to the 
 
 *Screenshots use synthetic data from a personal lab, no real tenant, users, or devices. Independent content,
 not affiliated with, sponsored by, or endorsed by Microsoft. Microsoft, Intune, Entra, Microsoft Graph, Azure,
-Defender and Power BI are trademarks of the Microsoft group of companies.*
+Defender, Microsoft Foundry and Power BI are trademarks of the Microsoft group of companies.*
