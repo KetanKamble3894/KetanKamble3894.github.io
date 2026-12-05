@@ -4,7 +4,7 @@ title_suffix: false
 description: "Entra SMS/voice MFA retirement on 1 Feb 2027 (MC1426371): a runbook that finds phone-only users and groups them by passkey readiness, dry run by default."
 date:
   created: 2026-10-22
-  updated: 2026-12-04
+  updated: 2026-12-05
 slug: passkey-readiness-entra-auth-method-groups
 draft: false
 comments: true
@@ -118,7 +118,7 @@ Review               6        0         Auth - Manual Review Users (CG)
 ExclusionNonHuman    22       22        Auth - Non-human Accounts Exclusion (CG)
 ```
 
-Here that's 408 real people on phone codes once the 22 non-human accounts are taken out, and each run compares against the last one, so you can watch the number come down and get a warning if any group moves more than 15 percent in a day.
+Here that's 408 accounts on phone codes that the runbook classes as human, once the 22 non-human accounts are taken out, and each run compares against the last one, so you can watch the number come down and get a warning if any group moves more than 15 percent in a day.
 
 <div class="mermaid-live" markdown="0">
 --8<-- "assets/diagrams/auth-method-readiness-groups-use.svg"

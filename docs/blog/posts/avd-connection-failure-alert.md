@@ -1,7 +1,9 @@
 ---
 title: "AVD connection failure alert in Log Analytics"
 description: "A read-only Log Analytics alert on WVDErrors that emails the AVD admins when sessions fail with no healthy session host or a file sharing violation."
-date: 2026-08-03
+date:
+  created: 2026-08-03
+  updated: 2026-12-05
 slug: when-avd-wont-connect-alerting-before-the-tickets
 draft: false
 comments: true
@@ -56,11 +58,13 @@ WVDErrors
     or Message contains "ERROR_SHARING_VIOLATION"          // Win32 code 32 can land in Message, not CodeSymbolic
     or CodeSymbolic contains "ConnectionFailedNoHealthyRdshAvailable"
 | extend MachineName  = extract("'(.*?)'", 1, Message)      // machine name out of the message text
-| extend HostPoolName = extract("hostpools/(.*)", 1, _ResourceId)  // host pool out of the resource id
+| extend HostPoolName = extract(@"(?i)hostpools/([^/]+)", 1, _ResourceId)  // host pool out of the resource id
 | project TimeGenerated, HostPoolName, MachineName, UserName, CodeSymbolic
 ```
 
-The two `extract()` calls are the useful part: instead of an alert that just says "an error happened", the fired alert already carries *which host pool*, *which machine* and *which user*, so whoever gets the email can act without first going to dig through logs.
+The two `extract()` calls are the useful part. The fired alert already says which host pool, machine and user it's about, so whoever gets the email can act without digging through logs first. The `(?i)` keeps the host pool match working if a resource ID comes through in upper case.
+
+`UserName` is personal data, so think about where the email lands. If alerts go to a shared mailbox or a ticketing system, I'd drop `UserName` from the `project` line and look the user up in the logs when you need it.
 
 ## How it works: a read-only alert
 

@@ -1,7 +1,9 @@
 ---
 title: "The AI agent that can't touch your tenant"
 description: "An AI agent for endpoint management: ask your whole Intune fleet in plain English, with zero access to any live system, unlike Microsoft's Copilot agents."
-date: 2026-07-06
+date:
+  created: 2026-07-06
+  updated: 2026-12-05
 slug: the-read-only-ai-agent-that-cant-touch-your-tenant
 draft: false
 comments: true
@@ -260,14 +262,18 @@ and **cannot** surprise you. For an endpoint estate, that is the right trade.
     protection is weaker. The snapshots still carry owner, manager and location, and a system prompt is a
     *soft* control, so an injected instruction, or anyone with the Search query key, can get past "don't
     enumerate people". So the real control is **minimising at the collector**, drop the fields a report does
-    not need, pre aggregate the sensitive ones (shadow-AI down to counts), and lock the Search key with RBAC.
-    Let the prompt add its no-profiling layer on *top* of that. The prompt hardens the behaviour, the collector
-    and RBAC protect the data.
+    not need, pre-aggregate the sensitive ones (shadow-AI down to counts), and move Search to Entra ID roles.
+    Set API access to Both, give the agent's identity the Search Index Data Reader role, switch the agent's Search
+    connection from the key to Entra ID and test it, then set API access to role-based only so a leaked query key
+    stops working. Let the prompt add its no-profiling layer on top of that. The collector and the Entra ID roles
+    protect the data; the prompt only affects how the agent answers.
 
 !!! info "One honest exception"
-    The zero-access guarantee covers the collection to agent path. The project ships **one** optional,
-    human-run enrichment utility that can write device warranty into the Notes field. It is fenced off, opt in,
-    defaults to a read-only report, and named openly rather than hidden. The agent never touches it.
+    The Zero-Access guarantee covers the collection-to-agent path. The pipeline has **one** optional,
+    human-run enrichment utility that can write device warranty into the Notes field. It sits apart in `tools/` and defaults
+    to a read-only report, so it only writes if you opt in. It has its own page. The agent never touches it. The same
+    repo also holds two group runbooks (passkey readiness and app-based groups) that can change group
+    membership. They aren't part of the agent pipeline, and both default to DryRun.
 
 ## Where this fits: Microsoft's own Intune Copilot agents
 
@@ -364,8 +370,9 @@ schedule. The agent always states the snapshot date, and for real-time status it
 console.
 
 **Can it leak personal data?** The structural risk (acting on the tenant, streaming live data) is removed by
-design. Personal data in the snapshots is controlled by minimising at the collector and locking the Search key
-with RBAC, with the agent's no-enumeration and no-profiling rules as a second layer.
+design. Personal data in the snapshots is controlled at the collector, by minimising fields, and in Search, by
+using Entra ID roles with API key access turned off. The agent's no-enumeration and no-profiling rules are a
+second layer.
 
 ## Related
 

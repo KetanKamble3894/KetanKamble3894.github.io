@@ -4,7 +4,8 @@ title_suffix: false
 description: "iOS web enrollment URL and the early 2027 Intune default: what changes for new iOS/iPadOS enrollment profiles, what stays, and what to check before the switch."
 date:
   created: 2026-11-24
-  updated: 2026-12-04
+  updated: 2026-12-05
+tested: docs-mock
 slug: web-based-ios-enrollment-default-early-2027
 draft: false
 comments: true

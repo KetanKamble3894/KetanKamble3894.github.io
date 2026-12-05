@@ -1,7 +1,9 @@
 ---
 title: "App-based Entra groups to replace SCCM collections"
 description: "SCCM is winding down and Intune has no collections. Two Azure Automation runbooks keep Entra groups in sync with which devices actually have an app installed."
-date: 2026-08-26
+date:
+  created: 2026-08-26
+  updated: 2026-12-05
 slug: app-based-entra-groups-replace-sccm-collections
 draft: false
 comments: true
@@ -223,7 +225,7 @@ A note that will save you an afternoon. It's tempting to fetch each app with a s
 --8<-- "assets/diagrams/app-based-entra-groups.svg"
 </div>
 
-The left is Intune's detected-apps inventory, the one place that knows which device has which app. The creator runbook turns each app into an assigned Entra group. The refresh runbook reads the inventory, maps every device across the three-hop id chain, and reconciles the group's membership, adding freely and removing only when the read clears all three gates. On the right, those groups are just normal Entra groups, so Intune app assignments, policies, and whatever deployment tool you use can all point at them. That last part matters more than it sounds. Because they're plain Entra groups, anything that can target a group can use them, third-party app tools like Robopack included. That's where these really earn their keep: for a custom app that isn't in a tool's catalog, you still need a way to say which devices it targets, and an app-based group gives you exactly that.
+On the left is Intune's detected-apps inventory, the one place that knows which device has which app. The creator runbook turns each app into an assigned Entra group. The refresh runbook reads the inventory, maps every device across the three-hop id chain, and reconciles the group's membership, adding freely and removing only when the read clears all three gates. On the right, those groups are normal Entra groups, so anything that can target a group can use them: Intune app assignments, policies, and third-party packaging and deployment tools. That helps most with a custom app that isn't in a tool's catalog: you still need a way to say which devices it targets, and an app-based group does that.
 
 ## Gotcha: required plus available does not let users opt out
 

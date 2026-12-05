@@ -1,10 +1,10 @@
 ---
-description: "The one write tool in the project, fenced off and opt-in: enrich Lenovo device warranty into Intune Notes, read-only by default."
+description: "The one write tool in the Zero-Access pipeline: it adds Lenovo warranty to Intune device Notes, is opt-in, and runs read-only by default."
 ---
 
 # Enrichment tool — Lenovo warranty into Notes (the one that writes)
 
-> **Read this first.** Everything else in this project is read-only. **This tool is the one
+> **Read this first.** Everything else in the Zero-Access pipeline is read-only. **This tool is the one
 > exception**: in update mode it *writes* to the tenant (it PATCHes device Notes). It is not
 > a collector, it doesn't feed the agent directly, and it lives in `tools/` — separate from
 > the read-only collection layer — on purpose. The pattern's "read-only by construction"
@@ -23,11 +23,11 @@ call Lenovo.
 
 Two modes:
 
-- **`-ReportOnly $true` (default): read-only.** Looks up warranty and writes a CSV report to
-  Blob. Touches nothing in Intune. Safe to run any time.
+- **`-ReportOnly $true` (default): read-only.** Looks up warranty and writes a CSV report
+  locally (no Azure storage). Touches nothing in Intune. Safe to run any time.
 - **`-ReportOnly $false`: update.** Additionally PATCHes device Notes to append the warranty
-  fields. This is the write. It needs `DeviceManagementManagedDevices.ReadWrite.All` — the
-  only place in the whole project a write scope appears.
+  fields. This is the write. It needs `DeviceManagementManagedDevices.ReadWrite.All`, the
+  only write scope in the Zero-Access pipeline and its tools.
 
 ## Why persist to Notes at all? (the honest trade-off)
 
@@ -71,7 +71,7 @@ instead.
 
 ## Permissions
 
-- Report-only mode: `DeviceManagementManagedDevices.Read.All` + `Storage Blob Data Contributor`
+- Report-only mode: `DeviceManagementManagedDevices.Read.All` (no Azure storage role needed)
 - Update mode: `DeviceManagementManagedDevices.ReadWrite.All` (grant only if you run update mode)
 
 ## What we still don't know

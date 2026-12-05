@@ -49,9 +49,11 @@ Each is a real read-only runbook, and each pairs with a script page and a Power 
 
 - **[Build it yourself](build-it-yourself.md)** — empty subscription to read-only runbooks + a Power BI report.
 - **[Collection layer setup](azure-automation-setup.md)** — the Automation Account, Managed Identity, read-only Graph roles.
-- **[Enrichment tool](lenovo-warranty-enrichment.md)** — the one optional, human-run utility that can write. Fenced, opt-in, named openly.
+- **[Enrichment tool](lenovo-warranty-enrichment.md)**: the one optional, human-run utility in the pipeline that can write. It's opt-in and kept in `tools/`.
 
 !!! info "One honest exception"
-    The read-only guarantee covers the collection → agent path. The repo ships one *optional, human-run*
-    enrichment utility that can write device warranty into Notes. It's fenced off, opt-in, defaults to a
-    read-only report — and named openly rather than hidden.
+    The read-only guarantee covers the collection-to-agent path. The pipeline has one *optional, human-run*
+    enrichment utility that can write device warranty into Notes. It sits apart in `tools/` and defaults to a
+    read-only report, so it only writes if you opt in. It has its own page. The same repo also holds two group runbooks
+    (passkey readiness and app-based groups) that can change group membership. They aren't part of the
+    agent pipeline, and both default to DryRun.

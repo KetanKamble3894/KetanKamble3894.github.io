@@ -1,6 +1,6 @@
 ---
 title: About
-description: "Ketan Kamble — Modern Workplace Architect: 10 years in EUC, MD-102 & SC-300, WNUG Finland speaker, building Intune and Entra tooling in the open."
+description: "Ketan Kamble, Modern Workplace Architect: 10 years in EUC, MD-102 & SC-300, WNUG Finland speaker, building Intune and Entra tooling in the open."
 hide:
   - navigation
   - toc
@@ -12,7 +12,7 @@ hide:
     <span class="ah-eyebrow">About</span>
     <h1 class="ah-name">Ketan Kamble</h1>
     <div class="ah-role">Modern Workplace Architect · Intune · Entra · Graph</div>
-    <div class="ah-loc">📍 Finland — originally from Pune, India · मराठी माणूस</div>
+    <div class="ah-loc">📍 Finland, originally from Pune, India · मराठी माणूस</div>
     <div class="ah-socials">
       <a href="https://www.linkedin.com/in/ketan-kamble-012a1582" target="_blank" rel="noopener">LinkedIn</a>
       <a href="https://github.com/KetanKamble3894" target="_blank" rel="noopener">GitHub</a>
@@ -28,11 +28,11 @@ hide:
   <div class="stat"><b>Speaker</b><span>WNUG Finland</span></div>
 </div>
 
-I'm **Ketan Kamble**, a Modern Workplace Architect with **10 years** across End-User Computing and IT — designing and running Intune, Entra ID, Microsoft Graph, Autopilot, Defender, Azure Automation and Power BI environments. I build tooling **in the open** and write about what the portal is actually doing underneath: the Graph calls it fires and the permission each one needs.
+I'm **Ketan Kamble**, a Modern Workplace Architect with **10 years** across End-User Computing and IT, designing and running Intune, Entra ID, Microsoft Graph, Autopilot, Defender, Azure Automation and Power BI environments. I build tooling **in the open** and write about what the portal is actually doing underneath: the Graph calls it fires and the permission each one needs.
 
 <div class="pillars">
-  <div class="pillar"><span class="pi-k">Practical</span><p>Everything comes from a personal lab, reproduced before it's published — including the parts I got wrong. No theory-only posts.</p></div>
-  <div class="pillar"><span class="pi-k">Read-only by design</span><p>Every script is parameterised, uses only <code>.Read.All</code> Graph scopes, and runs under a Managed Identity. No stored secrets, no write access, nothing that can touch production.</p></div>
+  <div class="pillar"><span class="pi-k">Practical</span><p>The tool posts come from my personal lab and use synthetic data, and they keep the parts I got wrong. Posts about Microsoft changes are written from Microsoft's announcements and documentation. Every post says near the top how it was tested.</p></div>
+  <div class="pillar"><span class="pi-k">Read-only first</span><p>Most scripts use only read Graph permissions and run under a Managed Identity, with no stored secrets. A few can write, and each starts in a dry-run or report-only mode: the <a href="../scripts/auth-method-readiness-groups/">passkey readiness runbook</a>, the <a href="../scripts/app-based-entra-groups/">app-based Entra groups runbooks</a> and the <a href="../scripts/lenovo-warranty-enrichment/">Lenovo warranty tool</a>. Each one names its write permission on its own page.</p></div>
   <div class="pillar"><span class="pi-k">In the open</span><p>Scripts, reports and the flagship project are open source (MIT) on GitHub. If it helps you ship with more confidence, that's the point.</p></div>
 </div>
 
@@ -42,7 +42,7 @@ Microsoft Intune · Microsoft Entra ID · Microsoft Graph (v1.0 + beta) · Windo
 
 ## Certifications & continued learning
 
-The Microsoft associate track is the technical backbone — endpoint and identity, the core of the Modern Workplace:
+On the Microsoft side I hold the two associate certifications for endpoint and identity:
 
 <div class="cert-grid">
   <div class="cert">
@@ -57,29 +57,28 @@ The Microsoft associate track is the technical backbone — endpoint and identit
   </div>
 </div>
 
-Alongside the Microsoft track, I keep sharpening the architecture, delivery and analysis side of the craft — the part that turns tooling into outcomes:
+Alongside the Microsoft track, I've taken courses on architecture, delivery and business analysis:
 
-**Architecture & leadership** — Enterprise Architecture in Practice (PMI) · Enterprise Architecture Foundations · Leadership in Tech · Managing Project Stakeholders (PMI)
+**Architecture & leadership:** Enterprise Architecture in Practice (PMI), Enterprise Architecture Foundations, Leadership in Tech, Managing Project Stakeholders (PMI)
 
-**Business analysis & agile** — Agile Foundations (IIBA) · Business Analysis Foundations (IIBA) · Business Analysis for Project Managers (IIBA) · Business Analysis for Busy Professionals (IIBA)
+**Business analysis & agile:** Agile Foundations (IIBA), Business Analysis Foundations (IIBA), Business Analysis for Project Managers (IIBA), Business Analysis for Busy Professionals (IIBA)
 
 ## Community, speaking & events
 
-Staying close to the Intune and Entra community is a big part of how the work here stays grounded. I speak at user-group events, attend the conferences where the field is actually moving, and publish everything I build — including what I got wrong — in the open.
+I'm active in the Intune and Entra community. I speak at user-group events and go to community and Microsoft conferences, and the tools and write-ups on this site are public, including what I got wrong.
 
-From presenting to the Workplace Ninja community in Finland to sitting in the audience at Microsoft's own AI Tour, time in the room with other practitioners is where the honest, real-world lessons come from — and where a lot of what ends up on this site starts.
+A lot of what ends up on this site starts in a room with other admins, whether I'm presenting at the Workplace Ninja user group in Finland or sitting in the audience at Microsoft's AI Tour.
 
-- **Speaker** — Workplace Ninja User Group, Finland: *"The Automation Evolution: From Ideas to Impact"*
-- **Attendee** — Workplace Ninjas Belgium 2026
-- **Attendee** — Microsoft AI Tour, Helsinki 2026
-- **In the open** — scripts, Power BI reports and behind-the-portal deep-dives, all on ketankamble.com
+- **Speaker:** Workplace Ninja User Group, Finland: *"The Automation Evolution: From Ideas to Impact"*
+- **Attendee:** Workplace Ninjas Belgium 2026
+- **Attendee:** Microsoft AI Tour, Helsinki 2026
 
 <div class="community">
   <img src="../assets/img/about/wnug-finland.jpg" alt="Ketan Kamble speaking at Workplace Ninja User Group Finland" class="comm-photo">
   <div class="comm-body">
     <span class="comm-badge">Speaker</span>
-    <h3>Workplace Ninja User Group — Finland</h3>
-    <p>I spoke at Workplace Ninja User Group Finland on <b>"The Automation Evolution: From Ideas to Impact"</b> — how read-only Azure Automation and Microsoft Graph turn day-to-day endpoint questions into reports you can actually act on. Sharing what works (and what didn't) with the local Intune and Entra community is exactly the kind of "in the open" I care about.</p>
+    <h3>Workplace Ninja User Group, Finland</h3>
+    <p>I spoke at Workplace Ninja User Group Finland on <b>"The Automation Evolution: From Ideas to Impact"</b>, about how read-only Azure Automation and Microsoft Graph answer day-to-day endpoint questions with reports you can act on. The audience was the local Intune and Entra community, and I talked through what worked and what didn't.</p>
   </div>
 </div>
 
@@ -88,7 +87,7 @@ From presenting to the Workplace Ninja community in Finland to sitting in the au
   <div class="comm-body">
     <span class="comm-badge alt">Attendee</span>
     <h3>Workplace Ninjas Belgium 2026</h3>
-    <p>I attended Workplace Ninjas Belgium 2026 — one of Europe's sharpest gatherings for Intune, Entra and endpoint-security practitioners. Staying close to how the best in the field actually solve these problems is how the writing here stays current and honest.</p>
+    <p>I attended Workplace Ninjas Belgium 2026, a community conference for Intune, Entra and endpoint-security admins. I went to hear how other admins deal with the same problems in their own tenants.</p>
   </div>
 </div>
 
@@ -96,20 +95,20 @@ From presenting to the Workplace Ninja community in Finland to sitting in the au
   <img src="../assets/img/about/msft-aitour-helsinki.jpg" alt="Ketan Kamble at Microsoft AI Tour, Helsinki 2026" class="comm-photo">
   <div class="comm-body">
     <span class="comm-badge alt">Attendee</span>
-    <h3>Microsoft AI Tour — Helsinki 2026</h3>
-    <p>I attended Microsoft AI Tour in Helsinki — Microsoft's own look at where AI and the Modern Workplace are heading. Hearing the platform direction first-hand, straight from the source, is part of keeping the tooling and writing here aligned with where Intune, Entra and Copilot are actually going.</p>
+    <h3>Microsoft AI Tour, Helsinki 2026</h3>
+    <p>I attended Microsoft AI Tour in Helsinki, Microsoft's event on its AI and Modern Workplace plans. Hearing the roadmap from Microsoft directly helps me pick what to build and write about next for Intune, Entra and Copilot.</p>
   </div>
 </div>
 
 ## The flagship: Zero-Access Agent
 
-The idea I'm best known for is the **[Zero-Access Agent](../projects/zero-access-agent/index.md)** — an AI that answers questions about an endpoint fleet **without ever touching a live system**. Read-only collectors export sanitized snapshots; Power BI and the agent read only those. The permission boundary is enforced by *architecture*, not by asking a model to behave. Give the AI the reports — never the systems.
+My main project is the **[Zero-Access Agent](../projects/zero-access-agent/index.md)**, an AI that answers questions about an endpoint fleet **without ever touching a live system**. Read-only collectors export sanitised snapshots; Power BI and the agent read only those. The agent has no access to the tenant at all, so the boundary holds whatever the model decides to do.
 
 ## Connect
 
-- :material-linkedin: **[LinkedIn](https://www.linkedin.com/in/ketan-kamble-012a1582)** — say hello
-- :material-github: **[GitHub](https://github.com/KetanKamble3894)** — every script and project
+- :material-linkedin: **[LinkedIn](https://www.linkedin.com/in/ketan-kamble-012a1582)**: say hello
+- :material-github: **[GitHub](https://github.com/KetanKamble3894)**: every script and project
 
 ---
 
-*Independent content — not affiliated with, sponsored by, or endorsed by Microsoft. Microsoft, Intune, Entra, Microsoft Graph, Azure and Power BI are trademarks of the Microsoft group of companies. Everything here comes from a personal lab.*
+*Independent content, not affiliated with, sponsored by, or endorsed by Microsoft. Microsoft, Intune, Entra, Microsoft Graph, Azure and Power BI are trademarks of the Microsoft group of companies. Tools and tool posts come from a personal lab with synthetic data, and posts about Microsoft changes are written from Microsoft's announcements and documentation.*

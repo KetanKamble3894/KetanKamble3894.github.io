@@ -658,3 +658,12 @@ html { font-size: 118.75%; }
   .mermaid-live{justify-content:flex-start;-webkit-overflow-scrolling:touch}
   .mermaid-live svg{min-width:600px;max-width:none}
 }
+
+/* "How this was tested" label after a post's opener (hooks/post_extras.py). */
+.md-typeset .kk-tested {
+  margin: .4rem 0 1rem; padding: .45rem .75rem; font-size: .72rem; line-height: 1.45;
+  color: var(--md-default-fg-color--light);
+  border-left: 3px solid var(--md-accent-fg-color);
+  background: var(--md-code-bg-color); border-radius: 0 6px 6px 0;
+}
+.md-typeset .kk-tested__k { font-weight: 700; color: var(--md-default-fg-color); margin-right: .35rem; }
