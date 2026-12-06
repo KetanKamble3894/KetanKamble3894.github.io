@@ -70,11 +70,12 @@ I'm active in the Intune and Entra community. I speak at user-group events and g
 A lot of what ends up on this site starts in a room with other admins, whether I'm presenting at the Workplace Ninja user group in Finland or sitting in the audience at Microsoft's AI Tour.
 
 - **Speaker:** Workplace Ninja User Group, Finland: *"The Automation Evolution: From Ideas to Impact"*
+- **Attendee:** Workplace Ninja Summit 2026, Baden, Switzerland
 - **Attendee:** Workplace Ninjas Belgium 2026
 - **Attendee:** Microsoft AI Tour, Helsinki 2026
 
 <div class="community">
-  <img src="../assets/img/about/wnug-finland.jpg" alt="Ketan Kamble speaking at Workplace Ninja User Group Finland" class="comm-photo">
+  <img src="../assets/img/about/wnug-finland.jpg" alt="Ketan Kamble speaking at Workplace Ninja User Group Finland" class="comm-photo" width="772" height="762" loading="lazy">
   <div class="comm-body">
     <span class="comm-badge">Speaker</span>
     <h3>Workplace Ninja User Group, Finland</h3>
@@ -83,7 +84,16 @@ A lot of what ends up on this site starts in a room with other admins, whether I
 </div>
 
 <div class="community">
-  <img src="../assets/img/about/wpninjas-belgium.jpg" alt="Workplace Ninjas Belgium 2026" class="comm-photo">
+  <img src="../assets/img/about/wpninja-summit-2026.jpg" alt="Ketan Kamble at Workplace Ninja Summit 2026 in Baden, Switzerland" class="comm-photo" width="480" height="640" loading="lazy">
+  <div class="comm-body">
+    <span class="comm-badge alt">Attendee</span>
+    <h3>Workplace Ninja Summit 2026, Baden, Switzerland</h3>
+    <p>I spent four days at Workplace Ninja Summit in Baden, a community conference for people who run Intune, Entra and Windows fleets. The best part was talking with admins who were open about what works in their tenants and what doesn't. I also won a book from one of the speakers by answering his question on AI governance, a topic I write about here too.</p>
+  </div>
+</div>
+
+<div class="community">
+  <img src="../assets/img/about/wpninjas-belgium.jpg" alt="Ketan Kamble at Workplace Ninjas Belgium 2026" class="comm-photo" width="800" height="1277" loading="lazy">
   <div class="comm-body">
     <span class="comm-badge alt">Attendee</span>
     <h3>Workplace Ninjas Belgium 2026</h3>
@@ -92,7 +102,7 @@ A lot of what ends up on this site starts in a room with other admins, whether I
 </div>
 
 <div class="community">
-  <img src="../assets/img/about/msft-aitour-helsinki.jpg" alt="Ketan Kamble at Microsoft AI Tour, Helsinki 2026" class="comm-photo">
+  <img src="../assets/img/about/msft-aitour-helsinki.jpg" alt="Ketan Kamble at Microsoft AI Tour, Helsinki 2026" class="comm-photo" width="1400" height="1050" loading="lazy">
   <div class="comm-body">
     <span class="comm-badge alt">Attendee</span>
     <h3>Microsoft AI Tour, Helsinki 2026</h3>
