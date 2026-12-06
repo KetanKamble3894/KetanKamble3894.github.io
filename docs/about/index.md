@@ -7,7 +7,7 @@ hide:
 ---
 
 <div class="about-hero">
-  <img src="../assets/headshot/ketan.jpg" alt="Ketan Kamble" class="ah-photo">
+  <img src="../assets/headshot/ketan.webp" alt="Ketan Kamble" class="ah-photo" width="128" height="128">
   <div class="ah-body">
     <span class="ah-eyebrow">About</span>
     <h1 class="ah-name">Ketan Kamble</h1>
