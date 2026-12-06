@@ -19,4 +19,4 @@ Most of what I write lands in a few areas: **[Behind the portal](category/behind
 [Microsoft changes](category/microsoft-changes/){ .topic-chip }
 </nav>
 
-New posts also go out on the [RSS feed](/feed_rss_created.xml), and there's an [Intune-only feed](/feed_intune.xml) too.
+New posts also go out by RSS, and there's a separate feed for just the Intune posts. [Here's how to follow them](../follow.md).
