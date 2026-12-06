@@ -35,6 +35,7 @@ PERSON = {
     "name": "Ketan Kamble",
     "url": SITE + "/about/",
     "jobTitle": "Modern Workplace Architect",
+    "image": SITE + "/assets/headshot/ketan.jpg",
     "knowsAbout": [
         "Microsoft Intune",
         "Microsoft Entra ID",
