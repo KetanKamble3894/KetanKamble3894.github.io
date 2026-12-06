@@ -27,10 +27,10 @@ TAG = "Intune"
 CREATED = "feed_rss_created.xml"
 UPDATED = "feed_rss_updated.xml"
 TARGET = "feed_intune.xml"
-LOGO_PATH = "assets/img/avatar/ketan-avatar.png"
+LOGO_PATH = "assets/headshot/ketan-144.jpg"  # RSS 2.0 caps the channel image at 144px wide
 FEED_DESCRIPTION = (
-    "Intune-tagged posts from Ketan Kamble — Microsoft Intune, "
-    "read-only by design, explained underneath the portal."
+    "Intune-tagged posts from Ketan Kamble: Microsoft Intune, "
+    "read-only first, explained underneath the portal."
 )
 
 
