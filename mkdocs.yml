@@ -77,6 +77,10 @@ plugins:
       post_url_format: "{slug}"
   - rss:
       match_path: "blog/posts/.*"
+      # No XSLT stylesheet: Chrome and Edge are removing XSLT, and feed readers
+      # don't need it. The site's own RSS links point to docs/follow.md, which
+      # explains the feeds; opening a feed URL directly shows raw XML.
+      stylesheet: ""
       date_from_meta:
         # Set per post by hooks/lastmod.py from the front matter dates.
         as_creation: rss_created
