@@ -1,9 +1,10 @@
 ---
-title: "App-based Entra groups to replace SCCM collections"
-description: "SCCM is winding down and Intune has no collections. Two Azure Automation runbooks keep Entra groups in sync with which devices actually have an app installed."
+title: "Intune policy assignments at scale: app-based groups"
+title_suffix: false
+description: "Assigning Intune policies at scale gets messy fast. See how app-based Entra groups replace SCCM collections, cut assignment sprawl and keep targeting readable."
 date:
   created: 2026-08-26
-  updated: 2026-12-05
+  updated: 2026-12-07
 slug: app-based-entra-groups-replace-sccm-collections
 draft: false
 comments: true
@@ -19,13 +20,15 @@ tags:
   - App deployment
 ---
 
-# App-based Entra groups to replace SCCM collections
+# Intune policy assignments at scale: app-based Entra groups to replace SCCM collections
 
 ![Cover: two Azure Automation runbooks reading Intune detected-apps inventory and keeping an Entra group per app in sync with the devices that have it installed](../../assets/img/banners/app-based-entra-groups.webp){ .post-cover width="1200" height="630" fetchpriority=high }
 
-We have been winding down Microsoft Configuration Manager, what most of us still call SCCM, like everyone else. The thing I miss most is not the console, it's collections. A collection that says "every device that has this app installed" was how we targeted an update, and Intune has nothing like it.
+Intune policy and app assignments get messy at scale because Intune targets Entra groups, narrowed at most by an assignment filter, and nothing builds a group of "every device that has this app installed" for you. So the groups end up hand-kept, synced from SCCM until SCCM goes away, or copied per app until nobody can read the assignments. The fix I use is app-based Entra groups: two Azure Automation runbooks that keep one assigned group per app in sync with Intune's detected-apps inventory.
 
-Ugur Koc already wrote a script that rebuilds that idea from Intune's own inventory, and it's where I started. On a normal tenant it works well. On our 17,500-device estate it didn't, so I re-engineered it for scale and for running unattended, and that re-engineering is what this post is really about.
+A lot of shops are winding down Microsoft Configuration Manager, what most people still call SCCM, and what I miss most from it is collections. A collection that said "every device that has this app installed" was how you targeted an update, and Intune has nothing like it.
+
+Ugur Koc already wrote a script that rebuilds that idea from Intune's own inventory, and it's where I started. On a normal tenant it works well. In a tenant with well over ten thousand devices it gets slow, so I re-engineered it for scale and for running unattended, and that re-engineering is what this post is really about.
 
 This one is also different from most of what I write here. It writes. It changes Entra group membership, so I can't dress it up as read-only. What I did instead was make the writing part paranoid, and that turned out to be the interesting bit.
 
@@ -38,13 +41,13 @@ This one is also different from most of what I write here. It writes. It changes
 !!! tip "The short version"
     Intune has no SCCM-style collections, and an Entra dynamic group can't build membership from Intune inventory like "devices that have app X installed". So two Azure Automation runbooks do it: one creates an assigned Entra group per discovered app, the other keeps each group's membership in sync with Intune's detected-apps data. It runs as a Managed Identity, it's dry-run by default, and every removal is guarded so a failed inventory read can't quietly empty a group. It's a re-engineering of Ugur Koc's original script for a large, unattended estate.
 
-## The gap: no collections, and dynamic groups can't see apps
+## What are the challenges with Intune policy assignments at scale?
 
-Two facts, and the whole problem sits between them.
+Intune assigns apps and policies to Entra security groups, optionally narrowed with an assignment filter, and that's it. At a few hundred devices you can keep those groups by hand. At tens of thousands you can't, and the group you'd want most, every device that has a given app, is the one neither Intune nor Entra will build for you. That gap is where assignment sprawl comes from, and it's why assignments get hard to explain a year later.
 
-Intune has no collections. It targets Entra security groups, optionally narrowed with an assignment filter, and that's it. There's no object that means "the set of devices matching this rule" the way an SCCM collection did.
+Intune has no collections. There's no object that means "the set of devices matching this rule" the way an SCCM collection did.
 
-And an Entra dynamic group can't fill that gap, because dynamic device rules only see Entra device attributes. Things like `deviceOSType`, `deviceModel`, `enrollmentProfileName`, the extension attributes. They cannot read Intune inventory. There is no dynamic rule for "has Microsoft Project installed", because installed-app data lives in Intune, not on the Entra device object. Microsoft's own answer for app-based targeting is assignment filters, which help at assignment time but still don't give you a reusable group you can point other things at.
+And an Entra dynamic group can't fill that gap, because dynamic device rules only see Entra device attributes. Things like `deviceOSType`, `deviceModel`, `enrollmentProfileName`, the extension attributes. They cannot read Intune inventory. There is no dynamic rule for "has Microsoft Project installed", because installed-app data lives in Intune, not on the Entra device object. Assignment filters don't cover it either. They narrow an assignment by device properties such as model, OS SKU or ownership, and installed apps aren't one of those properties.
 
 While SCCM was around, the workaround was to let it own the collection and sync that to an Entra group. Take SCCM away and the workaround goes with it. So the group has to come from somewhere else, and the only place that knows which device has which app is Intune's detected-apps inventory.
 
@@ -76,13 +79,13 @@ The runbook handles it with name matching. You give it a pattern, and for every 
 
 The flip side is just as handy. If you actually care about one version, say you're hunting devices still on an old TeamViewer 9 so you can replace it, you match that exact name and it gets its own group. You decide where the line sits per app, on purpose. What you don't want is to aim it at every detected app with no pattern, because then you really do get a group for every name and every version, and that's a mess nobody asked for.
 
-## Re-engineered for 17,500 devices
+## Re-engineered for large tenants
 
-Credit where it's due. Ugur Koc's original does exactly this job and proves the idea cleanly, and on a normal tenant it's all you need. Ours is that same idea rebuilt for a 17,500-device estate that has to run on a schedule with nobody watching, and every difference is about scale or safety.
+Credit where it's due. Ugur Koc's original does exactly this job and proves the idea cleanly, and on a normal tenant it's all you need. Mine is the same idea rebuilt for a tenant with well over ten thousand devices that has to run on a schedule with nobody watching, and every difference is about scale or safety.
 
-The original resolves devices one at a time. It pulls the managed devices, then makes a separate Graph call to resolve each one to its Entra object. At seventeen and a half thousand devices that's thousands of round trips and hours of runtime, with Graph throttling you with 429s most of the way. It also creates and changes groups by default with the dry run as the opt-in, keeps no record of what it did, and has nothing stopping a partial read from driving wrong removals. That isn't a knock on it, it's just built for a different size of tenant.
+The original resolves devices one at a time. It pulls the managed devices, then makes a separate Graph call to resolve each one to its Entra object. At that size that's one round trip per device and hours of runtime, with Graph throttling you with 429s most of the way. It also creates and changes groups by default with the dry run as the opt-in, keeps no record of what it did, and has nothing stopping a partial read from driving wrong removals. That isn't a knock on it, it's just built for a different size of tenant.
 
-Ours turns the same job into a handful of paged sweeps. It reads all the managed devices once and all the Entra devices once, and builds two in-memory hashtable lookups keyed on the ids it needs. After that every device resolves with a dictionary hit instead of an API call, so a full run finishes in minutes instead of hours and the throttling mostly goes away. On top of that, report-only is the default, every run writes a preview or applied CSV so there's an audit trail, and the removal gates below mean a scheduled run would rather do nothing than do the wrong thing. That last part is the whole reason it can run on a timer at all.
+Mine turns the same job into a handful of paged sweeps. It reads all the managed devices once and all the Entra devices once, and builds two in-memory hashtable lookups keyed on the ids it needs. After that every device resolves with a dictionary hit instead of an API call, so a full run finishes in minutes instead of hours and the throttling mostly goes away. On top of that, report-only is the default, every run writes a preview or applied CSV so there's an audit trail, and the removal gates below mean a scheduled run would rather do nothing than do the wrong thing. That last part is the whole reason it can run on a timer at all.
 
 ## The mapping nobody enjoys
 
@@ -235,23 +238,18 @@ That's working as designed, it just isn't obvious. Required means Intune keeps t
 
 ## FAQ
 
-**Does Intune have anything like SCCM collections?** No. It only assigns to Entra security groups, and an assignment filter just narrows an existing assignment. There's no collection object, so a reusable "set of devices matching a rule" has to come from a group you keep current yourself.
+**Does Intune have anything like SCCM collections?** No. Intune only assigns to Entra security groups, and an assignment filter just narrows an existing assignment. There's no collection object, so a reusable set of devices matching a rule has to come from a group you keep current yourself.
 
-**Isn't this just Ugur Koc's script?** The idea and the first working version are his, and this started from it. What's different here is scale and unattended safety: two bulk hashtable lookups instead of a Graph call per device, so a full run is minutes not hours, report-only by default, a CSV audit trail on every run, and removal gates that fail closed on a partial read. Credit to him for proving the concept.
+**How do you assign Intune apps and policies to devices that have a specific app installed?** Keep an assigned Entra group per app in sync with Intune's detected-apps inventory, then assign to that group. Entra dynamic groups and assignment filters can't see installed apps, so a runbook does the sync.
 
-**Can't an Entra dynamic group do this?** Not for installed apps. Dynamic device rules only evaluate Entra device attributes, not Intune inventory, so there's no rule for "has app X installed". That's the whole reason these groups are assigned and kept in sync by a runbook.
-
-**Why assigned groups and not dynamic?** Because you can't write members into a dynamic group. Entra owns a dynamic group's membership and rejects manual or automated adds and removes, so the automation needs plain assigned groups.
-
-**What stops a bad run from emptying a group?** Three gates before any removal: none-resolved is treated as a mapping failure, the resolved count has to reconcile with Graph's own device count, and no run may drop more than half a group. If any trips, removals are skipped and the adds still run. It's also dry-run by default.
-
-**What permissions does it hold?** The reads for Intune devices, detected apps and Entra devices, plus writes that differ by runbook. The creator needs `Group.ReadWrite.All` to make the groups, and the refresh needs only `GroupMember.ReadWrite.All` for membership. Run both under one identity and it holds `Group.ReadWrite.All`, which covers both. It also needs the Azure role Storage Blob Data Contributor for the CSV.
+**What stops the sync from emptying a group by mistake?** Three checks run before any removal. A run where no device resolves is treated as a mapping failure, the resolved count has to reconcile with Graph's own device count, and no run may drop more than half a group. If any check trips, removals are skipped and the adds still run, and the runbook is dry-run by default.
 
 ## References, Microsoft documentation
 
 - **Create an Azure Automation account** (where both runbooks live): [learn.microsoft.com](https://learn.microsoft.com/en-us/azure/automation/quickstarts/create-azure-automation-account-portal)
 - **Enable a managed identity for the Automation account** (the runbooks run as this, no stored secret): [learn.microsoft.com](https://learn.microsoft.com/en-us/azure/automation/quickstarts/enable-managed-identity)
 - **Add groups to organize users and devices** (Intune targets Entra groups, not collections): [learn.microsoft.com](https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/groups-add)
+- **Assignment filter device properties** (what a filter can match on, and installed apps aren't on the list): [learn.microsoft.com](https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/filters-device-properties)
 - **Dynamic membership rules for groups** (device attributes a dynamic rule can use): [learn.microsoft.com](https://learn.microsoft.com/en-us/entra/identity/users/groups-dynamic-membership)
 - **List detectedApps** and the detectedApp resource (its `managedDevices` navigation): [learn.microsoft.com](https://learn.microsoft.com/en-us/graph/api/intune-devices-detectedapp-list?view=graph-rest-1.0)
 - **Add members** (`members@odata.bind`, max 20 per request) and **Remove member** (`$ref`): [learn.microsoft.com](https://learn.microsoft.com/en-us/graph/api/group-post-members?view=graph-rest-1.0)
@@ -269,39 +267,23 @@ That's working as designed, it just isn't obvious. Required means Intune keeps t
       "name": "Does Intune have anything like SCCM collections?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. Intune only assigns to Entra security groups, and an assignment filter just narrows an existing assignment. There is no collection object, so a reusable set of devices matching a rule has to come from a group you keep current yourself."
+        "text": "No. Intune only assigns to Entra security groups, and an assignment filter just narrows an existing assignment. There's no collection object, so a reusable set of devices matching a rule has to come from a group you keep current yourself."
       }
     },
     {
       "@type": "Question",
-      "name": "Can an Entra dynamic group build membership from installed apps?",
+      "name": "How do you assign Intune apps and policies to devices that have a specific app installed?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not for installed apps. Dynamic device rules only evaluate Entra device attributes, not Intune inventory, so there is no rule for has app X installed. That is why these groups are assigned and kept in sync by a runbook."
+        "text": "Keep an assigned Entra group per app in sync with Intune's detected-apps inventory, then assign to that group. Entra dynamic groups and assignment filters can't see installed apps, so a runbook does the sync."
       }
     },
     {
       "@type": "Question",
-      "name": "Why assigned groups and not dynamic groups?",
+      "name": "What stops the sync from emptying a group by mistake?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Because you cannot write members into a dynamic group. Entra owns a dynamic group's membership and rejects manual or automated adds and removes, so the automation needs plain assigned groups."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What stops a bad run from emptying a group?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Three gates before any removal: none-resolved is treated as a mapping failure, the resolved count must reconcile with Graph's own device count, and no run may drop more than half a group. If any trips, removals are skipped and the adds still run. It is also dry-run by default."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "What Graph permissions does it hold?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "The reads for Intune devices, detected apps and Entra devices, plus writes that differ by runbook. The creator runbook needs Group.ReadWrite.All to create the groups, and the refresh runbook needs only GroupMember.ReadWrite.All for membership. Run both under one identity and it holds Group.ReadWrite.All. It also needs the Azure role Storage Blob Data Contributor to export its CSV."
+        "text": "Three checks run before any removal. A run where no device resolves is treated as a mapping failure, the resolved count has to reconcile with Graph's own device count, and no run may drop more than half a group. If any check trips, removals are skipped and the adds still run, and the runbook is dry-run by default."
       }
     }
   ]

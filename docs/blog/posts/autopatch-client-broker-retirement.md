@@ -1,7 +1,9 @@
 ---
 title: "Windows Autopatch Client Broker retirement"
-description: "Windows Autopatch Client Broker retirement: what Intune's Remove option does, the 1 February 2027 date, and what to do with a Win32 package and endpoints."
-date: 2026-12-04
+description: "Windows Autopatch Client Broker retirement (MC1577060): what changes, who is affected and what to check before the app update shortly after 1 February 2027."
+date:
+  created: 2026-12-04
+  updated: 2026-12-07
 slug: windows-autopatch-client-broker-retirement-mc1577060
 draft: false
 comments: true
@@ -19,9 +21,9 @@ tags:
 
 ![Windows Autopatch Client Broker is retiring. The Intune Remove option deletes the app from Intune, and devices lose it either through an Uninstall assignment or through an app update Microsoft plans for shortly after 1 February 2027](../../assets/img/banners/autopatch-client-broker-retirement.webp){ .post-cover width="1200" height="630" fetchpriority=high }
 
-Microsoft is retiring the Windows Autopatch Client Broker (MC1577060, KB5138362), and nothing needs to change to keep Autopatch working. It should disappear from devices with an app update Microsoft plans for shortly after 1 February 2027. Until then, Intune has a removal option for it under Manage client broker, and its Remove button does less than the name suggests: it deletes the app from Intune without immediately uninstalling it from devices.
+Microsoft is retiring the Windows Autopatch Client Broker (MC1577060, KB5138362): Autopatch keeps working without it, and an app update Microsoft plans for shortly after 1 February 2027 should take it off devices. If you want it gone sooner, assign it as Uninstall first, because the Remove button under Manage client broker only deletes the app from Intune and doesn't uninstall it from devices straight away.
 
-If you'd rather have it off your connected devices sooner, uninstall it before you delete it.
+If you packaged Client Broker yourself as a Win32 app, the retirement guidance doesn't cover that package, so plan its removal yourself.
 
 <!-- more -->
 

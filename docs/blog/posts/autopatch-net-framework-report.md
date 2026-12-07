@@ -1,7 +1,10 @@
 ---
-title: "Windows Autopatch .NET Framework report"
-description: "Windows Autopatch .NET Framework updates report shows each device's status for one .NET release. How to filter it in Intune, and which devices it leaves out."
-date: 2026-12-03
+title: "Windows Autopatch .NET Framework updates report"
+title_suffix: false
+description: "Windows Autopatch .NET Framework updates report: what it shows, how to read it and which devices need action first. Written for admins who run Autopatch."
+date:
+  created: 2026-12-03
+  updated: 2026-12-07
 slug: windows-autopatch-net-framework-updates-report
 draft: false
 comments: true
@@ -19,9 +22,9 @@ tags:
 
 ![Banner for the Windows Autopatch .NET Framework updates report, which shows each device's status for one release. Windows 10 ESU devices show as Not applicable and .NET Framework 3.5 isn't managed by Autopatch](../../assets/img/banners/autopatch-net-framework-report.webp){ .post-cover width="1200" height="630" fetchpriority=high }
 
-From 1 December 2026, Windows Autopatch has a .NET Framework updates report in the Intune admin center (MC1575634). You pick one release and it lists every device's status for it, including the ones still waiting for someone to approve it.
+The Windows Autopatch .NET Framework updates report, in the Intune admin center since 1 December 2026 (MC1575634), shows every device's status for one .NET Framework release you pick, including devices still waiting for someone to approve it. Autopatch only manages .NET Framework updates on Windows 11 devices in a quality update policy, so filter the list down to the devices the release applies to, then look at Needs review and Failed first.
 
-Autopatch manages .NET Framework updates only on Windows 11 devices in a quality update policy, but the device list shows every device in your tenant. Filter it down to the devices the release applies to before you read anything into the numbers.
+The device list starts with every device in your tenant, which is why the numbers look wrong until that filter is on.
 
 <!-- more -->
 
