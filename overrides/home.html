@@ -118,8 +118,12 @@
   .tl{width:10px;height:10px;border-radius:50%}.tl.r{background:#ff5f57}.tl.y{background:#febc2e}.tl.g{background:#28c840}
   .panel-title{margin-left:8px;font-size:12px;color:var(--muted-2)}
   .flow{padding:16px;display:flex;flex-direction:column;gap:8px;position:relative}
-  .stage{display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:11px;border:1px solid var(--border);background:var(--surface-2);transition:border-color .3s,background .3s,transform .3s}
-  .stage.lit{border-color:var(--brand);background:color-mix(in srgb,var(--brand) 8%,var(--surface));transform:translateX(3px)}
+  .stage{position:relative;isolation:isolate;display:flex;align-items:center;gap:12px;padding:11px 13px;border-radius:11px;border:1px solid var(--border);background:var(--surface-2);transition:transform .3s}
+  /* Highlight is a separate layer that only fades (opacity), so it animates without repainting
+     the box. z-index:-1 inside the stage's own stacking context keeps it behind the text. */
+  .stage::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1px solid var(--brand);background:color-mix(in srgb,var(--brand) 8%,var(--surface));opacity:0;transition:opacity .3s;z-index:-1;pointer-events:none}
+  .stage.lit{transform:translateX(3px)}
+  .stage.lit::after{opacity:1}
   .stage .n{width:25px;height:25px;flex:none;border-radius:7px;display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-2))}
   .stage .lbl{font-weight:600;font-size:13px}
   .stage .meta{margin-left:auto;font-size:10.5px;color:var(--muted-2);font-weight:600}
@@ -127,6 +131,7 @@
   .arrow{height:8px;display:grid;place-items:center;color:var(--border-2);font-size:11px}
   .packet{position:absolute;left:29px;top:26px;width:10px;height:10px;border-radius:50%;background:var(--brand);box-shadow:0 0 12px 3px color-mix(in srgb,var(--brand) 70%,transparent);z-index:3;opacity:0;will-change:transform;animation:travel 5s linear infinite}
   @keyframes travel{0%{transform:translateY(0);opacity:0}5%{opacity:1}95%{opacity:1}100%{transform:translateY(274px);opacity:0}}
+  @media(prefers-reduced-motion:reduce){.packet{animation:none;opacity:0}.stage{transition:none}}
 
   /* explore cards, neutral surfaces, single teal accent (no rainbow) */
   .explore{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
@@ -388,8 +393,22 @@
   var sysDark=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches;
   apply(stored ? stored==='dark' : sysDark);
   btn.addEventListener('click',function(){ var dark=!b.classList.contains('dark'); apply(dark); try{localStorage.setItem('kk-theme',dark?'dark':'light');}catch(e){} });
-  var stages=document.querySelectorAll('.flow .stage'),i=0;
-  setInterval(function(){ stages.forEach(function(s){s.classList.remove('lit');}); if(stages[i])stages[i].classList.add('lit'); i=(i+1)%stages.length; },1000);
+  // Pipeline card: light one stage per second, only while the card is on screen, the tab is
+  // visible and the visitor hasn't asked for reduced motion.
+  var stages=document.querySelectorAll('.flow .stage'),i=0,timer=null,onScreen=true;
+  var still=window.matchMedia ? matchMedia('(prefers-reduced-motion: reduce)') : null;
+  function step(){ stages.forEach(function(s){s.classList.remove('lit');}); stages[i].classList.add('lit'); i=(i+1)%stages.length; }
+  function start(){ if(!timer && stages.length && onScreen && !document.hidden && !(still && still.matches)){ step(); timer=setInterval(step,1000); } }
+  function stop(){ if(timer){ clearInterval(timer); timer=null; } }
+  if(stages.length){
+    if(window.IntersectionObserver){
+      new IntersectionObserver(function(es){ onScreen=es[es.length-1].isIntersecting; onScreen?start():stop(); }).observe(document.querySelector('.flow'));
+    } else { start(); }
+    document.addEventListener('visibilitychange',function(){ document.hidden?stop():start(); });
+    if(still && still.addEventListener){
+      still.addEventListener('change',function(e){ if(e.matches){ stop(); stages.forEach(function(s){s.classList.remove('lit');}); } else { start(); } });
+    }
+  }
   // On-scroll reveal. body.js gates the hidden start state so no-JS visitors see everything.
   b.classList.add('js');
   var reveals=document.querySelectorAll('.reveal');
