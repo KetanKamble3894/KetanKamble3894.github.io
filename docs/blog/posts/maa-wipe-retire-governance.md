@@ -1,7 +1,9 @@
 ---
 title: "Governing Intune device wipes with Multi Admin Approval"
 description: "Intune Multi Admin Approval puts device wipe and retire behind a second admin, but nobody watches the queue. A read-only runbook that alerts, tickets and reports."
-date: 2026-08-19
+date:
+  created: 2026-08-19
+  updated: 2026-12-07
 slug: governing-device-wipes-multi-admin-approval
 draft: false
 comments: true
@@ -205,6 +207,7 @@ The same summary stats snapshot also drops into the `agent-data/` feed for the [
 ## More in this series
 
 - [Graph 412: Intune MAA gates writes](multi-admin-approval-graph-api.md), what MAA does to app authenticated Graph writes.
+- [PIM custom extensions are GA](entra-pim-custom-extensions.md), a similar gate for Entra role activations, where your own API makes the call.
 - [The read-only AI agent that can't touch your tenant](the-ai-agent-that-cant-touch-your-tenant.md), where the summary stats snapshot goes next.
 - [The 403 that started Zero-Access](zero-access-origin-story.md), where read-only by design came from.
 
