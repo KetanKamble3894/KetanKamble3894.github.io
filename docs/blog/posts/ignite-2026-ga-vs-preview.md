@@ -5,6 +5,7 @@ date:
   created: 2026-11-20
   updated: 2026-12-05
 slug: ignite-2026-ga-vs-preview-admins
+ga_watch: "The items under Still in preview after Ignite 2026 (Book of News and each product's what's new)"
 draft: false
 comments: true
 categories:

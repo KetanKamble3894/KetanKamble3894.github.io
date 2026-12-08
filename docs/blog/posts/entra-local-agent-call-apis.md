@@ -5,6 +5,7 @@ date:
   created: 2026-12-04
   updated: 2026-12-05
 slug: entra-local-agent-call-apis-as-user-preview
+ga_watch: "Local agents calling APIs as the user (Microsoft Entra Agent ID), preview"
 draft: false
 comments: true
 categories:

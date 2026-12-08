@@ -4,7 +4,7 @@ title_suffix: false
 description: "Entra SMS/voice MFA retirement on 1 Feb 2027 (MC1426371): a runbook that finds phone-only users and groups them by passkey readiness, dry run by default."
 date:
   created: 2026-10-22
-  updated: 2026-12-05
+  updated: 2026-12-08
 slug: passkey-readiness-entra-auth-method-groups
 draft: false
 comments: true
@@ -170,6 +170,7 @@ Not by default. It starts as a dry run, and when you turn that off it only chang
 
 - [App-based Entra groups to replace SCCM collections](app-based-entra-groups.md), the same assigned-groups pattern for apps
 - [Entra local agents calling APIs as the user](entra-local-agent-call-apis.md), consent and agent identities in the Agent ID preview
+- [Entra External ID credential management API preview](entra-external-id-credential-management-api.md), passkeys for customers in an external tenant, managed from your own app
 - [Auth Method Readiness Groups](../../scripts/auth-method-readiness-groups.md), the script page
 
 ## References
