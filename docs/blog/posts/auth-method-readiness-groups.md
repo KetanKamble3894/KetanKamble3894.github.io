@@ -171,6 +171,7 @@ Not by default. It starts as a dry run, and when you turn that off it only chang
 - [App-based Entra groups to replace SCCM collections](app-based-entra-groups.md), the same assigned-groups pattern for apps
 - [Entra local agents calling APIs as the user](entra-local-agent-call-apis.md), consent and agent identities in the Agent ID preview
 - [Entra External ID credential management API preview](entra-external-id-credential-management-api.md), passkeys for customers in an external tenant, managed from your own app
+- [Entra account recovery: register a passkey without a TAP](entra-account-recovery-passkey.md), Verified ID recovery that ends with a passkey on supported devices
 - [Auth Method Readiness Groups](../../scripts/auth-method-readiness-groups.md), the script page
 
 ## References
