@@ -26,6 +26,7 @@ HOOKS = ROOT / "docs" / "assets" / "hooks"
 FAILS, WARNS = [], []
 def fail(who, msg): FAILS.append(f"[FAIL] {who}: {msg}")
 def warn(who, msg): WARNS.append(f"[WARN] {who}: {msg}")
+WATCH = []   # preview posts to recheck at GA (front matter `ga_watch:`); listed, never a failure
 
 PLACEHOLDERS = re.compile(r'\bTODO\b|\bFIXME\b|lorem ipsum|coming soon|xxx placeholder|eraser\.io|prettier diagram|paste this into eraser', re.I)
 
@@ -80,6 +81,11 @@ for md in sorted(POSTS.glob("*.md")):
         fail(name, "no `categories:` with at least one entry")
     if "<!-- more -->" not in t:
         fail(name, "no `<!-- more -->` excerpt marker")
+    # A post about a preview names the Microsoft entry to recheck in `ga_watch:`. When that
+    # feature goes GA, update this post in place (same URL) instead of writing a new one.
+    gw = re.search(r'^\s*ga_watch:\s*(.+)$', fm, re.M)
+    if gw:
+        WATCH.append(f"[WATCH] {name}: {gw.group(1).strip().strip(chr(34))}")
 
     # cover: markdown image w/ .post-cover, OR <img class="...post-cover...">
     covers = re.findall(r'!\[[^\]]*\]\(([^)]+)\)\{[^}]*\.post-cover[^}]*\}', t)
@@ -206,6 +212,9 @@ print(f"PREFLIGHT — {len(FAILS)} fail(s), {len(WARNS)} warning(s)")
 print("=" * 64)
 for line in FAILS: print(line)
 for line in WARNS: print(line)
+if WATCH:
+    print(f"\nPreview posts to recheck for GA ({len(WATCH)}), update in place when they go GA:")
+    for line in WATCH: print(line)
 if not FAILS and not WARNS:
     print("All clear. Safe to push.")
 print("\nReminder: run the Chrome pass on live pages for visual + mobile-frozen-hook checks (not automatable here).")
