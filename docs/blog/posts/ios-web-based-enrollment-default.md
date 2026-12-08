@@ -1,10 +1,10 @@
 ---
-title: "iOS web enrollment URL and 2027 default change in Intune"
+title: "Intune iOS web enrollment URL, 2027 default (MC1476216)"
 title_suffix: false
-description: "iOS web enrollment URL and the early 2027 Intune default: what changes for new iOS/iPadOS enrollment profiles, what stays, and what to check before the switch."
+description: "From early 2027, new iOS/iPadOS enrollment profiles default to web-based. What changes, the portal.manage.microsoft.com webenrollment URL, and what to check."
 date:
   created: 2026-11-24
-  updated: 2026-12-07
+  updated: 2026-12-08
 tested: docs-mock
 slug: web-based-ios-enrollment-default-early-2027
 draft: false
