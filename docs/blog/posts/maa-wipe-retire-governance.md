@@ -213,7 +213,7 @@ The same summary stats snapshot also drops into the `agent-data/` feed for the [
 
 ## References, Microsoft documentation
 
-- **Multi Admin Approval overview**, the access policy model for protected actions: [Use multi-admin approval in Intune](https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/multi-admin-approval)
+- **Multi Admin Approval overview**, the access policy model for protected actions: [Use multi-admin approval in Intune](https://learn.microsoft.com/en-us/intune/fundamentals/role-based-access-control/multi-admin-approval)
 - **MAA with the Graph API**, how protected actions become approval requests: [Use Multi Admin Approval with the Microsoft Graph API](https://learn.microsoft.com/en-us/intune/fundamentals/role-based-access-control/multi-admin-approval-graph-api)
 - **List operationApprovalRequests (beta)**, the read call this runbook makes: [List operationApprovalRequests](https://learn.microsoft.com/en-us/graph/api/intune-rbac-operationapprovalrequest-list?view=graph-rest-beta)
 - **Azure Automation managed identity**, how the runbook runs with no stored secret: [Managed identities for an Azure Automation account](https://learn.microsoft.com/en-us/azure/automation/enable-managed-identity-for-automation)

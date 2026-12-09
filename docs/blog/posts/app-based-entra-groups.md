@@ -248,12 +248,12 @@ That's working as designed, it just isn't obvious. Required means Intune keeps t
 
 - **Create an Azure Automation account** (where both runbooks live): [learn.microsoft.com](https://learn.microsoft.com/en-us/azure/automation/quickstarts/create-azure-automation-account-portal)
 - **Enable a managed identity for the Automation account** (the runbooks run as this, no stored secret): [learn.microsoft.com](https://learn.microsoft.com/en-us/azure/automation/quickstarts/enable-managed-identity)
-- **Add groups to organize users and devices** (Intune targets Entra groups, not collections): [learn.microsoft.com](https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/groups-add)
-- **Assignment filter device properties** (what a filter can match on, and installed apps aren't on the list): [learn.microsoft.com](https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/filters-device-properties)
+- **Add groups to organize users and devices** (Intune targets Entra groups, not collections): [learn.microsoft.com](https://learn.microsoft.com/en-us/intune/fundamentals/tenant-administration/add-groups)
+- **Assignment filter device properties** (what a filter can match on, and installed apps aren't on the list): [learn.microsoft.com](https://learn.microsoft.com/en-us/intune/fundamentals/filters/ref-device-properties)
 - **Dynamic membership rules for groups** (device attributes a dynamic rule can use): [learn.microsoft.com](https://learn.microsoft.com/en-us/entra/identity/users/groups-dynamic-membership)
 - **List detectedApps** and the detectedApp resource (its `managedDevices` navigation): [learn.microsoft.com](https://learn.microsoft.com/en-us/graph/api/intune-devices-detectedapp-list?view=graph-rest-1.0)
 - **Add members** (`members@odata.bind`, max 20 per request) and **Remove member** (`$ref`): [learn.microsoft.com](https://learn.microsoft.com/en-us/graph/api/group-post-members?view=graph-rest-1.0)
-- **Include and exclude app assignments** (required vs available behaviour): [learn.microsoft.com](https://learn.microsoft.com/en-us/intune/intune-service/apps/apps-inc-exl-assignments)
+- **Include and exclude app assignments** (required vs available behaviour): [learn.microsoft.com](https://learn.microsoft.com/en-us/intune/app-management/deployment/configure-assignment-scope)
 - **Ugur Koc, Create App-Based Entra ID Groups** (the original this builds on): [intuneautomation.com](https://www.intuneautomation.com/script/create-app-based-entra-id-groups/)
 - **Both runbooks** (creator and refresh, full source): [App-Based Entra Groups script page](../../scripts/app-based-entra-groups.md)
 

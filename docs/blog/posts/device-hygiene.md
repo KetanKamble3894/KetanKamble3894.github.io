@@ -2,7 +2,9 @@
 title: "The devices no one owns anymore"
 slug: the-devices-no-one-owns-anymore-a-read-only-hygiene-report-with-recommended-actions
 description: "Turn stale, orphaned and inactive Intune devices into a read-only hygiene worklist — each row with a recommended action and an owner team."
-date: 2026-06-01
+date:
+  created: 2026-06-01
+  updated: 2026-12-09
 draft: false
 comments: true
 categories:
@@ -85,6 +87,7 @@ No secrets, no app registration, nothing that can change your tenant — just a 
 - **Inactivity is a threshold, not a fact.** Pick a day count and own it — 30 days for laptops may be wrong for rarely-used kiosks.
 - **Orphaned records skew every other report.** Filter them out of compliance percentages, or they drag your numbers down for devices that don't exist.
 - **A disabled — or deleted — owner is the strongest signal.** Device still enrolled + owner's account disabled = a leaver's machine still on the fleet. Watch for hard-deleted users too: `GET /users/{id}` then returns **404**, which you should treat as "gone", not skip.
+- **Big cleanups hit a daily cap.** Intune limits how many Wipe, Retire and Delete actions a tenant can submit each day: 500 wipes, 1,000 retires and 1,000 deletes, counted across single-device actions, bulk actions and Graph. A first cleanup of thousands of ghosts may need more than one day, and bulk actions take up to 100 devices at a time.
 
 ## Reproduce it yourself
 
@@ -152,8 +155,8 @@ The Microsoft Learn documentation behind this one, if you want to go to the sour
 - **Cleanup rules** — auto-remove inactive Intune devices: [Automatically clean up devices with cleanup rules](https://learn.microsoft.com/en-us/intune/governance/configure-cleanup-rules)
 - **Manage stale devices** — identify and retire stale Entra devices: [How to manage stale devices in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/devices/manage-stale-devices)
 - **Retire action** — remove company data from a device: [Device action: Retire](https://learn.microsoft.com/en-us/intune/device-management/actions/retire)
-- **Delete action** — delete an orphaned device record: [Device action: Delete](https://learn.microsoft.com/en-us/intune/device-management/actions/delete)
-- **Device actions** — the full remediation action set: [Device actions in Intune](https://learn.microsoft.com/en-us/intune/device-management/actions/)
+- **Delete action**, which removes the device from Intune and, for MDM devices, starts a retire: [Device action: Delete](https://learn.microsoft.com/en-us/intune/device-management/actions/delete)
+- **Device actions**, the full action set, bulk actions and the daily tenant limits: [Device actions in Intune](https://learn.microsoft.com/en-us/intune/device-management/actions/)
 - **Manage device identities** — reviewing devices in Entra: [Manage devices in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/devices/manage-device-identities)
 
 ---

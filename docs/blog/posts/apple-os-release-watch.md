@@ -3,7 +3,7 @@ title: "Watch Apple OS releases to keep Intune compliant"
 description: "Apple jumped iOS 18 to 26, so arithmetic n-1 compliance rules break. A read-only Power Automate flow watches a public feed and emails you when to update Intune."
 date:
   created: 2026-10-18
-  updated: 2026-12-05
+  updated: 2026-12-09
 tested: pattern
 slug: apple-os-release-watch-for-intune-compliance
 draft: false
@@ -148,7 +148,7 @@ Required actions:
 2. Update the OS-version compliance policy (corporate n-1, and personal n-2 where
    that platform has personal devices) and the enrollment restriction.
 3. Check the references before making changes:
-   https://learn.microsoft.com/mem/intune/fundamentals/supported-devices-browsers
+   https://learn.microsoft.com/en-us/intune/fundamentals/ref-supported-platforms
    https://aka.ms/intunewhatsnewtoday
 
 This message was generated automatically by the Apple OS release watcher.
@@ -194,9 +194,10 @@ This is the same move we make with everything on this site. The automation reads
 ## References, Microsoft and community documentation
 
 - **SOFA, Simple Organized Feed for Apple software updates** (macadmins community): [sofafeed.macadmins.io](https://sofafeed.macadmins.io)
-- **Supported operating systems and browsers in Intune** (Microsoft Learn): [learn.microsoft.com](https://learn.microsoft.com/mem/intune/fundamentals/supported-devices-browsers)
+- **Operating systems and browsers supported by Microsoft Intune** (Microsoft Learn): [learn.microsoft.com](https://learn.microsoft.com/en-us/intune/fundamentals/ref-supported-platforms)
 - **What's new in Microsoft Intune**: [aka.ms/intunewhatsnewtoday](https://aka.ms/intunewhatsnewtoday)
-- **Use the HTTP premium connector in Power Automate** (Microsoft Learn): [learn.microsoft.com](https://learn.microsoft.com/power-automate/desktop-flows/premium-connectors)
+- **Overview of HTTP connectors in Power Automate** (Microsoft Learn training, the HTTP connector is Premium): [learn.microsoft.com](https://learn.microsoft.com/en-us/training/modules/http-connectors/1-introduction)
+- **Types of Power Automate licenses** (Microsoft Learn, which licences include premium connectors): [learn.microsoft.com](https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types)
 - **iOS 26 and Apple's move to year-based version numbers** (MacRumors): [macrumors.com](https://www.macrumors.com/roundup/ios-26/)
 
 <script type="application/ld+json">
