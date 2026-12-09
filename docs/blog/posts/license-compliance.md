@@ -154,9 +154,9 @@ fictional `License_Compliance.csv` so you can build and demo the whole report be
 
 The Microsoft Learn documentation behind this one, if you want to go to the source:
 
-- **Assign Intune licenses** — how licenses are granted: [Assign Microsoft Intune licenses](https://learn.microsoft.com/en-us/intune/fundamentals/licensing/assign-licenses)
+- **Assign Intune licenses**, how licenses are granted: [Assign Microsoft Intune licenses](https://learn.microsoft.com/en-us/intune/fundamentals/assign-licenses)
 - **License requirements** — the plans that qualify for Intune: [Microsoft Intune licensing](https://learn.microsoft.com/en-us/intune/fundamentals/licensing)
-- **Group-based licensing** — assigning licenses at scale: [What is group-based licensing in Microsoft Entra?](https://learn.microsoft.com/en-us/entra/fundamentals/concept-group-based-licensing)
+- **Group-based licensing**, assigning licenses at scale: [Assign or unassign licenses to a group in the Microsoft 365 admin center](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses)
 - **assignLicense (Graph)** — add/remove a license via API: [user: assignLicense](https://learn.microsoft.com/en-us/graph/api/user-assignlicense?view=graph-rest-1.0)
 - **List subscribedSkus (Graph)** — enumerate tenant SKUs: [List subscribedSkus](https://learn.microsoft.com/en-us/graph/api/subscribedsku-list?view=graph-rest-1.0)
 - **List licenseDetails (Graph)** — per-user assigned licenses: [List licenseDetails](https://learn.microsoft.com/en-us/graph/api/user-list-licensedetails?view=graph-rest-1.0)

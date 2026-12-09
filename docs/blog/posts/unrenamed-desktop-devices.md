@@ -1,7 +1,9 @@
 ---
 title: "Finding the DESKTOP- stragglers"
 description: "Find the Windows devices still on their default DESKTOP- name in Intune — a read-only report of provisioning stragglers, emailed to the team."
-date: 2026-07-20
+date:
+  created: 2026-07-20
+  updated: 2026-12-09
 slug: the-devices-that-never-got-renamed-desktop-stragglers
 draft: false
 comments: true
@@ -103,6 +105,7 @@ No secrets, no app registration, nothing that can change your tenant — just a 
   Exchange Online won't do unauthenticated relay — so `smtp.contoso.com:25` is a placeholder, not a
   working default. In production, send via Graph `sendMail`, an authenticated relay, or Azure
   Communication Services.
+- **Fixing them in batches.** Rename is one of the Windows bulk device actions in Intune, up to 100 devices at a time, so a list from this report can be worked through in a few passes once someone has checked it.
 
 ## Reproduce it yourself
 
@@ -166,11 +169,11 @@ the device table logs to output as well as email. Point the SMTP and recipient C
 
 The Microsoft Learn documentation behind this one, if you want to go to the source:
 
-- **Rename device action** — rename a managed device remotely: [Remote action: Rename device](https://learn.microsoft.com/en-us/intune/intune-service/remote-actions/device-rename)
-- **Device actions** — where the rename action lives: [Device actions in Intune](https://learn.microsoft.com/en-us/intune/device-management/actions/)
+- **Rename device action**, rename a managed device remotely: [Rename a device in Microsoft Intune](https://learn.microsoft.com/en-us/intune/device-management/inventory-and-status/rename-device)
+- **Device actions**, where Rename sits among the single and bulk actions: [Device actions in Intune](https://learn.microsoft.com/en-us/intune/device-management/actions/)
 - **Autopilot profiles** — apply a name template at enrollment: [Configure Windows Autopilot profiles](https://learn.microsoft.com/en-us/autopilot/profiles)
 - **Rename via Company Portal** — the end-user rename path: [Rename a device in the Company Portal](https://learn.microsoft.com/en-us/intune/user-help/device-actions/update-device-name-company-portal-app)
-- **Intune core concepts** — device-management fundamentals: [Microsoft Intune core concepts](https://learn.microsoft.com/en-us/intune/fundamentals/manage-devices)
+- **Intune core concepts**, device-management fundamentals: [Microsoft Intune core concepts](https://learn.microsoft.com/en-us/intune/fundamentals/core-concepts)
 
 ---
 
