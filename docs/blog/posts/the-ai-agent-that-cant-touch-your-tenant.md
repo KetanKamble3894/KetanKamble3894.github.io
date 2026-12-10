@@ -3,7 +3,7 @@ title: "The AI agent that can't touch your tenant"
 description: "An AI agent for endpoint management: ask your whole Intune fleet in plain English, with zero access to any live system, unlike Microsoft's Copilot agents."
 date:
   created: 2026-07-06
-  updated: 2026-12-05
+  updated: 2026-12-10
 slug: the-read-only-ai-agent-that-cant-touch-your-tenant
 draft: false
 comments: true
@@ -23,11 +23,11 @@ tags:
 
 ![Cover: a read-only AI agent answering endpoint questions from sanitized snapshots, with no live tenant access](../../assets/img/banners/zero-access-agent.webp){ .post-cover width="1200" height="630" fetchpriority=high }
 
-Someone on the service desk asked me last month how many of our Finnish devices were failing the firewall compliance setting. Simple question. The honest answer was that I had to go and write a Graph query to find out, because there is no way to just ask the fleet a question like that.
+Someone on the service desk asked me last month how many devices in Finland were failing the firewall compliance setting. Simple question. The honest answer was that I had to go and write a Graph query to find out, because there is no way to just ask the fleet a question like that.
 
 So I built something that can answer it. You type "how many devices fail Firewall in Finland" in plain English and get the number back in a few seconds, with the source report and the date on it. The obvious way to build that is to give an AI model live access to Intune and Graph. That is also the most dangerous way, and I did not want to do it.
 
-This is the capstone of everything else on this site. An AI agent that answers questions about our whole Intune fleet, and holds no access to any live system at all. (If you want to see how it compares to Microsoft's own Intune Copilot agents, jump to [Where this fits](#where-this-fits-microsofts-own-intune-copilot-agents).)
+This is the capstone of everything else on this site. An AI agent that answers questions about a whole Intune fleet, and holds no access to any live system at all. (If you want to see how it compares to Microsoft's own Intune Copilot agents, jump to [Where this fits](#where-this-fits-microsofts-own-intune-copilot-agents).)
 
 <!-- more -->
 
@@ -278,54 +278,53 @@ and **cannot** surprise you. For an endpoint estate, that is the right trade.
 ## Where this fits: Microsoft's own Intune Copilot agents
 
 In 2026, "an AI agent for endpoint management" usually means Microsoft's **Security Copilot agents in
-Intune**, purpose-built agents that live in the admin center and *act* on your tenant, with human review.
-Today that is the **Policy Configuration**, **Vulnerability Remediation** and **Change Review** agents, plus
-the **Copilot** assistant that writes KQL and summarises. (There was a fourth, Device Offboarding,
-[removed from the admin center on 1 June 2026](https://learn.microsoft.com/en-us/intune/copilot/agents/device-offboarding-agent).
-Microsoft's overview page still lists it, but its own agent page documents the removal.) Microsoft's model is
-observe, reason, and act with oversight and review. The agents read, analyse and *recommend*, and every change
-that actually writes to your tenant is gated behind a human. If you are licensed for Security Copilot, they are
-the fastest way to get agentic help inside Intune, and they are genuinely good.
+Intune**, dedicated agents that live in the admin center and work on live tenant data under their own identity.
+As of December 2026, Microsoft's [Intune agents page](https://learn.microsoft.com/en-us/intune/copilot/agents/)
+lists one agent, the **Vulnerability Remediation Agent**, which uses Defender data to prioritise vulnerability
+remediation. **Copilot in Intune** sits alongside it and answers
+plain-language questions about your Intune data and summarises device configuration policies. When I first wrote
+this, the list also had Policy Configuration and Change Review agents and a Device Offboarding agent. It doesn't
+now, so check it for what your tenant can use today. The agent looks at live data and makes recommendations.
+You decide what happens next. If you're licensed for Security Copilot, it's the built-in way to get agentic
+help inside Intune.
 
-This project is the opposite philosophy on purpose. Microsoft's agents are built to *act*, scoped tightly and
-approval gated, but they hold real permissions and can change your tenant. The Zero-Access Agent is built so it
-*can't*. It answers questions about the estate and holds no token, no scope, and no connection to any live
-system. Not because acting is wrong, that is the right call for remediation, but because most of what admins
-want from "chat with my fleet" is *answers*, and answering should not need you to hand an LLM the keys. Use the
-native agents to act, and a zero-access agent to ask. Use both.
+I built this one the other way round on purpose. Microsoft's agent works inside your tenant, scoped tightly and
+gated by a readiness check, and it holds real delegated permissions on live data. The Zero-Access Agent *can't*
+touch any of that. It answers questions about the estate and has no way
+into any live system. Live access is the right call when an agent has to work on current data, but most
+of what admins want from "chat with my fleet" is *answers*, and answering shouldn't need you to hand an LLM the
+keys. I'd run both: the native agent on live data, and a zero-access one for questions.
 
 The two designs side by side:
 
-| | Microsoft's native Intune agents | This Zero-Access Agent |
+| | Microsoft's native Intune agent | This Zero-Access Agent |
 |---|---|---|
-| **What it's for** | Act on the tenant, create policy, remediate, review changes | Answer questions about the fleet |
-| **Access it holds** | Least-privileged roles plus an Entra agentic identity (newer agents) | None, no token, no scope, no connection |
-| **Can it change your tenant?** | Yes, gated behind human approval | No, there is nothing to act on |
-| **Data it sees** | Live tenant data | Sanitized, dated snapshots only |
+| **What it's for** | Monitor vulnerabilities and prioritise remediation using Defender data | Answer questions about the fleet |
+| **Access it holds** | Least-privileged roles plus an Entra agentic identity | None, no token, no scope, no connection |
+| **Can it change your tenant?** | Only as far as the role on its agentic user allows | No, there is nothing to act on |
+| **Data it sees** | Live tenant data | Sanitised, dated snapshots only |
 | **Runs on** | Security Copilot compute (SCUs) | Two read-only search indexes |
-| **Worst case if compromised** | Blast radius is your production fleet | It reads a snapshot you could already export |
+| **Worst case if compromised** | Whatever its role can read or change across your production fleet | It reads a snapshot you could already export |
 
 ## How you give an AI agent access to your endpoints, and why this one needs none
 
-It is worth being concrete about what "give an AI agent access" actually involves, because it is more than
-flipping a switch. For Microsoft's native Intune agents the path is roughly this:
+Giving an AI agent access is more than flipping a switch. For Microsoft's native Intune agents it goes roughly
+like this:
 
 - **Stand up the capacity.** You need **Intune Plan 1** and **Security Copilot enabled with provisioned
   Security Compute Units (SCUs)**. The agents run on that capacity, billed per SCU-hour on provisioned capacity
   (E5/E7 tenants instead get a [monthly SCU allowance auto-provisioned](https://learn.microsoft.com/en-us/copilot/security/security-copilot-inclusion)). No SCUs, no agents.
-- **Grant least-privileged roles.** Setting an agent up needs a **Copilot Owner** role plus an Intune
-  **read-only** role, running it needs **Copilot Contributor**, and a **write** role is added *only* for the
-  specific action the agent takes, for example creating a policy. Reading is the default, writing is separately
-  permissioned.
-- **Give the agent an identity.** Newer agents provision a dedicated **Entra "agentic identity"** in your
-  directory that you delegate permissions to (older ones run under the admin who set them up). The agent stays
-  disabled until a **readiness check** confirms the permissions are in place. That check is the real consent
-  gate.
-- **Keep a human in the loop.** Scope each agent to device groups and scope tags to limit blast radius, and
-  remember every enforcing action, create the policy, approve the change, still needs a person to click.
+- **Grant least-privileged roles.** Setting the agent up needs the **Copilot owner** role, and the agent works
+  with the Intune role you give its agentic user, Read Only Operator or a custom role, limited by its scope tag.
+- **Give the agent an identity.** The Vulnerability Remediation Agent provisions a dedicated **Entra "agentic
+  identity"** in your directory and runs under the permissions delegated to it. An agent that still runs under a
+  human admin's account has to move to an agentic identity before Microsoft ends support for that. You can't run
+  the agent until it passes a **readiness check** on its permissions. That check is the real consent gate.
+- **Scope it tightly.** Keep the agentic user's role and scope tag tight to limit blast radius, and
+  review what it recommends before anyone acts on it.
 
-That is the honest cost of an agent that can *act*: capacity, standing roles, an identity with real
-permissions, and careful scoping, all things you now own and must audit.
+That's what an agent with live access really costs you: capacity, standing roles, an identity with real
+permissions, and careful scoping. You own all of that now, and you have to audit it.
 
 Now line it up against this one:
 
@@ -360,7 +359,7 @@ on the project page.
 
 ## FAQ
 
-**What is an AI agent for endpoint management?** It is software that answers questions about, or takes action on, your managed device fleet (Intune, Entra, Defender) in plain language. Microsoft's native ones, the [Security Copilot agents in Intune](https://learn.microsoft.com/en-us/intune/copilot/agents/), *act* on the tenant under scoped, approval-gated permissions. This project is a **zero-access** variant that only *answers*, from read-only, dated snapshots, holding no live access to any system at all.
+**What is an AI agent for endpoint management?** It is software that answers questions about, or takes action on, your managed device fleet (Intune, Entra, Defender) in plain language. Microsoft's native ones, the [Security Copilot agents in Intune](https://learn.microsoft.com/en-us/intune/copilot/agents/), work on live tenant data under their own identity and delegated permissions. This project is a **zero-access** variant that only *answers*, from read-only, dated snapshots, holding no live access to any system at all.
 
 **Does the agent connect to Intune or Graph?** No. Its only tool is Azure AI Search over two read-only
 indexes. It holds no Graph scope, no key, and no live connection, and it cannot make changes.
