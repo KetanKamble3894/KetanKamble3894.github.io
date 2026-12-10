@@ -4,7 +4,7 @@ title_suffix: false
 description: "Entra SMS/voice MFA retirement on 1 Feb 2027 (MC1426371): a runbook that finds phone-only users and groups them by passkey readiness, dry run by default."
 date:
   created: 2026-10-22
-  updated: 2026-12-08
+  updated: 2026-12-10
 slug: passkey-readiness-entra-auth-method-groups
 draft: false
 comments: true
@@ -137,13 +137,15 @@ System-preferred authentication only changes which registered method Entra promp
 - The registration report can lag by up to 36 hours, so a passkey registered this morning can still show as telephony-only.
 - Windows Hello for Business on one laptop counts as phishing-resistant, but it won't help that person on a phone browser. The runbook flags people whose only strong credential is tied to one machine. The practical fix for them is a passkey on their phone, in Microsoft Authenticator or as a synced passkey if your tenant allows them, or a FIDO2 security key if they sign in from mobile browsers a lot.
 - Passkeys for internal guests were scheduled to roll out from late October 2026 and finish by late November 2026 ([MC1459133](https://mc.merill.net/message/MC1459133)). Microsoft Authenticator app passkeys are coming to internal guests but not to external users, and Microsoft hasn't announced the timing for external users yet. Until the rollout reaches your tenant, the registration campaign nudges guests for Authenticator rather than a passkey.
+- The later date for Global Administrators only counts while the role is active. Microsoft's [FAQ](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement-faq) says someone who is only eligible for Global Administrator in PIM, through a role-assignable group, is treated as a regular user and gets 1 February. Internal guests get 1 February too, so only external users and active Global Administrators have until 1 July 2027.
+- People who use SMS sign-in as their only primary method aren't nudged by the registration campaign by default, because the prompt only appears after a user completes MFA. Find them yourself and plan their move to a passkey instead of waiting for the nudge.
 - The name-pattern fallback can catch real people. Short fragments like "sa" aren't checked against display names, but with `employeeType` empty a person signing in as sa.nguyen still lands in the exclusion group. `employeeType` always wins over the patterns, so filling it in for people is the fix.
 
 ## Get the complete runbook
 
 Create the seven groups by hand, put your own storage names in (or leave the placeholders and skip the upload), grant the read scopes and run it with DryRun on. When the output looks right, schedule it daily in Azure Automation.
 
-Pilot the registration campaign on a small group of telephony-only users first. Keep snoozes unlimited during the pilot and check the sign-in and registration logs, then turn on limited snoozes, which force registration after three skips, only once the group is stable.
+Pilot the registration campaign on a small group of telephony-only users first. Keep snoozes unlimited during the pilot and check the sign-in and registration logs, then turn on limited snoozes, which force registration after three skips, only once the group is stable. The snooze settings are only yours to change when the campaign state is Enabled. Under Microsoft managed, Microsoft sets them.
 
 After go-live, check weekly until the people count in the run summary reaches zero: the telephony-only membership, how many people completed registration through the campaign (the authentication methods registration report shows it), and, once you're enforcing, sign-ins that failed on Conditional Access in the sign-in logs, either blocked by a policy (error 53003) or because the user had no method that meets the required authentication strength. That people count already leaves out non-human accounts, which stay in the group by design.
 
@@ -152,7 +154,7 @@ After go-live, check weekly until the people count in the run summary reaches ze
 ## Questions people ask
 
 **When is Microsoft-provided SMS and voice MFA retiring?**
-On 1 February 2027 for most users and 1 July 2027 for Global Administrators and external users. You can keep SMS and voice by configuring your own telephony provider from 30 October 2026.
+On 1 February 2027 for most users and 1 July 2027 for active Global Administrators and external users. Internal guests and people who are only eligible for Global Administrator follow 1 February. You can keep SMS and voice by configuring your own telephony provider from 30 October 2026.
 
 **How do I find users who only use SMS or voice?**
 Read `userRegistrationDetails` from Microsoft Graph and take each user's strongest method from `methodsRegistered`. This runbook does that and keeps the phone-only users in a group.
@@ -196,7 +198,7 @@ Not by default. It starts as a dry run, and when you turn that off it only chang
       "name": "When is Microsoft-provided SMS and voice MFA retiring?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "On 1 February 2027 for most users and 1 July 2027 for Global Administrators and external users. You can keep SMS and voice by configuring your own telephony provider from 30 October 2026."
+        "text": "On 1 February 2027 for most users and 1 July 2027 for active Global Administrators and external users. Internal guests and people who are only eligible for Global Administrator follow 1 February. You can keep SMS and voice by configuring your own telephony provider from 30 October 2026."
       }
     },
     {
