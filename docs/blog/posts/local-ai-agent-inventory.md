@@ -1,8 +1,10 @@
 ---
 title: "Who's running Ollama on your fleet?"
 slug: whos-running-ollama-on-your-fleet-a-read-only-shadow-ai-inventory
-description: "A read-only inventory of local AI tools (Ollama, LM Studio, Copilot) by device and user — flagging leavers who still have shadow AI installed."
-date: 2026-05-18
+description: "A read-only inventory of local AI tools (Ollama, LM Studio, Copilot) by device and user, flagging leavers who still have shadow AI installed."
+date:
+  created: 2026-05-18
+  updated: 2026-12-10
 draft: false
 comments: true
 categories:
@@ -24,10 +26,10 @@ tags:
 
 Somewhere on your fleet right now, someone has quietly installed a local LLM. Maybe it's Ollama
 pulling a model, maybe LM Studio, maybe a coding assistant quietly indexing your repos into a local
-model that sits on the laptop — and never gets wiped when they leave.
-Intune won't tell you — it doesn't inventory "AI tools" as a thing. This is a scheduled, **read-only**
+model that sits on the laptop and never gets wiped when they leave.
+Intune won't tell you: it doesn't inventory "AI tools" as a thing. This is a scheduled, **read-only**
 collector that turns *shadow AI* into a governance report: who's running what, sanctioned or not, and
-the finding that should worry you most — **leavers who still have it installed**.
+the finding that should worry you most: **leavers who still have it installed**.
 
 <!-- more -->
 
@@ -36,13 +38,23 @@ the finding that should worry you most — **leavers who still have it installed
 </div>
 
 !!! success "The payoff"
-    You can’t manually poll every endpoint for Ollama or a local LLM. A read-only inventory turns an ungovernable blind spot into a list — and flags the leaver whose departed account still has shadow AI installed, which is the row security actually cares about. *(Illustrative.)*
+    You can't manually poll every endpoint for Ollama or a local LLM. A read-only inventory turns an ungovernable blind spot into a list and flags the leaver whose departed account still has shadow AI installed, which is the row security actually cares about. *(Illustrative.)*
 
 !!! tip "The short version"
-    Local AI tooling is the new shadow IT, and the portal has no view for it. A companion **Proactive
+    Local AI tooling is the new shadow IT, and the Intune portal didn't have a view for it when I wrote this. A companion **Proactive
     Remediation detection** script flags AI tools on each device; this **read-only** collector reads
     those results from Graph, enriches them with the user's department, location and **account status**,
-    and produces a sliceable governance report — **no write access, no live tenant in the report.**
+    and produces a sliceable governance report. **No write access, no live tenant in the report.**
+
+!!! note "Update, 10 December 2026"
+    Microsoft has added built-in views since I wrote this. Defender for Endpoint now discovers local AI agents
+    and their MCP servers on onboarded devices, with a Defender for Endpoint Plan 2 licence
+    ([Microsoft Learn](https://learn.microsoft.com/en-us/defender-endpoint/discover-local-ai-agents)), and Global
+    Secure Access added network-level AI agent discovery in preview, which I cover in
+    [Global Secure Access can now list the AI agents on your network](entra-gsa-ai-agent-discovery.md).
+    Intune also has a preview that can mark devices with unapproved agents noncompliant, listed in my
+    [Ignite 2026 GA and preview roundup](ignite-2026-ga-vs-preview.md). This collector still works from Intune
+    remediation results alone, and it still gives you the leaver join.
 
 ## Why the portal can't answer this
 
@@ -53,11 +65,10 @@ their own, useless for governance:
 - **App inventory misses most of it.** Discovered apps catch some installers, but local LLM runtimes,
   portable builds, VS Code extensions and browser-based assistants often don't show up as neat
   "installed applications" at all.
-- **Detection exists, but it's buried.** Proactive Remediations *can* detect this on-device — but the
+- **Detection exists, but it's buried.** Proactive Remediations *can* detect this on-device, but the
   output lands per-device, per-script-run, behind a blade. You can't slice "unsanctioned AI by
   department" from there.
-- **The risk question is a join the portal never makes.** The scary version isn't "who has AI tools" —
-  it's "who has **unsanctioned** AI tools **and a disabled account**": a leaver whose laptop still has
+- **The risk question is a join the portal never makes.** The scary version is "who has **unsanctioned** AI tools **and a disabled account**": a leaver whose laptop still has
   a local model and cached data. That answer needs device detection joined to Entra account status.
   Nothing in the portal joins them.
 
@@ -67,17 +78,17 @@ that makes them a *governance* signal, and freeze it into a report you can act o
 ## What's different about this report
 
 The detection runs **on the device** (a Proactive Remediation you deploy separately). This collector
-never touches an endpoint — it reads the **reported results** through Graph, read-only, and turns a
+never touches an endpoint. It reads the **reported results** through Graph, read-only, and turns a
 pile of per-device script output into governance:
 
-- **One tall table, device × AI tool** — every detected tool, its category, its detection signals, and
+- **One tall table, device by AI tool**: every detected tool, its category, its detection signals, and
   whether it's **sanctioned** or shadow.
-- **Enriched with the user** — department, job title, office, country, and crucially **account status**.
-- **The leaver join, pre-made** — disabled account **+** unsanctioned AI is a single, sliceable flag.
-- **Counting guards built in** — the table is tall (one row per device per tool), so an
+- **Enriched with the user**: department, job title, office, country, and, most important, **account status**.
+- **The leaver join, pre-made**: disabled account **+** unsanctioned AI is a single, sliceable flag.
+- **Counting guards built in**: the table is tall (one row per device per tool), so an
   `IsPrimaryDeviceRow` marker means device counts stay honest instead of multiplying by tool count.
 
-For example, a row might read **LAT-2093 · Ollama (llama3) · shadow / unsanctioned · Engineering · owner account: disabled** — a local LLM on a leaver's laptop. That single row is the one that belongs in front of your security team.
+For example, a row might read **LAT-2093 | Ollama (llama3) | shadow / unsanctioned | Engineering | owner account: disabled**, a local LLM on a leaver's laptop. That single row is the one that belongs in front of your security team.
 
 ## How it works: a read-only collector
 
@@ -91,7 +102,7 @@ remediation run states, `DeviceManagementManagedDevices.Read.All` as a device fa
 
 !!! warning "Verify before you trust it"
     The `deviceHealthScripts` run states use Graph's **beta** endpoint (devices/users are `/v1.0`).
-    Beta can change without notice — re-confirm in your **own lab tenant**. And note the hard
+    Beta can change without notice, so re-confirm in your **own lab tenant**. And note the hard
     dependency: a **companion detection script** must be deployed as a Proactive Remediation; this
     collector only *parses its output*, it doesn't do the detecting. Every figure below is synthetic
     lab data (`@contoso.com`).
@@ -109,22 +120,22 @@ belongs in front of your security team.
 
 ## Set it up, step by step
 
-You don't build this one from scratch. Every collector shares the same read-only plumbing, so you set that up **once** — after that, adding this report is about a five-minute job.
+You don't build this one from scratch. Every collector shares the same read-only plumbing, so you set that up **once**. After that, adding this report is about a five-minute job.
 
-1. **One-time — stand up the collection layer.** Follow **[Setting up the collection layer](../../projects/zero-access-agent/azure-automation-setup.md)**: an Azure Automation account, a system-assigned **Managed Identity** (no secrets, no app registration), and a storage account for the CSV snapshots. You only do this once, however many collectors you end up running.
-2. **Grant this collector's read-only scopes.** In that guide's role-assignment step, add the scopes this one needs — `DeviceManagementConfiguration.Read.All`, `DeviceManagementManagedDevices.Read.All`, `Directory.Read.All` and `User.Read.All`. Every one ends in `.Read.All`: it reads, and never writes to your tenant. (Running more than one collector? Scopes are **additive** — add the new ones, don't replace what's already granted.)
+1. **One-time: stand up the collection layer.** Follow **[Setting up the collection layer](../../projects/zero-access-agent/azure-automation-setup.md)**: an Azure Automation account, a system-assigned **Managed Identity** (no secrets, no app registration), and a storage account for the CSV snapshots. You only do this once, however many collectors you end up running.
+2. **Grant this collector's read-only scopes.** In that guide's role-assignment step, add the scopes this one needs: `DeviceManagementConfiguration.Read.All`, `DeviceManagementManagedDevices.Read.All`, `Directory.Read.All` and `User.Read.All`. Every one ends in `.Read.All`: it reads, and never writes to your tenant. (Running more than one collector? Scopes are **additive**: add the new ones alongside what's already granted.)
 3. **Import the script as a runbook.** Take **[the script](../../scripts/local-ai-agent-inventory.md)**, import it into the Automation Account as a PowerShell 7 runbook, and publish it.
 4. **Schedule it.** Attach a daily (or weekly) schedule the same way the setup guide shows. It then runs unattended, dropping a dated CSV into your `root/` container each time.
-5. **Point Power BI at the CSV.** Open the **[report template](../../powerbi/local-ai-agent-inventory-report.md)** in Power BI Desktop and start with the bundled **synthetic sample**, so you can build the whole thing before touching real data. To switch to live data, use **Get Data → Azure Blob Storage** and point it at the dated CSV in your `root/` container (the setup guide has the storage account and connection details). Refresh, and that's your dashboard.
+5. **Point Power BI at the CSV.** Open the **[report template](../../powerbi/local-ai-agent-inventory-report.md)** in Power BI Desktop and start with the bundled **synthetic sample**, so you can build the whole thing before touching real data. To switch to live data, use **Get Data** > **Azure Blob Storage** and point it at the dated CSV in your `root/` container (the setup guide has the storage account and connection details). Refresh, and that's your dashboard.
 
-No secrets, no app registration, nothing that can change your tenant — just a scheduled read and a CSV that Power BI draws from.
+No secrets, no app registration, nothing that can change your tenant. Just a scheduled read and a CSV that Power BI draws from.
 
 ## Gotchas from the lab
 
 - **The detection script is the hard part.** This collector is only as good as the Proactive
-  Remediation feeding it — decide what "AI tool" means and what "sanctioned" means *there*.
-- **Count devices, not rows — same discipline as the inventory snapshot, but the table's taller.**
-  Slice devices on `IsPrimaryDeviceRow = "Yes"`, tool instances on the full table — never mix them.
+  Remediation feeding it, so decide what "AI tool" means and what "sanctioned" means *there*.
+- **Count devices, not rows. Same discipline as the inventory snapshot, but the table's taller.**
+  Slice devices on `IsPrimaryDeviceRow = "Yes"`, tool instances on the full table, and never mix them.
 - **"Sanctioned" is your policy, not mine.** GitHub Copilot may be blessed in your org and banned in
   the next. The sanctioned/unsanctioned split lives in your detection logic; the report just reflects it.
 - **Leavers are the headline.** If you build one visual, build "disabled account + unsanctioned AI."
@@ -140,9 +151,9 @@ it at real detection data.
 
 **Does the collector scan my endpoints?** No. Detection runs on-device as a Proactive Remediation you deploy separately; this collector only reads the reported results through Graph, read-only.
 
-**What counts as "unsanctioned"?** That's your policy, defined in the detection script — the report just reflects the sanctioned/unsanctioned split you set.
+**What counts as "unsanctioned"?** That's your policy, defined in the detection script. The report just reflects the sanctioned/unsanctioned split you set.
 
-**What's the single most useful view?** "Disabled account + unsanctioned AI" — a leaver whose laptop still has a local model and cached data. That's the slide that gets budget.
+**What's the single most useful view?** "Disabled account + unsanctioned AI": a leaver whose laptop still has a local model and cached data. That's the slide that gets budget.
 
 ## More in this series
 
@@ -167,7 +178,7 @@ it at real detection data.
       "name": "What counts as \"unsanctioned\"?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "That's your policy, defined in the detection script — the report just reflects the sanctioned/unsanctioned split you set."
+        "text": "That's your policy, defined in the detection script. The report just reflects the sanctioned/unsanctioned split you set."
       }
     },
     {
@@ -175,7 +186,7 @@ it at real detection data.
       "name": "What's the single most useful view?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "\"Disabled account + unsanctioned AI\" — a leaver whose laptop still has a local model and cached data. That's the slide that gets budget."
+        "text": "\"Disabled account + unsanctioned AI\": a leaver whose laptop still has a local model and cached data. That's the slide that gets budget."
       }
     }
   ]
@@ -184,24 +195,24 @@ it at real detection data.
 
 ## Related
 
-- :material-script-text: **The script** → [Local AI Agent Inventory](../../scripts/local-ai-agent-inventory.md)
-- :material-chart-box: **The report + template** → [Local AI Agent Inventory report](../../powerbi/local-ai-agent-inventory-report.md)
-- :material-shield-lock: **The bigger picture** → [Zero-Access Agent](../../projects/zero-access-agent/index.md)
-- :material-robot-outline: **The capstone** → [The read-only AI agent that can't touch your tenant](../the-read-only-ai-agent-that-cant-touch-your-tenant/)
+- :material-script-text: **The script**: [Local AI Agent Inventory](../../scripts/local-ai-agent-inventory.md)
+- :material-chart-box: **The report + template**: [Local AI Agent Inventory report](../../powerbi/local-ai-agent-inventory-report.md)
+- :material-shield-lock: **The bigger picture**: [Zero-Access Agent](../../projects/zero-access-agent/index.md)
+- :material-robot-outline: **The capstone**: [The read-only AI agent that can't touch your tenant](../the-read-only-ai-agent-that-cant-touch-your-tenant/)
 
 
-## References — Microsoft documentation
+## References: Microsoft documentation
 
 The Microsoft Learn documentation behind this one, if you want to go to the source:
 
-- **Discovered apps** — the read-only installed-app inventory: [Discovered apps in Microsoft Intune](https://learn.microsoft.com/en-us/intune/app-management/discovered-apps)
-- **Windows app inventory** — enhanced per-device inventory: [App inventory for Windows devices](https://learn.microsoft.com/en-us/intune/app-management/deployment/enhanced-app-inventory)
-- **Defender software inventory** — installed software across the fleet: [Software inventory — Defender Vulnerability Management](https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-software-inventory)
-- **Advanced hunting** — query installed software by name: [DeviceTvmSoftwareInventory table](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwareinventory-table)
-- **Export software inventory (API)** — pull inventory programmatically: [Export software inventory per device](https://learn.microsoft.com/en-us/defender-endpoint/api/get-assessment-software-inventory)
+- **Discovered apps**, the read-only installed-app inventory: [Discovered apps in Microsoft Intune](https://learn.microsoft.com/en-us/intune/app-management/discovered-apps)
+- **Windows app inventory**, enhanced per-device inventory: [App inventory for Windows devices](https://learn.microsoft.com/en-us/intune/app-management/deployment/enhanced-app-inventory)
+- **Defender software inventory**, installed software across the fleet: [Software inventory in Defender Vulnerability Management](https://learn.microsoft.com/en-us/defender-vulnerability-management/tvm-software-inventory)
+- **Advanced hunting**, query installed software by name: [DeviceTvmSoftwareInventory table](https://learn.microsoft.com/en-us/defender-xdr/advanced-hunting-devicetvmsoftwareinventory-table)
+- **Export software inventory (API)**, pull inventory programmatically: [Export software inventory per device](https://learn.microsoft.com/en-us/defender-endpoint/api/get-assessment-software-inventory)
 
 ---
 
-*Screenshots use synthetic data from a personal lab — no real tenant, users, or devices. Independent
+*Screenshots use synthetic data from a personal lab, with no real tenant, users, or devices. Independent
 content, not affiliated with, sponsored by, or endorsed by Microsoft. Microsoft, Intune, Entra,
 Microsoft Graph, Azure, Defender and Power BI are trademarks of the Microsoft group of companies.*
