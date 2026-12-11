@@ -1,6 +1,7 @@
 ---
 title: Follow new posts by RSS
 description: "RSS feeds for new ketankamble.com posts on Intune, Entra and Microsoft Graph: every new post, Intune posts only, or the recently updated ones."
+newsletter: true
 hide:
   - navigation
   - toc
@@ -38,7 +39,7 @@ If you open a feed address in a browser, you'll see raw XML or the browser will 
 
 ## Other ways to follow
 
-I also share new posts on [LinkedIn](https://www.linkedin.com/in/ketan-kamble-012a1582), and the Zero-Access Agent code is on [GitHub](https://github.com/KetanKamble3894/zero-access-agent).
+On LinkedIn I write [Agent 365 Weekly](https://www.linkedin.com/newsletters/agent-365-weekly-7495138525877817344/), a weekly newsletter with practical updates on Microsoft 365 Copilot, AI agents, security and admin changes, and I share new posts on [my LinkedIn profile](https://www.linkedin.com/in/ketan-kamble-012a1582) too. The Zero-Access Agent code is on [GitHub](https://github.com/KetanKamble3894/zero-access-agent).
 
 ---
 
