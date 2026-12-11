@@ -1,0 +1,17 @@
+{#- Newsletter signup (Kit). Renders only when extra.newsletter.form_action is set in
+    mkdocs.yml, so the site never shows a form that submits nowhere. Plain HTML, no Kit
+    JavaScript: the browser posts the address straight to Kit, which sends the
+    double opt-in confirmation. -#}
+{% set nl = config.extra.newsletter if config.extra and config.extra.newsletter else {} %}
+{% if nl.form_action %}
+<section class="kk-newsletter" aria-labelledby="kk-nl-title">
+  <h2 id="kk-nl-title" class="kk-newsletter__title">Get new posts by email</h2>
+  <p class="kk-newsletter__lede">One email a month with the new posts. Free, no ads, unsubscribe in one click.</p>
+  <form class="kk-newsletter__form" action="{{ nl.form_action }}" method="post">
+    <label class="kk-newsletter__label" for="kk-nl-email">Email address</label>
+    <input id="kk-nl-email" class="kk-newsletter__input" type="email" name="{{ nl.email_field | d('email_address') }}" autocomplete="email" required placeholder="you@example.com">
+    <button class="kk-newsletter__button" type="submit">Subscribe</button>
+  </form>
+  <p class="kk-newsletter__fine">You'll get an email to confirm first. Your address is held by Kit, the email service I use. See the <a href="{{ 'privacy/' | url }}">privacy page</a>.</p>
+</section>
+{% endif %}

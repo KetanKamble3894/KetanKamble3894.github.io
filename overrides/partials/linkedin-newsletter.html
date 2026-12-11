@@ -1,0 +1,10 @@
+{#- Link to Ketan's weekly LinkedIn newsletter. Shown after every post and on pages
+    with newsletter: true. The URL lives in extra.linkedin_newsletter in mkdocs.yml. -#}
+{% set li = config.extra.linkedin_newsletter if config.extra and config.extra.linkedin_newsletter else {} %}
+{% if li.url %}
+<aside class="kk-linews" aria-labelledby="kk-linews-title">
+  <p id="kk-linews-title" class="kk-linews__title">{{ li.name }}</p>
+  <p class="kk-linews__lede">My weekly LinkedIn newsletter: practical updates on Microsoft 365 Copilot, AI agents, security and admin changes in the modern workplace.</p>
+  <a class="kk-linews__button" href="{{ li.url }}" rel="noopener">Subscribe on LinkedIn</a>
+</aside>
+{% endif %}
