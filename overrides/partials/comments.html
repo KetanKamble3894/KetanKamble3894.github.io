@@ -1,3 +1,7 @@
+{% if page and page.meta and (page.meta.comments or page.meta.newsletter) %}
+  {% include "partials/newsletter.html" %}
+  {% include "partials/linkedin-newsletter.html" %}
+{% endif %}
 {% if page and page.meta and page.meta.comments %}
 <div class="page-actions">
   <div class="post-author">

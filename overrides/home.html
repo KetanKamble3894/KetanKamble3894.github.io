@@ -157,6 +157,15 @@
   .post p{font-size:13.5px;color:var(--muted)}
   .post .soon{display:inline-block;margin-top:14px;font-size:11.5px;font-weight:700;color:var(--brand);background:color-mix(in srgb,var(--brand) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--brand) 26%,var(--surface));padding:3px 10px;border-radius:999px}
 
+  .nl-card{max-width:900px;margin:0 auto;border-radius:20px;padding:36px 30px;text-align:center;border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow-sm)}
+  .nl-card h2{margin-top:10px}
+  .nl-card p{max-width:640px;margin:0 auto 20px;color:var(--muted)}
+  .nl-form{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:520px;margin:22px auto 0}
+  .nl-form input{flex:1 1 220px;min-width:0;padding:13px 14px;border-radius:12px;border:1px solid var(--border-2);background:var(--bg);color:var(--text);font:inherit;font-size:15px}
+  .nl-form button{padding:13px 22px;border:0;border-radius:12px;font:inherit;font-weight:700;font-size:15px;color:#fff;background:linear-gradient(135deg,var(--brand),var(--brand-2));cursor:pointer}
+  .nl-form input:focus-visible,.nl-form button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .nl-fine{font-size:12.5px;color:var(--muted-2);margin:10px auto 0 !important}
+  .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   .final-card{max-width:900px;margin:0 auto;border-radius:24px;padding:52px 32px;text-align:center;position:relative;overflow:hidden;color:#fff;background:linear-gradient(135deg,var(--ink),#132a4d)}
   body.dark .final-card{background:linear-gradient(135deg,#0b1120,#10233f);border:1px solid var(--border)}
   .final-card::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 80% 120% at 50% -10%,rgba(45,212,191,.28),transparent 60%);pointer-events:none}
@@ -362,6 +371,33 @@
   </div>
 </section>
 
+<!-- AGENT 365 WEEKLY + EMAIL -->
+{% set li = config.extra.linkedin_newsletter if config.extra and config.extra.linkedin_newsletter else {} %}
+{% set nl = config.extra.newsletter if config.extra and config.extra.newsletter else {} %}
+{% if li.url or nl.form_action %}
+<section id="newsletter" class="reveal">
+  <div class="wrap">
+    <div class="nl-card">
+      <span class="kicker">Newsletter</span>
+      {% if li.url %}
+      <h2>{{ li.name }}</h2>
+      <p>My weekly LinkedIn newsletter: practical updates on Microsoft 365 Copilot, AI agents, security and admin changes in the modern workplace.</p>
+      <div class="cta-row" style="justify-content:center;margin-bottom:0"><a class="btn btn-primary" href="{{ li.url }}" rel="noopener">Subscribe on LinkedIn &rarr;</a></div>
+      {% endif %}
+      {% if nl.form_action %}
+      <p style="margin-top:26px;margin-bottom:0">Or get new posts from this site by email, once a month.</p>
+      <form class="nl-form" action="{{ nl.form_action }}" method="post">
+        <label class="sr-only" for="nl-home-email">Email address</label>
+        <input id="nl-home-email" type="email" name="{{ nl.email_field | d('email_address') }}" autocomplete="email" required placeholder="you@example.com">
+        <button type="submit">Subscribe</button>
+      </form>
+      <p class="nl-fine">You'll get an email to confirm first. Your address is held by Kit, the email service I use. See the <a href="privacy/" style="color:var(--brand-text)">privacy page</a>.</p>
+      {% endif %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
 <!-- ABOUT -->
 <section id="about" class="reveal">
   <div class="wrap">
@@ -379,8 +415,8 @@
 <footer>
   <div class="wrap foot-in">
     <div class="brand" style="font-size:14px"><span class="brandmark" style="width:24px;height:24px;font-size:11px">KK</span><span>Ketan Kamble</span></div>
-    <p class="disc">Independent content, not affiliated with, sponsored by, or endorsed by Microsoft. Microsoft, Intune, Entra, Microsoft Graph, Azure and Power BI are trademarks of the Microsoft group of companies. Tools and tool posts come from a personal lab with synthetic data, and posts about Microsoft changes are written from Microsoft's announcements and documentation.</p>
-    <p class="disc" style="margin-top:10px"><a href="privacy/" style="color:var(--brand-text)">Privacy &amp; Cookie Policy</a> &middot; <a href="follow/" style="color:var(--brand-text)">Follow by RSS</a></p>
+    <p class="disc">Independent content, not affiliated with, sponsored by, or endorsed by Microsoft. Microsoft, Intune, Entra, Microsoft Graph, Microsoft 365, Copilot, Agent 365, Azure and Power BI are trademarks of the Microsoft group of companies. LinkedIn is a trademark of LinkedIn Corporation. Tools and tool posts come from a personal lab with synthetic data, and posts about Microsoft changes are written from Microsoft's announcements and documentation.</p>
+    <p class="disc" style="margin-top:10px"><a href="privacy/" style="color:var(--brand-text)">Privacy &amp; Cookie Policy</a> &middot; <a href="follow/" style="color:var(--brand-text)">Follow by RSS</a>{% if config.extra.linkedin_newsletter and config.extra.linkedin_newsletter.url %} &middot; <a href="{{ config.extra.linkedin_newsletter.url }}" rel="noopener" style="color:var(--brand-text)">{{ config.extra.linkedin_newsletter.name }} on LinkedIn</a>{% endif %}</p>
   </div>
 </footer>
 
