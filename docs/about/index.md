@@ -1,6 +1,6 @@
 ---
 title: About
-description: "Ketan Kamble, Modern Workplace Architect: 10 years in EUC, MD-102 & SC-300, WNUG Finland speaker, building Intune and Entra tooling in the open."
+description: "Ketan Kamble, Modern Workplace Architect: 10 years in EUC, MD-102 & SC-300, WNUG Finland and Denmark speaker, building Intune and Entra tooling in the open."
 hide:
   - navigation
   - toc
@@ -25,7 +25,7 @@ hide:
   <div class="stat"><b>10 yrs</b><span>in EUC / IT</span></div>
   <div class="stat"><b>MD-102</b><span>Endpoint Admin</span></div>
   <div class="stat"><b>SC-300</b><span>Identity &amp; Access</span></div>
-  <div class="stat"><b>Speaker</b><span>WNUG Finland</span></div>
+  <div class="stat"><b>Speaker</b><span>WNUG Finland &amp; Denmark</span></div>
 </div>
 
 I'm **Ketan Kamble**, a Modern Workplace Architect with **10 years** across End-User Computing and IT, designing and running Intune, Entra ID, Microsoft Graph, Autopilot, Defender, Azure Automation and Power BI environments. I build tooling **in the open** and write about what the portal is actually doing underneath: the Graph calls it fires and the permission each one needs.
@@ -67,12 +67,22 @@ Alongside the Microsoft track, I've taken courses on architecture, delivery and 
 
 I'm active in the Intune and Entra community. I speak at user-group events and go to community and Microsoft conferences, and the tools and write-ups on this site are public, including what I got wrong.
 
-A lot of what ends up on this site starts in a room with other admins, whether I'm presenting at the Workplace Ninja user group in Finland or sitting in the audience at Microsoft's AI Tour.
+A lot of what ends up on this site starts in a room with other admins, whether I'm presenting at the Workplace Ninja user groups in Finland and Denmark or sitting in the audience at Microsoft's AI Tour.
 
+- **Speaker:** Workplace Ninja User Group Denmark, 11 December 2026: *"The AI Agent That Can't Touch Your Tenant: A Read-Only, Zero-Access Copilot for Intune"*
 - **Speaker:** Workplace Ninja User Group, Finland: *"The Automation Evolution: From Ideas to Impact"*
 - **Attendee:** Workplace Ninja Summit 2026, Baden, Switzerland
 - **Attendee:** Workplace Ninjas Belgium 2026
 - **Attendee:** Microsoft AI Tour, Helsinki 2026
+
+<div class="community">
+  <img src="../assets/img/about/wnug-denmark-2026.jpg" alt="Speaker card for Ketan Kamble's session at Workplace Ninja User Group Denmark 2026" class="comm-photo" width="800" height="800" loading="lazy">
+  <div class="comm-body">
+    <span class="comm-badge">Speaker</span>
+    <h3>Workplace Ninja User Group Denmark, 2026</h3>
+    <p>I spoke at Workplace Ninja User Group Denmark on 11 December 2026 with <b>"The AI Agent That Can't Touch Your Tenant: A Read-Only, Zero-Access Copilot for Intune"</b>. It's the Zero-Access Agent from this site: an agent that answers questions about an Intune fleet from read-only, dated snapshots and holds no access to the tenant itself. The full write-up is in <a href="../blog/the-read-only-ai-agent-that-cant-touch-your-tenant/">the blog post</a>.</p>
+  </div>
+</div>
 
 <div class="community">
   <img src="../assets/img/about/wnug-finland.jpg" alt="Ketan Kamble speaking at Workplace Ninja User Group Finland" class="comm-photo" width="772" height="762" loading="lazy">
