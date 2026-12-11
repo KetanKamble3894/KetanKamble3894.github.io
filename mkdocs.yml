@@ -184,6 +184,17 @@ nav:
 
 extra:
   generator: false
+  # Newsletter (Kit, free plan). Leave form_action empty and no signup form renders
+  # anywhere. Set it to the action URL from the form's HTML embed code in Kit, and
+  # email_field to that form's email input name, only once the form exists, double
+  # opt-in is on, the privacy page describes it and the /follow/ intro mentions it.
+  newsletter:
+    form_action: ""
+    email_field: "email_address"
+  # Ketan's weekly LinkedIn newsletter, linked from the homepage, every post and /follow/.
+  linkedin_newsletter:
+    name: "Agent 365 Weekly"
+    url: "https://www.linkedin.com/newsletters/agent-365-weekly-7495138525877817344/"
   social:
     - icon: fontawesome/brands/linkedin
       name: Ketan Kamble on LinkedIn
