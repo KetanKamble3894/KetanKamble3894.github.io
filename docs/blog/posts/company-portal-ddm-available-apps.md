@@ -60,7 +60,7 @@ You pick MDM or DDM on the VPP token and on each LOB app's information page, and
 ## Before you move any apps
 
 1. Find out how Company Portal is deployed. Is it a VPP app, and if so, on which token and with user or device licensing? Device-licensed VPP apps only install and update through MDM, and I haven't seen Microsoft say how that plays with Available DDM installs. Sort out licensing for Company Portal and the apps you're moving before anything else.
-2. Count the iPhones and iPads below iOS/iPadOS 18. DDM app management needs 18 or later, so those devices keep their MDM apps. If you want automatic app updates or the cellular setting, count the devices below 26 as well, and for the cellular setting, the ones that aren't supervised.
+2. Count the iPhones and iPads below iOS/iPadOS 18. DDM app management needs 18 or later, so those devices keep their MDM apps. If you want automatic app updates or the cellular setting, count the devices below 26 as well, and for the cellular setting, the ones that aren't supervised. The jump from 18 to 26 also breaks n-1 compliance rules that subtract one from the current version, which is why I built an [Apple OS release watch](apple-os-release-watch.md).
 3. Make a list of what has to stay on MDM regardless: any app with an app configuration policy, and LOB apps integrated with the Intune App SDK.
 4. Decide on the token. Microsoft recommends a separate token in Apple Business just for DDM apps. Upload an existing token to move it to DDM and you lose its Available assignments.
 

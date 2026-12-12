@@ -51,7 +51,7 @@ Scope tags and role-based access control apply to the report too. If your role c
 1. In the Intune admin center, go to Reports > Windows Autopatch > Windows quality updates, open the Reports tab and select .NET Framework updates report. Pick a release from the .NET Framework release list and select Generate report.
 2. Set the Release applicability filter to Yes. That leaves devices that are in a quality update policy and on an OS build the update applies to.
 
-With that filter on, I'd start with Needs review. Some of those releases will be held on purpose and some just never got approved, and you want to know which is which. Then look at Failed and check the Alerts and Last scan time columns, because a device that hasn't scanned in weeks has a different problem from one with an install error.
+With that filter on, I'd start with Needs review. Some of those releases will be held on purpose and some just never got approved, and you want to know which is which. Then look at Failed and check the Alerts and Last scan time columns, because a device that hasn't scanned in weeks has a different problem from one with an install error. If it hasn't checked in to Intune lately either, it may be one of the [devices no one owns anymore](device-hygiene.md).
 
 Last, clear the filter and look for Windows 11 devices where Quality update policy shows None. They aren't in any quality update policy, so Autopatch doesn't manage their .NET Framework updates and their own Windows Update settings decide what they get. A device you've just removed from its last policy stays enrolled in Autopatch for 24 hours before its own settings take over.
 
