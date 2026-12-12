@@ -1,6 +1,6 @@
 ---
 title: About
-description: "Ketan Kamble, Modern Workplace Architect: 10 years in EUC, MD-102 & SC-300, WNUG Finland and Denmark speaker, building Intune and Entra tooling in the open."
+description: "Modern Workplace Architect: 10 years in EUC, earned MD-102 and SC-300 in 2024, WNUG Finland and Denmark speaker, building Intune and Entra tooling in the open."
 hide:
   - navigation
   - toc
@@ -23,8 +23,8 @@ hide:
 
 <div class="stat-pills">
   <div class="stat"><b>10 yrs</b><span>in EUC / IT</span></div>
-  <div class="stat"><b>MD-102</b><span>Endpoint Admin</span></div>
-  <div class="stat"><b>SC-300</b><span>Identity &amp; Access</span></div>
+  <div class="stat"><b>MD-102</b><span>Earned 2024</span></div>
+  <div class="stat"><b>SC-300</b><span>Earned 2024</span></div>
   <div class="stat"><b>Speaker</b><span>WNUG Finland &amp; Denmark</span></div>
 </div>
 
@@ -42,7 +42,7 @@ Microsoft Intune · Microsoft Entra ID · Microsoft Graph (v1.0 + beta) · Windo
 
 ## Certifications & continued learning
 
-On the Microsoft side I hold the two associate certifications for endpoint and identity:
+On the Microsoft side I earned the two associate certifications for endpoint and identity in 2024: MD-102 and SC-300.
 
 <div class="cert-grid">
   <div class="cert">
