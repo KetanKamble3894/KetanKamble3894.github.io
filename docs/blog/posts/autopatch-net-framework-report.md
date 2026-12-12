@@ -16,6 +16,7 @@ tags:
   - Intune
   - Microsoft Graph
   - PowerShell
+linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7534127327266365441/"
 ---
 
 # Windows Autopatch now reports .NET Framework updates per device

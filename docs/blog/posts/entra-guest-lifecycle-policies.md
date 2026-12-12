@@ -17,6 +17,7 @@ tags:
   - Lifecycle Workflows
   - Guest users
   - PowerShell
+linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7537130292965400576/"
 ---
 
 # Entra guest lifecycle policies are GA, and they delete guests

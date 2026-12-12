@@ -18,6 +18,7 @@ tags:
   - Microsoft Graph
   - MCP
   - PowerShell
+linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7535584771243171840/"
 ---
 
 # Microsoft MCP Server for IT Admins is GA, and I'd start it read-only
