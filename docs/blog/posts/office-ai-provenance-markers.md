@@ -13,6 +13,7 @@ tags:
   - Office
   - Compliance
   - PowerShell
+linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7534258689935945728/"
 ---
 
 # Office files are getting a hidden AI provenance marker

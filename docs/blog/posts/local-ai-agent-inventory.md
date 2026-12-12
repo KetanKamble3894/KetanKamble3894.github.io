@@ -18,6 +18,7 @@ tags:
   - Defender / Security
   - Azure Automation
   - Power BI
+linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7528701880491728900/"
 ---
 
 # Who's running Ollama on your fleet? A read-only shadow-AI inventory

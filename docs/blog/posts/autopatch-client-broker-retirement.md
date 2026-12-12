@@ -15,6 +15,7 @@ tags:
   - Intune
   - Microsoft Graph
   - PowerShell
+linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7534605045921636354/"
 ---
 
 # Autopatch Client Broker is retiring, and Remove won't take it off devices straight away

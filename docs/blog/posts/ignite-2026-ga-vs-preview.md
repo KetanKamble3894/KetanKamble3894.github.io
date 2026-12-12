@@ -19,6 +19,7 @@ tags:
   - Windows 365
   - Defender / Security
   - Agent 365
+linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7529889268341805056/"
 ---
 
 # Ignite 2026 for Intune, Entra and Windows 365 admins: what's GA and what's preview

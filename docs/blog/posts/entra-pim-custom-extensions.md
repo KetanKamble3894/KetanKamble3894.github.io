@@ -16,6 +16,7 @@ tags:
   - Privileged Identity Management
   - Microsoft Graph
   - PowerShell
+linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7535956180184129538/"
 ---
 
 # PIM can now ask your own API before it activates a role

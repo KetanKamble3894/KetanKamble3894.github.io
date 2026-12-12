@@ -16,6 +16,7 @@ tags:
   - Agent ID
   - Microsoft Graph
   - PowerShell
+linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7534662027991220225/"
 ---
 
 # Entra's preview lets local AI agents call APIs as the signed-in user

@@ -18,6 +18,7 @@ tags:
   - AI agents
   - Defender for Endpoint
   - PowerShell
+linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7536693805782204416/"
 ---
 
 # Global Secure Access can now list the AI agents on your network

@@ -15,6 +15,7 @@ tags:
   - iOS
   - Microsoft Graph
   - PowerShell
+linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7533881563957301250/"
 ---
 
 # Intune can now offer DDM apps as Available in the iOS Company Portal
