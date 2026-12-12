@@ -67,31 +67,11 @@ Alongside the Microsoft track, I've taken courses on architecture, delivery and 
 
 I'm active in the Intune and Entra community. I speak at user-group events and go to community and Microsoft conferences, and the tools and write-ups on this site are public, including what I got wrong.
 
-A lot of what ends up on this site starts in a room with other admins, whether I'm presenting at the Workplace Ninja user groups in Finland and Denmark or sitting in the audience at Microsoft's AI Tour.
+A lot of what ends up on this site starts in a room with other admins, whether I'm presenting at the Workplace Ninja user groups in Finland and Denmark or sitting in the audience at Microsoft's AI Tour. My talks and what each one covered are on the [Speaking page](../speaking.md).
 
-- **Speaker:** Workplace Ninja User Group Denmark, 11 December 2026: *"The AI Agent That Can't Touch Your Tenant: A Read-Only, Zero-Access Copilot for Intune"*
-- **Speaker:** Workplace Ninja User Group, Finland: *"The Automation Evolution: From Ideas to Impact"*
 - **Attendee:** Workplace Ninja Summit 2026, Baden, Switzerland
 - **Attendee:** Workplace Ninjas Belgium 2026
 - **Attendee:** Microsoft AI Tour, Helsinki 2026
-
-<div class="community">
-  <img src="../assets/img/about/wnug-denmark-2026.jpg" alt="Speaker card for Ketan Kamble's session at Workplace Ninja User Group Denmark 2026" class="comm-photo" width="800" height="800" loading="lazy">
-  <div class="comm-body">
-    <span class="comm-badge">Speaker</span>
-    <h3>Workplace Ninja User Group Denmark, 2026</h3>
-    <p>I spoke at Workplace Ninja User Group Denmark on 11 December 2026 with <b>"The AI Agent That Can't Touch Your Tenant: A Read-Only, Zero-Access Copilot for Intune"</b>. It's the Zero-Access Agent from this site: an agent that answers questions about an Intune fleet from read-only, dated snapshots and holds no access to the tenant itself. The full write-up is in <a href="../blog/the-read-only-ai-agent-that-cant-touch-your-tenant/">the blog post</a>.</p>
-  </div>
-</div>
-
-<div class="community">
-  <img src="../assets/img/about/wnug-finland.jpg" alt="Ketan Kamble speaking at Workplace Ninja User Group Finland" class="comm-photo" width="772" height="762" loading="lazy">
-  <div class="comm-body">
-    <span class="comm-badge">Speaker</span>
-    <h3>Workplace Ninja User Group, Finland</h3>
-    <p>I spoke at Workplace Ninja User Group Finland on <b>"The Automation Evolution: From Ideas to Impact"</b>, about how read-only Azure Automation and Microsoft Graph answer day-to-day endpoint questions with reports you can act on. The audience was the local Intune and Entra community, and I talked through what worked and what didn't.</p>
-  </div>
-</div>
 
 <div class="community">
   <img src="../assets/img/about/wpninja-summit-2026.jpg" alt="Ketan Kamble at Workplace Ninja Summit 2026 in Baden, Switzerland" class="comm-photo" width="480" height="640" loading="lazy">
