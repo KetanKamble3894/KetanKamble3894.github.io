@@ -56,7 +56,7 @@ These questions will probably land on you first. Legal, HR, audit and records te
 ## What to sort out now
 
 1. Check which update channels your users are on, so you know who gets the marker first.
-2. Look at your AI use policy. If it says anything about labelling AI-written content, make sure it doesn't promise more than the marker shows.
+2. Look at your AI use policy. If it says anything about labelling AI-written content, make sure it doesn't promise more than the marker shows. If the policy also covers which AI tools people can run, my [local AI tool inventory](local-ai-agent-inventory.md) shows what's installed on devices. For agents in network traffic there's [AI agent discovery in Global Secure Access](entra-gsa-ai-agent-discovery.md), which is still in preview.
 3. List the workflows that convert documents or strip metadata, and decide whether losing the marker there matters.
 4. Don't mix this up with the Cloud Policy setting "Include a watermark when content from Microsoft 365 is generated or altered by AI". That one puts visible or audio watermarks on video and audio files. It doesn't apply to images, and Microsoft's page doesn't mention text.
 

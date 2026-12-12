@@ -52,7 +52,7 @@ There's no per-device date. If the new option hasn't reached your tenant yet, Ma
 
 ## Remove only touches Intune
 
-Removing Client Broker from devices is the job of that planned app update, unless an Uninstall assignment has already taken it off. A device that stays offline can't get the update and might keep the app.
+Removing Client Broker from devices is the job of that planned app update, unless an Uninstall assignment has already taken it off. A device that stays offline can't get the update and might keep the app. My [device hygiene report](device-hygiene.md) lists devices that haven't checked in for longer than a threshold you set, so you can see which ones are likely to hold on to it.
 
 If all you want is a tidy app list in Intune, Remove is enough.
 
