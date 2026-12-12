@@ -26,6 +26,8 @@
   <link rel="preload" href="/assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   {# Cookieless analytics — GoatCounter. No cookies, no consent banner needed. #}
   {# GoatCounter dashboard: ketankamble.goatcounter.com #}
+  {# Honour Do Not Track, as the privacy page says (GoatCounter ignores it by default). #}
+  <script>window.goatcounter = {no_onload: ('doNotTrack' in navigator && navigator.doNotTrack === '1')};</script>
   <script data-goatcounter="https://ketankamble.goatcounter.com/count"
           async src="/javascripts/count.js"></script>
   {# SEO: keep thin, auto-generated taxonomy/pagination pages (blog categories,

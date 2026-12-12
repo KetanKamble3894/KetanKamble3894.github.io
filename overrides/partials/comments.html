@@ -25,15 +25,21 @@
     <button type="button" onclick="navigator.clipboard.writeText('{{ page.canonical_url }}');this.textContent='Copied ✓'">Copy link</button>
   </div>
 
+  <div class="discuss">
+    {% if page.meta.linkedin %}
+    <p>I don't run comments here. If you'd like to reply, <a href="{{ page.meta.linkedin }}" target="_blank" rel="noopener">comment on my LinkedIn post about it</a>.</p>
+    {% else %}
+    <p>I don't run comments here. Questions or corrections? <a href="https://www.linkedin.com/in/ketan-kamble-012a1582" target="_blank" rel="noopener">Reach me on LinkedIn</a>.</p>
+    {% endif %}
+  </div>
+
   <p style="margin-top:1rem"><a href="{{ 'blog/' | url }}">← More from the blog</a></p>
 
   <!--
-    COMMENTS (giscus) — free, uses GitHub Discussions. DISABLED until configured,
-    so no "giscus is not installed" error shows on live posts.
-    To turn on: enable Discussions on your site repo, install the giscus app
-    (https://github.com/apps/giscus), get the 4 values from https://giscus.app,
-    then paste the <script src="https://giscus.app/client.js" ...> block back here
-    with your real data-repo-id and data-category-id.
+    COMMENTS: no comment box on this site (decided 12 Dec 2026). Discussion happens on
+    LinkedIn. Set `linkedin: <URL of the LinkedIn post where this post was shared>` in a
+    post's front matter to link that thread; without it, readers get a link to the profile.
+    It's a plain link, so nothing loads from LinkedIn until someone clicks.
   -->
 </div>
 {% endif %}
