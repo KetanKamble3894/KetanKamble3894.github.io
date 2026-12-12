@@ -344,6 +344,7 @@ html { font-size: 118.75%; }
 .post-rail .pr-badges{ display:flex; gap:.35rem; flex-wrap:wrap; justify-content:center; margin:.9rem 0; }
 .post-rail .pr-badge{ font-size:.64rem; font-weight:700; letter-spacing:.04em; color:var(--md-default-fg-color--light);
   border:1px solid var(--md-default-fg-color--lighter); border-radius:6px; padding:.2rem .45rem; }
+.post-rail a.pr-badge:hover, .post-rail a.pr-badge:focus-visible{ color:var(--md-primary-fg-color); border-color:var(--md-primary-fg-color); }
 
 /* the bottom author card is redundant on desktop (now in the rail);
    keep them only for narrow screens where the right rail collapses */
