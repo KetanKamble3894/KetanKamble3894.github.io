@@ -44,7 +44,7 @@ The Office marker is built to stay with the file through edits and co-authoring 
 
 ## What a marker means
 
-A marker means some content in the file, or the file itself, was created or edited with AI help. It doesn't mean AI wrote all of it, and it isn't a record of who wrote each part. It also says nothing about whether the content is accurate.
+A marker means some content in the file, or the file itself, was created or edited with AI help. It doesn't mean AI wrote all of it, and it isn't a record of who wrote each part. It also says nothing about whether the content is accurate. Checking AI output is still on you. It's easier when the AI tells you what it read. My [AI agent for Intune](the-ai-agent-that-cant-touch-your-tenant.md) answers only from dated, read-only snapshots, and every answer names the report and the snapshot date, so you can check it against the same data.
 
 I wouldn't treat a missing marker as proof that a person wrote the file either. A conversion or a rewrite can strip it.
 

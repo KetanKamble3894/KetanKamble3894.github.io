@@ -377,6 +377,7 @@ second layer.
 
 - :material-rocket-launch: **Build it yourself** to [Zero-Access Agent](../../projects/zero-access-agent/index.md)
 - :material-format-list-bulleted: **The full series** to [Behind the portal](../index.md)
+- :material-file-document-outline: **AI help in Office files** to [Office AI provenance markers](office-ai-provenance-markers.md)
 
 ## References, Microsoft documentation
 
