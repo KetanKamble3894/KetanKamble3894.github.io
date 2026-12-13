@@ -65,7 +65,7 @@ Setting up an extension needs at least Privileged Role Administrator, and regist
 
 ## What I'd check before switching one on
 
-1. **Licensing.** Confirm you have Microsoft Entra ID Governance or Microsoft Entra Suite. Microsoft says P2 alone doesn't include custom extensions.
+1. **Licensing.** Confirm you have Microsoft Entra ID Governance or Microsoft Entra Suite. Microsoft says P2 alone doesn't include custom extensions. [Guest lifecycle policies](entra-guest-lifecycle-policies.md), GA the same month, also need Entra ID Governance, plus a linked Azure subscription for guest billing.
 2. **Today's approval map.** List which roles need approval to activate and who approves them. The script below does that for Entra roles. An extension sits in front of those approvers or after them, so you need the starting point.
 3. **What happens when the API is down.** Audit mode is described as not enforcing "a denial or call failure", which suggests a failed call does count against the request once Audit mode is off. Learn doesn't spell out what the user sees then, so switch the endpoint off in a test tenant and try an activation before you depend on it.
 4. **Emergency access accounts.** Microsoft's guidance is that emergency access accounts hold Global Administrator as an active permanent assignment. They then don't activate that role through PIM, so an extension linked to it never sits in their way. Check that's still true in your tenant before you link an extension to Global Administrator.
