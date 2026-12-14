@@ -1,60 +1,85 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" role="img" aria-labelledby="t d" font-family="Inter, -apple-system, 'Segoe UI', Roboto, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
-<title id="t">Three layers between an MCP agent and a Graph write</title>
-<desc id="d">An agent in Claude Code asks to POST /v1.0/groups. First, the client deny list in .claude/settings.json blocks the POST tool before anything leaves the PC. With that rule removed, the MCP server shows an approval prompt. After approval, Microsoft Graph checks the token, which only carries read scopes, and returns 403 Authorization_RequestDenied. The group is never created. After the 403, the agent said the server's error suggested request_access. Blocking that tool in the client too stops an admin approving new write permissions mid-session.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 540" role="img" aria-labelledby="t d" font-family="Inter, -apple-system, 'Segoe UI', Roboto, sans-serif">
+<title id="t">What happens after the 403</title>
+<desc id="d">After Graph returned 403 in my lab, the agent reported that the server's error suggested calling request_access. My client deny rule on request_access sat next in line, but this run never reached it because my prompt told the agent not to request access. Past that point the diagram follows Microsoft's docs and wasn't tested: request_access starts a step-up consent prompt. An ordinary user with user consent turned off can't approve it, and can only ask an admin if the admin consent workflow is on. An admin can consent to new write permissions, so for admin accounts the client deny rule on request_access is the stop.</desc>
 <style>
  .box{fill:#0f1a2e;stroke:#26364f;stroke-width:2}
- .teal{stroke:#2dd4bf;stroke-width:2.5}
- .amb{stroke:#f0b429;stroke-width:2.5}
- .h{fill:#e9eef7;font-size:21px;font-weight:700}
+ .seen{stroke:#2dd4bf;stroke-width:2.5}
+ .docs{stroke:#8aa0bf;stroke-width:2;stroke-dasharray:7 6}
+ .stop{stroke:#f0b429;stroke-width:2.5}
+ .h{fill:#e9eef7;font-size:20px;font-weight:700}
  .sub{fill:#94a3b8;font-size:15px}
  .mono{fill:#8be9df;font-size:14px;font-family:'DejaVu Sans Mono',monospace}
- .num{fill:#2dd4bf;font-size:15px;font-weight:800;letter-spacing:.08em}
- .amber{fill:#f0b429;font-size:15px;font-weight:700}
+ .tag{font-size:13px;font-weight:800;letter-spacing:.08em}
+ .tseen{fill:#2dd4bf}.tdocs{fill:#8aa0bf}.tstop{fill:#f0b429}
  .arrow{stroke:#2dd4bf;stroke-width:3;fill:none;marker-end:url(#a)}
- .note{fill:#2dd4bf;font-size:15px;font-weight:600}
+ .arrowd{stroke:#8aa0bf;stroke-width:2.5;fill:none;stroke-dasharray:7 6;marker-end:url(#b)}
+ .leg{fill:#94a3b8;font-size:14px}
 </style>
-<defs><marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2dd4bf"/></marker></defs>
+<defs>
+ <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2dd4bf"/></marker>
+ <marker id="b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8aa0bf"/></marker>
+</defs>
 
-<rect class="box" x="24" y="170" width="210" height="150" rx="14"/>
-<text class="h" x="44" y="212">Agent asks</text>
-<text class="sub" x="44" y="240">Claude Code,</text>
-<text class="sub" x="44" y="262">"create LAB-Test"</text>
-<text class="mono" x="44" y="294">POST /v1.0/groups</text>
+<rect class="box seen" x="24" y="40" width="270" height="180" rx="14"/>
+<text class="tag tseen" x="44" y="72">SEEN IN MY LAB</text>
+<text class="h" x="44" y="104">Graph returns 403</text>
+<text class="mono" x="44" y="134">Authorization_</text>
+<text class="mono" x="44" y="154">RequestDenied</text>
+<text class="sub" x="44" y="186">token had read scopes only</text>
 
-<path class="arrow" d="M238,245 L268,245"/>
+<path class="arrow" d="M298,130 L336,130"/>
 
-<rect class="box teal" x="272" y="110" width="290" height="270" rx="14"/>
-<text class="num" x="294" y="146">1  CLIENT</text>
-<text class="h" x="294" y="180">Deny list</text>
-<text class="mono" x="294" y="210">.claude/settings.json</text>
-<text class="sub" x="294" y="240">blocks the POST, PUT, PATCH,</text>
-<text class="sub" x="294" y="262">DELETE and request_access</text>
-<text class="sub" x="294" y="284">tools before the call leaves</text>
-<text class="sub" x="294" y="306">the PC</text>
-<text class="amber" x="294" y="352">Test 1 stopped here</text>
+<rect class="box seen" x="340" y="40" width="290" height="180" rx="14"/>
+<text class="tag tseen" x="360" y="72">AGENT REPORTED</text>
+<text class="h" x="360" y="104">Server's error</text>
+<text class="h" x="360" y="130">suggests request_access</text>
+<text class="sub" x="360" y="162">the tool's description says to</text>
+<text class="sub" x="360" y="184">call it on any 403</text>
 
-<path class="arrow" d="M566,245 L596,245"/>
+<path class="arrow" d="M634,130 L672,130"/>
 
-<rect class="box teal" x="600" y="110" width="290" height="270" rx="14"/>
-<text class="num" x="622" y="146">2  SERVER</text>
-<text class="h" x="622" y="180">Approval prompt</text>
-<text class="sub" x="622" y="212">"Microsoft Graph will be</text>
-<text class="sub" x="622" y="234">changed only if you accept"</text>
-<text class="sub" x="622" y="266">Only this request, or</text>
-<text class="sub" x="622" y="288">This and similar requests</text>
-<text class="amber" x="622" y="352">Test 2: accepted once</text>
+<rect class="box stop" x="676" y="40" width="270" height="180" rx="14"/>
+<text class="tag tstop" x="696" y="72">IN PLACE, NOT REACHED</text>
+<text class="h" x="696" y="104">Client deny rule</text>
+<text class="mono" x="696" y="130">mcp__msadmin-lab__</text>
+<text class="mono" x="696" y="148">request_access</text>
+<text class="sub" x="696" y="176">my prompt said don't ask,</text>
+<text class="sub" x="696" y="198">so the agent stopped first</text>
 
-<path class="arrow" d="M894,245 L924,245"/>
+<path class="arrowd" d="M950,130 L988,130"/>
 
-<rect class="box amb" x="928" y="110" width="328" height="270" rx="14"/>
-<text class="num" x="950" y="146">3  GRAPH</text>
-<text class="h" x="950" y="180">Consented scopes</text>
-<text class="sub" x="950" y="212">token carries read scopes only</text>
-<text class="mono" x="950" y="248">403 Forbidden</text>
-<text class="mono" x="950" y="270">Authorization_RequestDenied</text>
-<text class="amber" x="950" y="352">LAB-Test never created</text>
+<rect class="box docs" x="992" y="40" width="264" height="180" rx="14"/>
+<text class="tag tdocs" x="1012" y="72">MICROSOFT DOCS</text>
+<text class="h" x="1012" y="104">request_access</text>
+<text class="sub" x="1012" y="132">starts a step-up consent</text>
+<text class="sub" x="1012" y="154">prompt for the missing</text>
+<text class="sub" x="1012" y="176">Graph permission</text>
 
-<rect class="box" x="200" y="430" width="880" height="66" rx="12"/>
-<text class="note" x="640" y="458" text-anchor="middle">After the 403, the agent said the server's error suggested request_access.</text>
-<text class="note" x="640" y="481" text-anchor="middle" font-size="14">Block that tool in the client too, or an admin could approve new write permissions mid-session.</text>
-<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpiM2M2YTVlMy05YjEyLTQ0ZjgtODE1Yi04ZWE0YzY3MGQ1NzMAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaC+WhP354KNq9L8QTGmHH8MAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDozOWE3YmQ0Mi05MzkxLTQxNDgtYWFiNS1kNWY3MDVjYTNkNzFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoAdomZ4Sc8rmK98Ab5zLMDAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggmE3QYVrPvj03ZyorbWf9752EWlw4gOT0MO/m65OQ3EGkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaI56QsDB3An36mXJAVFoo40AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIKqkOGr+DTzBmd2ubwoY9SEa1Q3vwxFSIDS77cn7V9XyZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GQ9PZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmIzYzZhNWUzLTliMTItNDRmOC04MTViLThlYTRjNjcwZDU3My9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOjYwN2Q2ZDYwLWRmOWUtNGRlMy1iODJhLTNjNjA5NzVhNzIxZnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCYTdBhWs++PTdnKittZ/3vnYRaXDiA5PQw7+brk5DcQaJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggq4XG1J2yCreZdc5GWAu+l1WwPEBGx++8Hmcf/xk5g1iiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFgg2Sk3H7Po7paWvcxrZ48vJtK7uA2KkBaodyuNgxNye710Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQFFE9hkpKKADy4v4clgKmTi/SkJA0BopNhMfHkygyR3QSsexL3BqulJPWTSflQi42GCmwtOO99uUVAfsGyzoInI=</c2pa:manifest></metadata></svg>
+<path class="arrowd" d="M1080,224 C1080,262 820,250 820,296"/>
+<path class="arrowd" d="M1180,224 L1180,296"/>
+
+<rect class="box docs" x="560" y="300" width="400" height="150" rx="14"/>
+<text class="tag tdocs" x="580" y="332">ORDINARY USER, USER CONSENT OFF</text>
+<text class="h" x="580" y="364">Can't approve it</text>
+<text class="sub" x="580" y="394">can only ask an admin, and only if the</text>
+<text class="sub" x="580" y="416">admin consent workflow is on</text>
+
+<rect class="box docs" x="980" y="300" width="276" height="150" rx="14"/>
+<text class="tag tdocs" x="1000" y="332">ADMIN ACCOUNT</text>
+<text class="h" x="1000" y="364">Can grant consent</text>
+<text class="h" x="1000" y="390">for new write scopes</text>
+<text class="sub" x="1000" y="422">user consent setting or not</text>
+
+<rect class="box" x="24" y="300" width="510" height="150" rx="14"/>
+<text class="h" x="44" y="338">Why I block request_access</text>
+<text class="sub" x="44" y="368">For admin accounts, the client deny rule is</text>
+<text class="sub" x="44" y="390">what keeps the agent from asking. Anyone who</text>
+<text class="sub" x="44" y="412">can edit the project folder can remove it.</text>
+
+<rect x="24" y="500" width="34" height="18" rx="4" fill="#0f1a2e" stroke="#2dd4bf" stroke-width="2.5"/>
+<text class="leg" x="68" y="514">seen in my lab, 13-14 Dec 2026</text>
+<rect x="330" y="500" width="34" height="18" rx="4" fill="#0f1a2e" stroke="#f0b429" stroke-width="2.5"/>
+<text class="leg" x="374" y="514">in place but never exercised</text>
+<rect x="630" y="500" width="34" height="18" rx="4" fill="#0f1a2e" stroke="#8aa0bf" stroke-width="2" stroke-dasharray="7 6"/>
+<text class="leg" x="674" y="514">from Microsoft's docs, not tested</text>
+</svg>
