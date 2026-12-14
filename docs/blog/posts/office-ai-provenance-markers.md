@@ -1,6 +1,7 @@
 ---
-title: "Office AI provenance markers (MC1575972)"
-description: "Office AI provenance markers (MC1575972) flag Word, Excel and PowerPoint files AI helped create or edit. What a marker proves, what it doesn't, what to check."
+title: "MC1575972: Office AI text provenance markers for admins"
+title_suffix: false
+description: "MC1575972 adds a hidden AI text provenance marker to Word, Excel and PowerPoint files made or edited with AI. What it proves, what it doesn't, what to check."
 date: 2026-12-03
 slug: office-ai-text-provenance-markers-mc1575972
 draft: false
