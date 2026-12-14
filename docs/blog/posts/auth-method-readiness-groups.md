@@ -4,7 +4,7 @@ title_suffix: false
 description: "Entra SMS/voice MFA retirement on 1 Feb 2027 (MC1426371): a runbook that finds phone-only users and groups them by passkey readiness, dry run by default."
 date:
   created: 2026-10-22
-  updated: 2026-12-10
+  updated: 2026-12-14
 slug: passkey-readiness-entra-auth-method-groups
 draft: false
 comments: true
@@ -25,7 +25,7 @@ tags:
 
 ![Cover: Microsoft retiring its own SMS and voice delivery and defaulting to passkeys, and a runbook, read-only by default, that sorts every Entra user into method-strength groups so the telephony-only list is ready to act on](../../assets/img/banners/auth-method-readiness-groups.webp){ .post-cover width="1200" height="630" fetchpriority=high }
 
-Microsoft stops delivering SMS and voice MFA codes itself on 1 February 2027 for most users, and on 1 July 2027 for Global Administrators and external users. After each date, phone codes only keep working if you configure a telephony provider through the Microsoft Security Store. The first question that comes up is who's still on a phone code. Microsoft's `entra-sms-voice-usage-analyzer` finds users enabled for SMS or voice. This runbook tells you who has nothing stronger, and keeps those people in Entra groups you can use for a registration campaign and for system-preferred authentication. The script and setup steps are on the [runbook page](../../scripts/auth-method-readiness-groups.md).
+Microsoft stops delivering SMS and voice MFA codes itself on 1 February 2027 for most users, and on 1 July 2027 for Global Administrators and external users. After each date, phone codes only keep working if you configure a telephony provider through the Microsoft Security Store. The first question that comes up is who's still on a phone code. Microsoft's [Entra SMS/Voice Policy Scanner](https://github.com/microsoft/entra-sms-voice-usage-analyzer) (`entra-sms-voice-usage-analyzer`) shows which groups and users your SMS and voice policies target, but it doesn't expand group membership or check which methods anyone has registered. This runbook does that part. It finds who has nothing stronger than a phone code, and keeps those people in Entra groups you can use for a registration campaign and for system-preferred authentication. The script and setup steps are on the [runbook page](../../scripts/auth-method-readiness-groups.md).
 
 <!-- more -->
 
@@ -40,7 +40,7 @@ Microsoft stops delivering SMS and voice MFA codes itself on 1 February 2027 for
 
 Passkeys became the default on 1 September 2026. Microsoft stops delivering SMS and voice codes itself on 1 February 2027, and Global Administrators and external users follow on 1 July 2027 ([MC1426371](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement), [FAQ](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement-faq)). Internal guests stay on the February date with members, so the runbook keeps them in scope. The SMS and voice methods themselves aren't being removed, only Microsoft's delivery service for them. They keep working if you configure your own telephony provider through the Microsoft Security Store, available from 30 October 2026, and if you don't, anyone whose only method is a phone number loses their way in.
 
-To get from the [entra-sms-voice-usage-analyzer](https://github.com/microsoft/entra-sms-voice-usage-analyzer) list to the people who need help, the runbook takes each active user's strongest registered method and puts them in one of four buckets:
+Run the policy scanner first if you want your SMS and voice targets, registration campaign state and migration state in one view. To get to the people who need help, the runbook takes each active user's strongest registered method and puts them in one of four buckets:
 
 - phishing-resistant: a passkey (device-bound or synced), FIDO2 key, Windows Hello for Business or platform credential
 - strong: Authenticator push or passwordless, a one-time passcode, or third-party MFA like Duo
@@ -159,6 +159,9 @@ On 1 February 2027 for most users and 1 July 2027 for active Global Administrato
 **How do I find users who only use SMS or voice?**
 Read `userRegistrationDetails` from Microsoft Graph and take each user's strongest method from `methodsRegistered`. This runbook does that and keeps the phone-only users in a group.
 
+**Does the Entra SMS voice usage analyzer list users on SMS or voice?**
+No. Microsoft's `entra-sms-voice-usage-analyzer`, the Entra SMS/Voice Policy Scanner, shows which groups your SMS and voice policies include or exclude and any users they target directly, plus your registration campaign and migration state. It doesn't expand group membership or read registered methods, so for the user list read `userRegistrationDetails` or run this runbook.
+
 **Can a dynamic group target users by their authentication method?**
 No, membership rules only see user attributes and methods come from the registration report, so you need assigned groups kept in sync by automation.
 
@@ -182,7 +185,7 @@ Not by default. It starts as a dry run, and when you turn that off it only chang
 - [SMS and voice retirement](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement) and its [FAQ](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement-faq) (Microsoft Learn, the authoritative dates)
 - [MC1519855](https://mc.merill.net/message/MC1519855), Choose your own telephony provider for SMS and voice (message center)
 - [MC1459133](https://mc.merill.net/message/MC1459133), Passkey support for B2B users, including the internal-guest rollout dates (message center)
-- [entra-sms-voice-usage-analyzer](https://github.com/microsoft/entra-sms-voice-usage-analyzer) (Microsoft, finds users enabled for SMS or voice)
+- [Entra SMS/Voice Policy Scanner](https://github.com/microsoft/entra-sms-voice-usage-analyzer), `entra-sms-voice-usage-analyzer` (Microsoft, a read-only scanner of your SMS and voice policy scope)
 - [Authentication methods activity](https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-methods-activity) (P1 or P2 licence, 36-hour latency) and [userRegistrationDetails](https://learn.microsoft.com/en-us/graph/api/resources/userregistrationdetails) (Microsoft Graph)
 - [Registration campaign](https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-mfa-registration-campaign) for a passkey or Microsoft Authenticator (Microsoft Learn)
 - [System-preferred authentication](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-system-preferred-authentication) and [QR code authentication](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-authentication-qr-code) (Microsoft Learn)
@@ -207,6 +210,14 @@ Not by default. It starts as a dry run, and when you turn that off it only chang
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Read userRegistrationDetails from Microsoft Graph and take each user's strongest method from methodsRegistered. This runbook does that and keeps the phone-only users in a group."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does the Entra SMS voice usage analyzer list users on SMS or voice?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Microsoft's entra-sms-voice-usage-analyzer, the Entra SMS/Voice Policy Scanner, shows which groups your SMS and voice policies include or exclude and any users they target directly, plus your registration campaign and migration state. It doesn't expand group membership or read registered methods, so for the user list read userRegistrationDetails or run this runbook."
       }
     },
     {
