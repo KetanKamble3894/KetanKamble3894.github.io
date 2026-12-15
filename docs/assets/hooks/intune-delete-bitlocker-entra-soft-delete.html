@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width, initial-scale=1"><title>intune-delete-bitlocker-entra-soft-delete - hook</title>
+<style>
+:root{--dur:12s}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#0B1220;overflow:hidden}
+.stage{position:relative;width:100%;aspect-ratio:1200/470;background:radial-gradient(120% 90% at 50% -10%,#12203a 0%,#0B1220 60%);font-family:Inter,-apple-system,"Segoe UI",Roboto,sans-serif;color:#E5E7EB;border-radius:16px;overflow:hidden}
+.avatar{position:absolute;left:2.5%;top:44%;transform:translateY(-50%);width:10.5%;aspect-ratio:1;border-radius:50%;border:3px solid #2c3b57;box-shadow:0 6px 18px rgba(0,0,0,.5);overflow:hidden;background:#0f1a2e}
+.applbl{position:absolute;left:1%;width:13.5%;top:68%;text-align:center;font-size:clamp(10px,1.1vw,13px);color:#cbd5e1;font-weight:700}
+.applbl span{display:block;color:#8aa0bf;font-weight:500;font-size:clamp(9px,.95vw,11px);margin-top:2px}
+.lbl-lane{position:absolute;left:17%;font-size:clamp(9px,1.15vw,14px);color:#8aa0bf;font-weight:700;white-space:nowrap;transform:translateY(-50%)}
+#lane1{top:15%}#lane2{top:52%}
+.pkt{position:absolute;transform:translate(-50%,-50%);padding:1.1% 1.8%;border-radius:20px;font-weight:700;font-size:clamp(9px,1.15vw,14px);white-space:nowrap;box-shadow:0 4px 14px rgba(0,0,0,.4);text-align:center}
+.del{background:#3b1220;color:#fb7185;border:1px solid #8a2a40}
+.chip{background:#111A2C;color:#e5e7eb;border:1.5px solid #28364F;font-family:'DejaVu Sans Mono',Consolas,monospace}
+.bad{background:#3b1220;color:#fb7185;border:1px solid #8a2a40}
+.warn{background:#3a2c0a;color:#f0b429;border:1px solid #7a5a12}
+.ok{background:#0f3d2e;color:#34d399;border:1px solid #1f7a5c}
+#d1,#t1,#a1,#b1{top:30%}#d2,#t2,#a2,#b2{top:67%}
+#t1,#t2{left:36%}#a1,#a2{left:58%}#b1,#b2{left:83%}
+#d1{left:20%;opacity:0;animation:m1 var(--dur) cubic-bezier(.4,0,.4,1) infinite}
+@keyframes m1{0%,3%{left:20%;opacity:0}5%{opacity:1}13%{left:34%;opacity:1}15%{left:34%;opacity:0}100%{opacity:0}}
+#d2{left:20%;opacity:0;animation:m2 var(--dur) linear infinite}
+@keyframes m2{0%,22%{left:20%;opacity:0}24%{opacity:1}56%{left:34%;opacity:1}58%{left:34%;opacity:0}100%{opacity:0}}
+#t1,#a1,#b1{opacity:0;animation:r1 var(--dur) linear infinite}
+@keyframes r1{0%,14%{opacity:0;transform:translate(-50%,-50%) scale(.85)}17%{opacity:1;transform:translate(-50%,-50%) scale(1)}95%{opacity:1}100%{opacity:0}}
+#t2,#a2,#b2{opacity:0;animation:r2 var(--dur) linear infinite}
+@keyframes r2{0%,57%{opacity:0;transform:translate(-50%,-50%) scale(.85)}60%{opacity:1;transform:translate(-50%,-50%) scale(1)}95%{opacity:1}100%{opacity:0}}
+.cap{position:absolute;left:50%;bottom:3.5%;transform:translateX(-50%);color:#9fb0c8;font-size:clamp(10px,1.2vw,15px);text-align:center;width:84%}
+.cap b{color:#cbd5e1}
+.s{display:none}
+@media (max-width:700px){.applbl span{display:none}.lbl-lane .l,.pkt .l{display:none}.lbl-lane .s,.pkt .s{display:inline}.cap{width:92%;font-size:10px;bottom:2.5%}}
+@media (max-width:480px){.applbl{display:none}.avatar{top:48%;width:10%}.cap{width:96%;font-size:9px;bottom:2%}.pkt{font-size:9px;padding:1.5% 1.8%}#t1,#t2{left:33%}}
+@media (prefers-reduced-motion:reduce){
+  #d1,#d2,#t1,#a1,#b1,#t2,#a2,#b2{animation:none!important}
+  #d1,#d2{opacity:0}#t1,#a1,#b1,#t2,#a2,#b2{opacity:1;transform:translate(-50%,-50%)}
+}
+</style></head>
+<body>
+<div class="stage" role="img" aria-label="Animation: the same BitLocker protected VM deleted from Intune twice. Run 1, not an Autopilot device: BitLocker was suspended 6 seconds after the delete and the Entra device was soft-deleted, with 0 keys in the normal list. Run 2, an Autopilot device: BitLocker was suspended 2 minutes 37 seconds after the delete, and the Entra device stayed active with all 3 keys listed.">
+  <div class="avatar"><svg viewBox="0 0 100 100" width="100%" height="100%" aria-hidden="true"><rect width="100" height="100" fill="#0f1a2e"/><rect x="18" y="22" width="64" height="44" rx="5" fill="none" stroke="#8aa0bf" stroke-width="5"/><rect x="44" y="66" width="12" height="9" fill="#8aa0bf"/><rect x="32" y="75" width="36" height="5" rx="2" fill="#8aa0bf"/><path d="M40 36l20 18M60 36L40 54" stroke="#fb7185" stroke-width="5" stroke-linecap="round"/></svg></div>
+  <div class="applbl">Delete in Intune<span>time from the audit log</span></div>
+
+  <div class="lbl-lane" id="lane1"><span class="l">Run 1: plain Entra joined</span><span class="s">Run 1</span></div>
+  <div class="lbl-lane" id="lane2"><span class="l">Run 2: same VM, deployed with Autopilot</span><span class="s">Run 2: Autopilot</span></div>
+
+  <div class="pkt del" id="d1">Delete</div>
+  <div class="pkt chip" id="t1">+6 s</div>
+  <div class="pkt bad" id="a1"><span class="l">BitLocker suspended</span><span class="s">Suspended</span></div>
+  <div class="pkt warn" id="b1"><span class="l">Entra soft-deleted, 0 keys</span><span class="s">Soft-deleted</span></div>
+
+  <div class="pkt del" id="d2">Delete</div>
+  <div class="pkt chip" id="t2">+2 min 37 s</div>
+  <div class="pkt bad" id="a2"><span class="l">BitLocker suspended</span><span class="s">Suspended</span></div>
+  <div class="pkt ok" id="b2"><span class="l">Entra active, 3 keys</span><span class="s">Active, 3 keys</span></div>
+
+  <div class="cap">Both runs <b>suspended BitLocker</b>. Only the plain Entra joined device <b>left Entra</b> and lost its keys from the list.</div>
+</div>
+</body></html>
