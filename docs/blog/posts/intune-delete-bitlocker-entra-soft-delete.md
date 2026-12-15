@@ -174,9 +174,9 @@ Signed in locally, manage-bde still showed Protection Off with both protectors, 
 
 ### What Entra showed after run 2
 
-The Entra object stayed active for the whole watch and was still Entra joined the next morning, in both of its device groups. MDM showed None and Compliant N/A here too, with no soft delete involved. The Entra doc says soft delete keeps the MDM application ID, so I'd guess the Intune Delete is what clears it.
+The Entra object stayed active for the whole watch and was still Entra joined shortly after midnight, in both of its device groups. MDM showed None and Compliant N/A here too, with no soft delete involved. The Entra doc says soft delete keeps the MDM application ID, so I'd guess the Intune Delete is what clears it.
 
-![Entra device properties the next morning: still Microsoft Entra joined, MDM None, Compliant N/A, original registration time, in two device groups](../../assets/img/media/bitlocker-delete-ap-10-entra-device.webp){ width="1107" height="746" loading=lazy }
+![Entra device properties shortly after midnight: still Microsoft Entra joined, MDM None, Compliant N/A, original registration time, in two device groups](../../assets/img/media/bitlocker-delete-ap-10-entra-device.webp){ width="1107" height="746" loading=lazy }
 
 All three keys were listed:
 
