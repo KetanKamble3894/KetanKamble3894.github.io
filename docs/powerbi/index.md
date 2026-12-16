@@ -1,19 +1,19 @@
 ---
-title: "Power BI — endpoint reports from read-only snapshots"
-description: "Power BI endpoint reports built on read-only, sanitized snapshots — compliance, inventory, licensing and Windows 11 readiness, with templates."
+title: "Power BI: endpoint reports from read-only snapshots"
+description: "Power BI endpoint reports built on read-only, sanitized snapshots: compliance, inventory, licensing and Windows 11 readiness, with templates."
 ---
 
 
 # Power BI reports
 
-Every report here is built on a **read-only snapshot** — a sanitized CSV a collector wrote to Blob storage.
+Every report here is built on a **read-only snapshot**: a sanitized CSV a collector wrote to Blob storage.
 No live tenant connection: connect to the CSV, refresh, done. Each report pairs with the script that feeds it.
 
 | Report | Source | Script |
 |---|---|---|
 | [Non-Compliant Devices report](noncompliant-devices-report.md) | Built on the non-compliance snapshot | [script](../scripts/noncompliant-devices.md) |
 | [Device Inventory report](device-inventory-report.md) | Built on the Device Inventory snapshot | [script](../scripts/device-inventory.md) |
-| [Inventory — All Devices report](inventory-all-devices-report.md) | Built on the Inventory — All Devices snapshot | [script](../scripts/inventory-all-devices.md) |
+| [Inventory: All Devices report](inventory-all-devices-report.md) | Built on the Inventory: All Devices snapshot | [script](../scripts/inventory-all-devices.md) |
 | [Policy Assignments report](policy-assignments-report.md) | Built on the Policy Assignments snapshot | [script](../scripts/policy-assignments.md) |
 | [Device Hygiene report](device-hygiene-report.md) | Built on the Device Hygiene snapshot | [script](../scripts/device-hygiene.md) |
 | [App Deployment Failures report](app-deployment-failures-report.md) | Built on the App Deployment Failures snapshot | [script](../scripts/app-deployment-failures.md) |

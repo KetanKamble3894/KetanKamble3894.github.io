@@ -1,18 +1,18 @@
 ---
-title: Local AI Agent Inventory — Power BI
-description: The shadow-AI governance report built on the read-only Local AI Agent Inventory snapshot — template, DAX and layout included.
+title: "Local AI Agent Inventory: Power BI"
+description: "The shadow-AI governance report built on the read-only Local AI Agent Inventory snapshot: template, DAX and layout included."
 tags:
   - Intune
   - Power BI
 ---
 
-# Local AI Agent Inventory — Power BI report
+# Local AI Agent Inventory: Power BI report
 
-Built on the read-only snapshot from the **[Local AI Agent Inventory script](../scripts/local-ai-agent-inventory.md)** — no live tenant connection, just the sanitized CSV. A tall table: one row per device × AI tool.
+Built on the read-only snapshot from the **[Local AI Agent Inventory script](../scripts/local-ai-agent-inventory.md)**, no live tenant connection, just the sanitized CSV. A tall table: one row per device × AI tool.
 
-![Local AI Agent Inventory — example shadow-AI governance report (synthetic lab data)](../assets/img/local-ai-agent-inventory-report.png){ .kk-zoom }
+![Local AI Agent Inventory: example shadow-AI governance report (synthetic lab data)](../assets/img/local-ai-agent-inventory-report.png){ .kk-zoom }
 
-*Example built on synthetic `@contoso.com` data — 140 devices, 84 carrying unsanctioned AI.*
+*Example built on synthetic `@contoso.com` data: 140 devices, 84 carrying unsanctioned AI.*
 
 ## Download the template
 
@@ -20,7 +20,7 @@ Built on the read-only snapshot from the **[Local AI Agent Inventory script](../
 
 !!! info "Opening the template"
     The `.pbit` carries the **parameterised CSV connection**, the full schema and the **governance DAX
-    measures** on a blank canvas. On open it asks for **`SnapshotCsvPath`** — point it at your
+    measures** on a blank canvas. On open it asks for **`SnapshotCsvPath`**: point it at your
     `AIAgentInventory.csv` and refresh, then drop in the visuals below (~5 min). If your Power BI
     Desktop is older and it complains, the build kit rebuilds it from scratch.
 
@@ -48,7 +48,7 @@ Leaver + Shadow AI          = CALCULATE(DISTINCTCOUNT(AIAgents[DeviceName]), AIA
 ```
 
 !!! danger "The measure that matters"
-    `Leaver + Shadow AI` — disabled account **and** unsanctioned AI. That's the number for your security
+    `Leaver + Shadow AI`: disabled account **and** unsanctioned AI. That's the number for your security
     team: someone who left, whose device still carries a local model and its cached data.
 
 ### 3 · Visual layout (matches the screenshot)
@@ -59,7 +59,7 @@ Leaver + Shadow AI          = CALCULATE(DISTINCTCOUNT(AIAgents[DeviceName]), AIA
 | Middle-left | Bar chart | Axis `AIAgentName` (exclude `None`), value `Unsanctioned Instances` |
 | Middle-centre | Bar chart | Axis `Department`, value `Devices with Unsanctioned AI` |
 | Middle-right | Bar chart | Axis `AIAgentCategory`, value `Unsanctioned Instances` |
-| Bottom | Table | `DeviceName`, `UserDisplayName`, `Department`, `AIAgentName`, `AIAgentCategory`, `AIAgentSanctioned`, `AccountStatus`, `IsActiveLast14Days` — filter `AIAgentSanctioned = "Unsanctioned"` |
+| Bottom | Table | `DeviceName`, `UserDisplayName`, `Department`, `AIAgentName`, `AIAgentCategory`, `AIAgentSanctioned`, `AccountStatus`, `IsActiveLast14Days`: filter `AIAgentSanctioned = "Unsanctioned"` |
 | Slicers | `Department`, `AIAgentSanctioned`, `AccountStatus` | cross-filter everything |
 
 !!! tip "Count devices, not rows"
@@ -69,11 +69,11 @@ Leaver + Shadow AI          = CALCULATE(DISTINCTCOUNT(AIAgents[DeviceName]), AIA
 ## How it's wired
 
 The report points at the CSV the collector writes. The detection happens on the device, the shaping
-in the runbook — so Power BI stays thin: connect, refresh, slice. Swap the parameter path for your own
+in the runbook, so Power BI stays thin: connect, refresh, slice. Swap the parameter path for your own
 container.
 
 ## Related
 
-- :material-script-text: **The script** → [Local AI Agent Inventory](../scripts/local-ai-agent-inventory.md)
-- :material-book-open-variant: **The story** → [Who's running Ollama on your fleet?](../blog/posts/local-ai-agent-inventory.md)
-- :material-shield-lock: **Part of** → [Zero-Access Agent](../projects/zero-access-agent/index.md)
+- :material-script-text: **The script** > [Local AI Agent Inventory](../scripts/local-ai-agent-inventory.md)
+- :material-book-open-variant: **The story** > [Who's running Ollama on your fleet?](../blog/posts/local-ai-agent-inventory.md)
+- :material-shield-lock: **Part of** > [Zero-Access Agent](../projects/zero-access-agent/index.md)

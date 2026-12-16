@@ -1,27 +1,27 @@
 ---
-title: Inventory — All Devices — Power BI
-description: The Power BI report built on the read-only Inventory — All Devices snapshot — template, DAX and layout included.
+title: "Inventory: All Devices: Power BI"
+description: "The Power BI report built on the read-only Inventory: All Devices snapshot: template, DAX and layout included."
 tags:
   - Intune
   - Power BI
 ---
 
-# Inventory — All Devices — Power BI report
+# Inventory: All Devices: Power BI report
 
-Built on the read-only snapshot from the **[Inventory — All Devices script](../scripts/inventory-all-devices.md)** — no live tenant connection, just the sanitized CSV. One row per device, everything already joined.
+Built on the read-only snapshot from the **[Inventory: All Devices script](../scripts/inventory-all-devices.md)**, no live tenant connection, just the sanitized CSV. One row per device, everything already joined.
 
-![Inventory — All Devices — example report (synthetic lab data)](../assets/img/inventory-all-devices-report.png){ .kk-zoom }
+![Inventory: All Devices: example report (synthetic lab data)](../assets/img/inventory-all-devices-report.png){ .kk-zoom }
 
-*Example built on synthetic `@contoso.com` data — 180 devices.*
+*Example built on synthetic `@contoso.com` data: 180 devices.*
 
 ## Download the template
 
-[:material-download: Inventory — All Devices template (.pbit)](../assets/pbit/inventory-all-devices.pbit){ .md-button .md-button--primary }
+[:material-download: Inventory: All Devices template (.pbit)](../assets/pbit/inventory-all-devices.pbit){ .md-button .md-button--primary }
 
 !!! info "Opening the template"
     The `.pbit` carries the **parameterised CSV connection**, the full 26-column schema, and **every
-    DAX measure** — on a blank canvas, so the visuals are yours to drop in (~5 minutes with the layout
-    below). On open it asks for **`SnapshotCsvPath`** — point it at your `Inventory_AllDevices.csv` and
+    DAX measure**, on a blank canvas, so the visuals are yours to drop in (~5 minutes with the layout
+    below). On open it asks for **`SnapshotCsvPath`**: point it at your `Inventory_AllDevices.csv` and
     refresh. If your Power BI Desktop is older and the template complains, the build kit below rebuilds
     it from scratch.
 
@@ -54,7 +54,7 @@ Warranty Expiring Soon = CALCULATE([Total Devices], Devices[WarrantyState] = "Ex
 
 !!! tip "Always count devices, not rows"
     Every count keys off `DISTINCTCOUNT(Devices[DeviceName])`. Once a device carries multiple policies
-    or apps, a naïve row count double-counts it — the measures above never do.
+    or apps, a naïve row count double-counts it. The measures above never do.
 
 ### 3 · Visual layout (matches the screenshot)
 
@@ -69,12 +69,12 @@ Warranty Expiring Soon = CALCULATE([Total Devices], Devices[WarrantyState] = "Ex
 
 ## How it's wired
 
-The report points at the CSV the collector writes — because the shaping and pre-aggregation already
+The report points at the CSV the collector writes, because the shaping and pre-aggregation already
 happened in the runbook, the Power BI side stays thin: connect, refresh, slice. Swap the parameter
 path for your own container and nothing else changes.
 
 ## Related
 
-- :material-script-text: **The script** → [Inventory — All Devices](../scripts/inventory-all-devices.md)
-- :material-book-open-variant: **The story** → [One row per device](../blog/posts/inventory-all-devices.md)
-- :material-shield-lock: **Part of** → [Zero-Access Agent](../projects/zero-access-agent/index.md)
+- :material-script-text: **The script** > [Inventory: All Devices](../scripts/inventory-all-devices.md)
+- :material-book-open-variant: **The story** > [One row per device](../blog/posts/inventory-all-devices.md)
+- :material-shield-lock: **Part of** > [Zero-Access Agent](../projects/zero-access-agent/index.md)
