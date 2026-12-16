@@ -206,6 +206,21 @@ else:
                 if not posting.get(req):
                     fail(str(f.relative_to(SITE)), f"BlogPosting missing `{req}`")
 
+# ---- 3b. Embedded provenance metadata in assets -------------------------------
+# Some export and copy tools write a C2PA manifest into images and SVGs (a
+# caBX chunk in PNG, a C2PA chunk in WebP, APP11 in JPEG, <metadata> in SVG).
+# It names the tool that touched the file, so it must never ship.
+C2PA_MARKERS = (b"jumdc2pa", b"c2pa:manifest", b"c2pa.assertions", b"caBX")
+for base in (ROOT / "docs", ROOT / "overrides"):
+    if not base.exists():
+        continue
+    for f in base.rglob("*"):
+        if not f.is_file() or f.suffix.lower() == ".md":
+            continue
+        data = f.read_bytes()
+        if any(m in data for m in C2PA_MARKERS):
+            fail(str(f.relative_to(ROOT)), "embedded C2PA provenance metadata; strip it before publishing")
+
 # ---- 4. Report --------------------------------------------------------------
 print("=" * 64)
 print(f"PREFLIGHT — {len(FAILS)} fail(s), {len(WARNS)} warning(s)")
