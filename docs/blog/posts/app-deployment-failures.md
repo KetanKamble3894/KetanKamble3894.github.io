@@ -42,9 +42,9 @@ Intune's app install status is a sea of red per-device rows. What it won't tell 
 
 ## What's different about this report
 
-One row per **app**, from the `AppInstallStatusAggregate` report: failed devices, installed, total targeted, and a **failure rate**, plus the publisher and platform. The rate is *failed ÷ applicable*, where *applicable* is every device the app should have reached, failed + installed + notInstalled + pending. Devices marked **notApplicable** (wrong platform, or unmet requirement rules) are left out, so they can't dilute the number. Sort by failed count and the worst offender is line one. The triage the per-device view can't give you.
+One row per **app**, from the `AppInstallStatusAggregate` report: failed devices, installed, total targeted, and a **failure rate**, plus the publisher and platform. The rate is *failed ÷ applicable*, where *applicable* is every device the app should have reached (failed + installed + notInstalled + pending). Devices marked **notApplicable** (wrong platform, or unmet requirement rules) are left out, so they can't dilute the number. Sort by failed count and the worst offender is line one: the triage the per-device view can't give you.
 
-For example, one row might read **Contoso VPN Client · 412 targeted (400 applicable) · 96 failed · 24.0% fail rate**, and the next **Adobe Reader · 2,000 applicable · 12 failed · 0.6%**: telling you at a glance to chase the VPN client, not the noisy-but-harmless Reader errors. (96 ÷ 400 = 24.0%; the 12 non-applicable devices are excluded from the denominator.)
+For example, one row might read **Contoso VPN Client · 412 targeted (400 applicable) · 96 failed · 24.0% fail rate**, and the next **Adobe Reader · 2,000 applicable · 12 failed · 0.6%**, which tells you at a glance to chase the VPN client, not the noisy-but-harmless Reader errors. (96 ÷ 400 = 24.0%; the 12 non-applicable devices are excluded from the denominator.)
 
 ## How it works: a read-only collector
 
@@ -52,7 +52,7 @@ For example, one row might read **Contoso VPN Client · 412 targeted (400 applic
 --8<-- "assets/diagrams/app-deployment-failures.svg"
 </div>
 
-The read-only Graph roles are all `.Read.All`: `DeviceManagementApps.Read.All` for the apps and install reports, and `DeviceManagementManagedDevices.Read.All` for the device join. Nothing writes, the `POST` to `/deviceManagement/reports/exportJobs` is simply how Intune hands you a report (you request the export, then `GET` the file); it's a read-*export* that changes nothing in the tenant. (Graph's beta reporting endpoints don't cleanly document the scope the export call maps to, so confirm the exact read role against your own app.)
+The read-only Graph roles are all `.Read.All`: `DeviceManagementApps.Read.All` for the apps and install reports, and `DeviceManagementManagedDevices.Read.All` for the device join. Nothing writes. The `POST` to `/deviceManagement/reports/exportJobs` is simply how Intune hands you a report (you request the export, then `GET` the file); it's a read-*export* that changes nothing in the tenant. (Graph's beta reporting endpoints don't cleanly document the scope the export call maps to, so confirm the exact read role against your own app.)
 
 !!! warning "Verify before you trust it"
     The rollup uses the **`AppInstallStatusAggregate`** reports export job (per-app counts); for
@@ -71,7 +71,7 @@ The report ranks the fleet's app pain: failed installs by publisher, by platform
 
 ## Set it up, step by step
 
-You don't build this one from scratch. Every collector shares the same read-only plumbing, so you set that up **once**, after that, adding this report is about a five-minute job.
+You don't build this one from scratch. Every collector shares the same read-only plumbing, so you set that up **once**. After that, adding this report is about a five-minute job.
 
 1. **One-time: stand up the collection layer.** Follow **[Setting up the collection layer](../../projects/zero-access-agent/azure-automation-setup.md)**: an Azure Automation account, a system-assigned **Managed Identity** (no secrets, no app registration), and a storage account for the CSV snapshots. You only do this once, however many collectors you end up running.
 2. **Grant this collector's read-only scopes.** In that guide's role-assignment step, add the scopes this one needs: `DeviceManagementApps.Read.All` and `DeviceManagementManagedDevices.Read.All`. Every one ends in `.Read.All`: it reads, and never writes to your tenant. (Running more than one collector? Scopes are **additive**: add the new ones, don't replace what's already granted.)
@@ -150,12 +150,12 @@ fictional `App_Deployment_Failures.csv` so you can build and demo the whole repo
 
 The Microsoft Learn documentation behind this one, if you want to go to the source:
 
-- **Monitor app assignments**: per-app install/status monitoring: [Monitor app information and assignments](https://learn.microsoft.com/en-us/intune/app-management/monitor-assignments)
-- **Troubleshoot app installs**: diagnosing failed installs: [Troubleshoot app installation issues with Intune](https://learn.microsoft.com/en-us/troubleshoot/mem/intune/app-management/troubleshoot-app-install)
-- **Win32 app troubleshooting**: Win32 install-failure detail: [Troubleshoot Win32 apps in Microsoft Intune](https://learn.microsoft.com/en-us/intune/app-management/deployment/troubleshoot-win32)
-- **App install error codes**: mapping codes to causes: [Application installation error reference](https://learn.microsoft.com/en-us/intune/configmgr/tenant-attach/app-install-error-reference)
-- **Install status (Graph)**: the per-device app-install state: [mobileAppInstallStatus resource type](https://learn.microsoft.com/en-us/graph/api/resources/intune-apps-mobileappinstallstatus?view=graph-rest-beta)
-- **mobileApp resource (Graph)**: the app object being triaged: [mobileApp resource type](https://learn.microsoft.com/en-us/graph/api/resources/intune-apps-mobileapp?view=graph-rest-1.0)
+- **Monitor app assignments** (per-app install/status monitoring): [Monitor app information and assignments](https://learn.microsoft.com/en-us/intune/app-management/monitor-assignments)
+- **Troubleshoot app installs** (diagnosing failed installs): [Troubleshoot app installation issues with Intune](https://learn.microsoft.com/en-us/troubleshoot/mem/intune/app-management/troubleshoot-app-install)
+- **Win32 app troubleshooting** (Win32 install-failure detail): [Troubleshoot Win32 apps in Microsoft Intune](https://learn.microsoft.com/en-us/intune/app-management/deployment/troubleshoot-win32)
+- **App install error codes** (mapping codes to causes): [Application installation error reference](https://learn.microsoft.com/en-us/intune/configmgr/tenant-attach/app-install-error-reference)
+- **Install status, Graph** (the per-device app-install state): [mobileAppInstallStatus resource type](https://learn.microsoft.com/en-us/graph/api/resources/intune-apps-mobileappinstallstatus?view=graph-rest-beta)
+- **mobileApp resource, Graph** (the app object being triaged): [mobileApp resource type](https://learn.microsoft.com/en-us/graph/api/resources/intune-apps-mobileapp?view=graph-rest-1.0)
 
 ---
 

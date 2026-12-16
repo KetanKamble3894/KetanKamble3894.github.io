@@ -74,7 +74,7 @@ The report is a remediation list: flagged devices by country, by manager's depar
 
 ## Set it up, step by step
 
-You don't build this one from scratch. Every collector shares the same read-only plumbing, so you set that up **once**, after that, adding this report is about a five-minute job.
+You don't build this one from scratch. Every collector shares the same read-only plumbing, so you set that up **once**. After that, adding this report is about a five-minute job.
 
 1. **One-time: stand up the collection layer.** Follow **[Setting up the collection layer](../../projects/zero-access-agent/azure-automation-setup.md)**: an Azure Automation account, a system-assigned **Managed Identity** (no secrets, no app registration), and a storage account for the CSV snapshots. You only do this once, however many collectors you end up running.
 2. **Grant this collector's read-only scopes.** In that guide's role-assignment step, add the scopes this one needs: `DeviceManagementManagedDevices.Read.All`, `Directory.Read.All` and `User.Read.All`. Every one ends in `.Read.All`: it reads, and never writes to your tenant. (Running more than one collector? Scopes are **additive**: add the new ones, don't replace what's already granted.)
@@ -155,11 +155,11 @@ fictional `License_Compliance.csv` so you can build and demo the whole report be
 The Microsoft Learn documentation behind this one, if you want to go to the source:
 
 - **Assign Intune licenses**, how licenses are granted: [Assign Microsoft Intune licenses](https://learn.microsoft.com/en-us/intune/fundamentals/assign-licenses)
-- **License requirements**: the plans that qualify for Intune: [Microsoft Intune licensing](https://learn.microsoft.com/en-us/intune/fundamentals/licensing)
+- **License requirements** (the plans that qualify for Intune): [Microsoft Intune licensing](https://learn.microsoft.com/en-us/intune/fundamentals/licensing)
 - **Group-based licensing**, assigning licenses at scale: [Assign or unassign licenses to a group in the Microsoft 365 admin center](https://learn.microsoft.com/en-us/microsoft-365/admin/manage/manage-group-licenses)
-- **assignLicense (Graph)**: add/remove a license via API: [user: assignLicense](https://learn.microsoft.com/en-us/graph/api/user-assignlicense?view=graph-rest-1.0)
-- **List subscribedSkus (Graph)**: enumerate tenant SKUs: [List subscribedSkus](https://learn.microsoft.com/en-us/graph/api/subscribedsku-list?view=graph-rest-1.0)
-- **List licenseDetails (Graph)**: per-user assigned licenses: [List licenseDetails](https://learn.microsoft.com/en-us/graph/api/user-list-licensedetails?view=graph-rest-1.0)
+- **assignLicense, Graph** (add/remove a license via API): [user: assignLicense](https://learn.microsoft.com/en-us/graph/api/user-assignlicense?view=graph-rest-1.0)
+- **List subscribedSkus, Graph** (enumerate tenant SKUs): [List subscribedSkus](https://learn.microsoft.com/en-us/graph/api/subscribedsku-list?view=graph-rest-1.0)
+- **List licenseDetails, Graph** (per-user assigned licenses): [List licenseDetails](https://learn.microsoft.com/en-us/graph/api/user-list-licensedetails?view=graph-rest-1.0)
 
 ---
 

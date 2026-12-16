@@ -96,7 +96,7 @@ It authenticates as a **Managed Identity**, reads the SKU map from `subscribedSk
 
 ## Set it up, step by step
 
-You don't build this one from scratch. Every collector shares the same read-only plumbing, so you set that up **once**, after that, adding this report is about a five-minute job.
+You don't build this one from scratch. Every collector shares the same read-only plumbing, so you set that up **once**. After that, adding this report is about a five-minute job.
 
 1. **One-time: stand up the collection layer.** Follow **[Setting up the collection layer](../../projects/zero-access-agent/azure-automation-setup.md)**: an Azure Automation account, a system-assigned **Managed Identity** (no secrets, no app registration), and a storage account for the CSV snapshots. You only do this once, however many collectors you end up running.
 2. **Grant this collector's read-only scopes.** In that guide's role-assignment step, add the scopes this one needs: `AuditLog.Read.All`, `Organization.Read.All`, `Reports.Read.All` and `User.Read.All`. Every one ends in `.Read.All`: it reads, and never writes to your tenant. (Running more than one collector? Scopes are **additive**: add the new ones, don't replace what's already granted.)
@@ -174,11 +174,11 @@ Run it read-only against a **lab tenant**, confirm the risk-tier counts in the v
 
 The Microsoft Learn documentation behind this one, if you want to go to the source:
 
-- **Teams Phone licensing**: what Teams Phone requires: [Teams Phone licensing](https://learn.microsoft.com/en-us/microsoftteams/teams-phone-licensing)
-- **Assign Teams add-on licenses**: assigning Phone add-ons: [Assign Teams add-on licenses to users](https://learn.microsoft.com/en-us/microsoftteams/teams-add-on-licensing/assign-teams-add-on-licenses)
-- **subscribedSku (Graph)**: read purchased vs consumed counts: [subscribedSku resource type](https://learn.microsoft.com/en-us/graph/api/resources/subscribedsku?view=graph-rest-1.0)
-- **assignLicense (Graph)**: programmatic license changes: [user: assignLicense](https://learn.microsoft.com/en-us/graph/api/user-assignlicense?view=graph-rest-1.0)
-- **PSTN usage report**: see actual calling activity: [Microsoft Teams PSTN usage report](https://learn.microsoft.com/en-us/microsoftteams/teams-analytics-and-reports/pstn-usage-report)
+- **Teams Phone licensing** (what Teams Phone requires): [Teams Phone licensing](https://learn.microsoft.com/en-us/microsoftteams/teams-phone-licensing)
+- **Assign Teams add-on licenses** (assigning Phone add-ons): [Assign Teams add-on licenses to users](https://learn.microsoft.com/en-us/microsoftteams/teams-add-on-licensing/assign-teams-add-on-licenses)
+- **subscribedSku, Graph** (read purchased vs consumed counts): [subscribedSku resource type](https://learn.microsoft.com/en-us/graph/api/resources/subscribedsku?view=graph-rest-1.0)
+- **assignLicense, Graph** (programmatic license changes): [user: assignLicense](https://learn.microsoft.com/en-us/graph/api/user-assignlicense?view=graph-rest-1.0)
+- **PSTN usage report** (see actual calling activity): [Microsoft Teams PSTN usage report](https://learn.microsoft.com/en-us/microsoftteams/teams-analytics-and-reports/pstn-usage-report)
 
 ---
 

@@ -48,7 +48,7 @@ When Autopilot (or your provisioning flow) works, the device gets renamed to you
 - **The enrolment profile is present**: an Autopilot device whose rename simply never applied. Benign: rename it to your standard and let it take on the next reboot.
 - **The enrolment profile is blank**: the device isn't Autopilot-provisioned (no assigned profile). On an all-Autopilot fleet that often points at incomplete provisioning that may need re-enrolment, **but blank is also perfectly normal** for Hybrid Azure AD Join, GPO/bulk enrolment, or manual Entra join, where naming comes from elsewhere. So blank means "not Autopilot", **not** automatically "wipe it": investigate first.
 
-The console won't separate those cases for you, and it won't hand you the list at all. So the job is to surface every `DESKTOP-` device *with the field that tells you which case it is*, the enrolment profile, and route it, knowing blank is a prompt to check, not a verdict.
+The console won't separate those cases for you, and it won't hand you the list at all. So the job is to surface every `DESKTOP-` device *with the field that tells you which case it is* (the enrolment profile) and route it, knowing blank is a prompt to check, not a verdict.
 
 ## What's different about this report
 
@@ -78,7 +78,7 @@ It authenticates as a **Managed Identity**, filters managed devices to `startswi
 
 ## Set it up, step by step
 
-You don't build this one from scratch. Every collector shares the same read-only plumbing, so you set that up **once**, after that, adding this report is about a five-minute job.
+You don't build this one from scratch. Every collector shares the same read-only plumbing, so you set that up **once**. After that, adding this report is about a five-minute job.
 
 1. **One-time: stand up the collection layer.** Follow **[Setting up the collection layer](../../projects/zero-access-agent/azure-automation-setup.md)**: an Azure Automation account, a system-assigned **Managed Identity** (no secrets, no app registration), and a storage account for the CSV snapshots. You only do this once, however many collectors you end up running.
 2. **Grant this collector's read-only scopes.** In that guide's role-assignment step, add the scopes this one needs: `DeviceManagementManagedDevices.Read.All`. Every one ends in `.Read.All`: it reads, and never writes to your tenant. (Running more than one collector? Scopes are **additive**: add the new ones, don't replace what's already granted.)
@@ -171,8 +171,8 @@ The Microsoft Learn documentation behind this one, if you want to go to the sour
 
 - **Rename device action**, rename a managed device remotely: [Rename a device in Microsoft Intune](https://learn.microsoft.com/en-us/intune/device-management/inventory-and-status/rename-device)
 - **Device actions**, where Rename sits among the single and bulk actions: [Device actions in Intune](https://learn.microsoft.com/en-us/intune/device-management/actions/)
-- **Autopilot profiles**: apply a name template at enrollment: [Configure Windows Autopilot profiles](https://learn.microsoft.com/en-us/autopilot/profiles)
-- **Rename via Company Portal**: the end-user rename path: [Rename a device in the Company Portal](https://learn.microsoft.com/en-us/intune/user-help/device-actions/update-device-name-company-portal-app)
+- **Autopilot profiles** (apply a name template at enrollment): [Configure Windows Autopilot profiles](https://learn.microsoft.com/en-us/autopilot/profiles)
+- **Rename via Company Portal** (the end-user rename path): [Rename a device in the Company Portal](https://learn.microsoft.com/en-us/intune/user-help/device-actions/update-device-name-company-portal-app)
 - **Intune core concepts**, device-management fundamentals: [Microsoft Intune core concepts](https://learn.microsoft.com/en-us/intune/fundamentals/core-concepts)
 
 ---

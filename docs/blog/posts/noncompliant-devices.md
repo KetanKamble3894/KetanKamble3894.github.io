@@ -166,7 +166,7 @@ never holds a credential that can touch the fleet.
 
 ## Set it up, step by step
 
-You don't build this one from scratch. Every collector shares the same read-only plumbing, so you set that up **once**, after that, adding this report is about a five-minute job.
+You don't build this one from scratch. Every collector shares the same read-only plumbing, so you set that up **once**. After that, adding this report is about a five-minute job.
 
 1. **One-time: stand up the collection layer.** Follow **[Setting up the collection layer](../../projects/zero-access-agent/azure-automation-setup.md)**: an Azure Automation account, a system-assigned **Managed Identity** (no secrets, no app registration), and a storage account for the CSV snapshots. You only do this once, however many collectors you end up running.
 2. **Grant this collector's read-only scopes.** In that guide's role-assignment step, add the scopes this one needs: `DeviceManagementManagedDevices.Read.All` and `User.Read.All`. Every one ends in `.Read.All`: it reads, and never writes to your tenant. (Running more than one collector? Scopes are **additive**: add the new ones, don't replace what's already granted.)
@@ -238,12 +238,12 @@ Identity is just the cleanest way to run it on a schedule with no secrets.
 
 The Microsoft Learn documentation behind this one, if you want to go to the source:
 
-- **Monitor compliance**: where compliance results surface in Intune: [Monitor device compliance policy results](https://learn.microsoft.com/en-us/intune/device-security/compliance/monitor-policy)
-- **Compliance policies**: what a compliance policy evaluates: [Device compliance policies in Microsoft Intune](https://learn.microsoft.com/en-us/intune/device-security/compliance/overview)
-- **deviceComplianceSettingState**: the per-setting failure resource: [deviceComplianceSettingState resource type](https://learn.microsoft.com/en-us/graph/api/resources/intune-deviceconfig-devicecompliancesettingstate?view=graph-rest-1.0)
-- **List setting states**: pull which setting failed, at scale: [List deviceComplianceSettingStates](https://learn.microsoft.com/en-us/graph/api/intune-deviceconfig-devicecompliancesettingstate-list?view=graph-rest-1.0)
-- **Setting-state summary**: aggregate per-setting compliance counts: [deviceCompliancePolicySettingStateSummary](https://learn.microsoft.com/en-us/graph/api/resources/intune-deviceconfig-devicecompliancepolicysettingstatesummary?view=graph-rest-1.0)
-- **complianceState enum**: decoding the per-device value: [complianceState enum type](https://learn.microsoft.com/en-us/graph/api/resources/intune-devices-compliancestate?view=graph-rest-1.0)
+- **Monitor compliance** (where compliance results surface in Intune): [Monitor device compliance policy results](https://learn.microsoft.com/en-us/intune/device-security/compliance/monitor-policy)
+- **Compliance policies** (what a compliance policy evaluates): [Device compliance policies in Microsoft Intune](https://learn.microsoft.com/en-us/intune/device-security/compliance/overview)
+- **deviceComplianceSettingState** (the per-setting failure resource): [deviceComplianceSettingState resource type](https://learn.microsoft.com/en-us/graph/api/resources/intune-deviceconfig-devicecompliancesettingstate?view=graph-rest-1.0)
+- **List setting states** (pull which setting failed, at scale): [List deviceComplianceSettingStates](https://learn.microsoft.com/en-us/graph/api/intune-deviceconfig-devicecompliancesettingstate-list?view=graph-rest-1.0)
+- **Setting-state summary** (aggregate per-setting compliance counts): [deviceCompliancePolicySettingStateSummary](https://learn.microsoft.com/en-us/graph/api/resources/intune-deviceconfig-devicecompliancepolicysettingstatesummary?view=graph-rest-1.0)
+- **complianceState enum** (decoding the per-device value): [complianceState enum type](https://learn.microsoft.com/en-us/graph/api/resources/intune-devices-compliancestate?view=graph-rest-1.0)
 
 ---
 

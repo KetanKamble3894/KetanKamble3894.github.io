@@ -1,7 +1,7 @@
 ---
 title: "Which devices can't take Windows 11"
 slug: which-devices-cant-take-windows-11--the-hardware-blocker-per-device
-description: "See which devices can't take Windows 11 and exactly why: TPM, CPU, Secure Boot, RAM: per device, from Endpoint Analytics, read-only."
+description: "See which devices can't take Windows 11 and exactly why (TPM, CPU, Secure Boot, RAM) per device, from Endpoint Analytics, read-only."
 date: 2026-06-22
 draft: false
 comments: true
@@ -16,7 +16,7 @@ tags:
   - Power BI
 ---
 
-# Which devices can't take Windows 11. The hardware blocker, per device
+# Which devices can't take Windows 11: the hardware blocker, per device
 
 ![Cover: Windows 11 hardware readiness with the exact failing check per device](../../assets/img/banners/windows11-readiness.webp){ .post-cover width="1200" height="630" fetchpriority=high }
 
@@ -75,7 +75,7 @@ The report is a refresh planner: devices by readiness reason, not-capable by man
 
 ## Set it up, step by step
 
-You don't build this one from scratch. Every collector shares the same read-only plumbing, so you set that up **once**, after that, adding this report is about a five-minute job.
+You don't build this one from scratch. Every collector shares the same read-only plumbing, so you set that up **once**. After that, adding this report is about a five-minute job.
 
 1. **One-time: stand up the collection layer.** Follow **[Setting up the collection layer](../../projects/zero-access-agent/azure-automation-setup.md)**: an Azure Automation account, a system-assigned **Managed Identity** (no secrets, no app registration), and a storage account for the CSV snapshots. You only do this once, however many collectors you end up running.
 2. **Grant this collector's read-only scopes.** In that guide's role-assignment step, add the scopes this one needs: `DeviceManagementManagedDevices.Read.All`. Every one ends in `.Read.All`: it reads, and never writes to your tenant. (Running more than one collector? Scopes are **additive**: add the new ones, don't replace what's already granted.)
@@ -154,11 +154,11 @@ fictional `Readiness.csv` so you can build and demo the whole report before poin
 
 The Microsoft Learn documentation behind this one, if you want to go to the source:
 
-- **Windows 11 requirements**: the TPM/CPU/Secure Boot minimum bar: [Windows 11 requirements](https://learn.microsoft.com/en-us/windows/whats-new/windows-11-requirements)
-- **Supported processors**: the CPU allow-list that blocks devices: [Windows 11 supported Intel processors](https://learn.microsoft.com/en-us/windows-hardware/design/minimum/supported/windows-11-supported-intel-processors)
-- **TPM 2.0**: the TPM requirement detail: [TPM recommendations](https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/tpm-recommendations)
-- **Endpoint analytics**: where the per-device readiness data is collected: [Endpoint analytics overview](https://learn.microsoft.com/en-us/intune/endpoint-analytics/)
-- **Upgrade to Windows 11**: acting on the ready devices: [Upgrade devices to Windows 11 using feature updates](https://learn.microsoft.com/en-us/intune/device-updates/windows/upgrade-to-windows-11)
+- **Windows 11 requirements** (the TPM/CPU/Secure Boot minimum bar): [Windows 11 requirements](https://learn.microsoft.com/en-us/windows/whats-new/windows-11-requirements)
+- **Supported processors** (the CPU allow-list that blocks devices): [Windows 11 supported Intel processors](https://learn.microsoft.com/en-us/windows-hardware/design/minimum/supported/windows-11-supported-intel-processors)
+- **TPM 2.0** (the TPM requirement detail): [TPM recommendations](https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/tpm-recommendations)
+- **Endpoint analytics** (where the per-device readiness data is collected): [Endpoint analytics overview](https://learn.microsoft.com/en-us/intune/endpoint-analytics/)
+- **Upgrade to Windows 11** (acting on the ready devices): [Upgrade devices to Windows 11 using feature updates](https://learn.microsoft.com/en-us/intune/device-updates/windows/upgrade-to-windows-11)
 
 ---
 

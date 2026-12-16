@@ -91,7 +91,7 @@ devices"; the runbook does that distinct-count *before* the AI or the report eve
 The result is a table you can pivot any direction: devices by country, by manufacturer, by warranty
 state, by OS build, by office × ownership. The slices are yours, because the joins already happened.
 
-For example, a single row might read **CTS-4471 · Lenovo ThinkPad X1 · Windows 11 23H2 · Madrid, ES · warranty expires 2026-03 · Defender: healthy**, the device, its owner's location, its OEM warranty and its security posture on one line. That's the row the All devices list can't assemble, and every chart in the report is just a `GROUP BY` on a column of it.
+For example, a single row might read **CTS-4471 · Lenovo ThinkPad X1 · Windows 11 23H2 · Madrid, ES · warranty expires 2026-03 · Defender: healthy**. That's the device, its owner's location, its OEM warranty and its security posture on one line. The All devices list can't build that row, and every chart in the report is a `GROUP BY` on one of its columns.
 
 ## How it works: a read-only collector
 
@@ -136,7 +136,7 @@ has the `.pbit` and the exact build kit.*
 
 ## Set it up, step by step
 
-You don't build this one from scratch. Every collector shares the same read-only plumbing, so you set that up **once**, after that, adding this report is about a five-minute job.
+You don't build this one from scratch. Every collector shares the same read-only plumbing, so you set that up **once**. After that, adding this report is about a five-minute job.
 
 1. **One-time: stand up the collection layer.** Follow **[Setting up the collection layer](../../projects/zero-access-agent/azure-automation-setup.md)**: an Azure Automation account, a system-assigned **Managed Identity** (no secrets, no app registration), and a storage account for the CSV snapshots. You only do this once, however many collectors you end up running.
 2. **Grant this collector's read-only scopes.** In that guide's role-assignment step, add the scopes this one needs: `DeviceManagementManagedDevices.Read.All` and `User.Read.All`. Every one ends in `.Read.All`: it reads, and never writes to your tenant. (Running more than one collector? Scopes are **additive**: add the new ones, don't replace what's already granted.)
@@ -223,12 +223,12 @@ test the whole report before you ever point it at real data.
 
 The Microsoft Learn documentation behind this one, if you want to go to the source:
 
-- **List managedDevices**: the core Graph call for Intune device inventory: [List managedDevices: Microsoft Graph](https://learn.microsoft.com/en-us/graph/api/intune-devices-manageddevice-list?view=graph-rest-1.0)
-- **managedDevice resource**: the per-device fields you join on: [managedDevice resource type](https://learn.microsoft.com/en-us/graph/api/resources/intune-devices-manageddevice?view=graph-rest-1.0)
-- **Graph permissions**: the read scopes needed for device data: [Microsoft Graph permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference)
-- **Entra device identity**: the Entra device half of the join: [What is device identity in Microsoft Entra ID?](https://learn.microsoft.com/en-us/entra/identity/devices/overview)
-- **Intune device details**: hardware/OEM details per device: [View device details with Microsoft Intune](https://learn.microsoft.com/en-us/intune/device-management/inventory-and-status/device-details)
-- **Defender machine resource**: Defender health/exposure per device: [Machine resource type: Defender for Endpoint](https://learn.microsoft.com/en-us/defender-endpoint/api/machine)
+- **List managedDevices** (the core Graph call for Intune device inventory): [List managedDevices: Microsoft Graph](https://learn.microsoft.com/en-us/graph/api/intune-devices-manageddevice-list?view=graph-rest-1.0)
+- **managedDevice resource** (the per-device fields you join on): [managedDevice resource type](https://learn.microsoft.com/en-us/graph/api/resources/intune-devices-manageddevice?view=graph-rest-1.0)
+- **Graph permissions** (the read scopes needed for device data): [Microsoft Graph permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference)
+- **Entra device identity** (the Entra device half of the join): [What is device identity in Microsoft Entra ID?](https://learn.microsoft.com/en-us/entra/identity/devices/overview)
+- **Intune device details** (hardware/OEM details per device): [View device details with Microsoft Intune](https://learn.microsoft.com/en-us/intune/device-management/inventory-and-status/device-details)
+- **Defender machine resource** (Defender health/exposure per device): [Machine resource type: Defender for Endpoint](https://learn.microsoft.com/en-us/defender-endpoint/api/machine)
 
 ---
 

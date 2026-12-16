@@ -42,7 +42,7 @@ When an Autopilot build fails, the technician sees a spinning ESP and a vague er
 
 ## What's different about this report
 
-One row per deployment: the **status**, the **ESP phase** it reached, a **failure category** and cause, the count of blocking app failures, and an **in-flight** flag. The operational breakdown that turns "Autopilot is flaky" into "fix the app that times out in device setup".
+One row per deployment: the **status**, the **ESP phase** it reached, a **failure category** and cause, the count of blocking app failures, and an **in-flight** flag. That turns "Autopilot is flaky" into "fix the app that times out in device setup".
 
 For example, a row might read **Deployment 8821 · Failed · phase: Device setup · category: App install timeout (Contoso VPN) · 1 blocking app**. The ESP didn't fail because Autopilot is flaky, it died waiting on one Win32 app. Find that app across the failures and the rate collapses.
 
@@ -71,7 +71,7 @@ The report is an operations dashboard: deployments by status, failures by catego
 
 ## Set it up, step by step
 
-You don't build this one from scratch. Every collector shares the same read-only plumbing, so you set that up **once**, after that, adding this report is about a five-minute job.
+You don't build this one from scratch. Every collector shares the same read-only plumbing, so you set that up **once**. After that, adding this report is about a five-minute job.
 
 1. **One-time: stand up the collection layer.** Follow **[Setting up the collection layer](../../projects/zero-access-agent/azure-automation-setup.md)**: an Azure Automation account, a system-assigned **Managed Identity** (no secrets, no app registration), and a storage account for the CSV snapshots. You only do this once, however many collectors you end up running.
 2. **Grant this collector's read-only scopes.** In that guide's role-assignment step, add the scopes this one needs: `DeviceManagementApps.Read.All`, `DeviceManagementConfiguration.Read.All` and `DeviceManagementManagedDevices.Read.All`. Every one ends in `.Read.All`: it reads, and never writes to your tenant. (Running more than one collector? Scopes are **additive**: add the new ones, don't replace what's already granted.)
@@ -150,12 +150,12 @@ fictional `Autopilot_Operations_Detailed.csv` so you can build and demo the whol
 
 The Microsoft Learn documentation behind this one, if you want to go to the source:
 
-- **Windows Autopilot**: the deployment fundamentals: [Overview of Windows Autopilot](https://learn.microsoft.com/en-us/autopilot/overview)
-- **Enrollment Status Page**: the ESP phases a deployment moves through: [Windows Autopilot Enrollment Status Page](https://learn.microsoft.com/en-us/autopilot/enrollment-status)
-- **Set up ESP**: configuring ESP behaviour: [Set up the Enrollment Status Page](https://learn.microsoft.com/en-us/intune/device-enrollment/windows/setup-status-page)
-- **Troubleshoot ESP**: diagnosing which phase failed: [Troubleshoot the Enrollment Status Page](https://learn.microsoft.com/en-us/troubleshoot/mem/intune/device-enrollment/understand-troubleshoot-esp)
-- **Autopilot troubleshooting**: failure categories and fixes: [Windows Autopilot troubleshooting FAQ](https://learn.microsoft.com/en-us/autopilot/troubleshooting-faq)
-- **Autopilot known issues**: documented break points: [Windows Autopilot known issues](https://learn.microsoft.com/en-us/autopilot/known-issues)
+- **Windows Autopilot** (the deployment fundamentals): [Overview of Windows Autopilot](https://learn.microsoft.com/en-us/autopilot/overview)
+- **Enrollment Status Page** (the ESP phases a deployment moves through): [Windows Autopilot Enrollment Status Page](https://learn.microsoft.com/en-us/autopilot/enrollment-status)
+- **Set up ESP** (configuring ESP behaviour): [Set up the Enrollment Status Page](https://learn.microsoft.com/en-us/intune/device-enrollment/windows/setup-status-page)
+- **Troubleshoot ESP** (diagnosing which phase failed): [Troubleshoot the Enrollment Status Page](https://learn.microsoft.com/en-us/troubleshoot/mem/intune/device-enrollment/understand-troubleshoot-esp)
+- **Autopilot troubleshooting** (failure categories and fixes): [Windows Autopilot troubleshooting FAQ](https://learn.microsoft.com/en-us/autopilot/troubleshooting-faq)
+- **Autopilot known issues** (documented break points): [Windows Autopilot known issues](https://learn.microsoft.com/en-us/autopilot/known-issues)
 
 ---
 

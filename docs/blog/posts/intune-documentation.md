@@ -111,7 +111,7 @@ and holds no live connection to either.
 
 ## Set it up, step by step
 
-You don't build this one from scratch. Every collector shares the same read-only plumbing, so you set that up **once**, after that, adding this report is about a five-minute job.
+You don't build this one from scratch. Every collector shares the same read-only plumbing, so you set that up **once**. After that, adding this report is about a five-minute job.
 
 1. **One-time: stand up the collection layer.** Follow **[Setting up the collection layer](../../projects/zero-access-agent/azure-automation-setup.md)**: an Azure Automation account, a system-assigned **Managed Identity** (no secrets, no app registration), and a storage account for the CSV snapshots. You only do this once, however many collectors you end up running.
 2. **Grant this collector's read-only scopes.** In that guide's role-assignment step, add the scopes this one needs: `DeviceManagementApps.Read.All`, `DeviceManagementConfiguration.Read.All`, `DeviceManagementManagedDevices.Read.All`, `Directory.Read.All` and `Organization.Read.All`. Every one ends in `.Read.All`: it reads, and never writes to your tenant. (Running more than one collector? Scopes are **additive**: add the new ones, don't replace what's already granted.)
@@ -189,11 +189,11 @@ No secrets, no app registration, nothing that can change your tenant, just a sch
 
 The Microsoft Learn documentation behind this one, if you want to go to the source:
 
-- **Device configuration**: the profiles/features/settings surface: [Device features and settings in Microsoft Intune](https://learn.microsoft.com/en-us/intune/device-configuration/overview)
-- **Settings catalog**: the enumerable per-setting policy model: [Create a policy using the settings catalog](https://learn.microsoft.com/en-us/intune/device-configuration/settings-catalog/)
-- **Intune in Microsoft Graph**: how Graph exposes Intune config: [Working with Intune in Microsoft Graph](https://learn.microsoft.com/en-us/graph/api/resources/intune-graph-overview?view=graph-rest-1.0)
-- **Devices/apps API overview**: reading config across devices and apps: [Intune devices and apps API overview](https://learn.microsoft.com/en-us/graph/intune-concept-overview)
-- **deviceConfiguration resource**: the config object being snapshotted: [deviceConfiguration resource type](https://learn.microsoft.com/en-us/graph/api/resources/intune-deviceconfig-deviceconfiguration?view=graph-rest-1.0)
+- **Device configuration** (the profiles/features/settings surface): [Device features and settings in Microsoft Intune](https://learn.microsoft.com/en-us/intune/device-configuration/overview)
+- **Settings catalog** (the enumerable per-setting policy model): [Create a policy using the settings catalog](https://learn.microsoft.com/en-us/intune/device-configuration/settings-catalog/)
+- **Intune in Microsoft Graph** (how Graph exposes Intune config): [Working with Intune in Microsoft Graph](https://learn.microsoft.com/en-us/graph/api/resources/intune-graph-overview?view=graph-rest-1.0)
+- **Devices/apps API overview** (reading config across devices and apps): [Intune devices and apps API overview](https://learn.microsoft.com/en-us/graph/intune-concept-overview)
+- **deviceConfiguration resource** (the config object being snapshotted): [deviceConfiguration resource type](https://learn.microsoft.com/en-us/graph/api/resources/intune-deviceconfig-deviceconfiguration?view=graph-rest-1.0)
 
 ---
 

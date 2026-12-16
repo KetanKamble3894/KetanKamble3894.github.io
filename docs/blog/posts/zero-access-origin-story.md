@@ -129,11 +129,11 @@ script can prove.
 
 The Microsoft Learn documentation behind this one, if you want to go to the source:
 
-- **Sites.Selected**: site-level app permissions in SharePoint: [Overview of Selected permissions in OneDrive and SharePoint](https://learn.microsoft.com/en-us/graph/permissions-selected-overview)
-- **Graph permissions reference**: look up Sites.Selected and scopes: [Microsoft Graph permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference)
-- **Permissions and consent**: application vs delegated, and admin consent: [Permissions and consent in the Microsoft identity platform](https://learn.microsoft.com/en-us/entra/identity-platform/permissions-consent-overview)
-- **Grant admin consent**: consenting to app-only permissions: [Grant tenant-wide admin consent to an application](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/grant-admin-consent)
-- **Managed identities**: app-only auth without secrets: [Managed identities for Azure resources](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview)
+- **Sites.Selected** (site-level app permissions in SharePoint): [Overview of Selected permissions in OneDrive and SharePoint](https://learn.microsoft.com/en-us/graph/permissions-selected-overview)
+- **Graph permissions reference** (look up Sites.Selected and scopes): [Microsoft Graph permissions reference](https://learn.microsoft.com/en-us/graph/permissions-reference)
+- **Permissions and consent** (application vs delegated, and admin consent): [Permissions and consent in the Microsoft identity platform](https://learn.microsoft.com/en-us/entra/identity-platform/permissions-consent-overview)
+- **Grant admin consent** (consenting to app-only permissions): [Grant tenant-wide admin consent to an application](https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/grant-admin-consent)
+- **Managed identities** (app-only auth without secrets): [Managed identities for Azure resources](https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview)
 
 ---
 

@@ -72,7 +72,7 @@ The report is a triage board: devices by recommended action, by owner team, and 
 
 ## Set it up, step by step
 
-You don't build this one from scratch. Every collector shares the same read-only plumbing, so you set that up **once**, after that, adding this report is about a five-minute job.
+You don't build this one from scratch. Every collector shares the same read-only plumbing, so you set that up **once**. After that, adding this report is about a five-minute job.
 
 1. **One-time: stand up the collection layer.** Follow **[Setting up the collection layer](../../projects/zero-access-agent/azure-automation-setup.md)**: an Azure Automation account, a system-assigned **Managed Identity** (no secrets, no app registration), and a storage account for the CSV snapshots. You only do this once, however many collectors you end up running.
 2. **Grant this collector's read-only scopes.** In that guide's role-assignment step, add the scopes this one needs: `DeviceManagementManagedDevices.Read.All`, `Directory.Read.All` and `User.Read.All`. Every one ends in `.Read.All`: it reads, and never writes to your tenant. (Running more than one collector? Scopes are **additive**: add the new ones, don't replace what's already granted.)
@@ -152,12 +152,12 @@ fictional `IntuneDeviceHygiene.csv` so you can build and demo the whole report b
 
 The Microsoft Learn documentation behind this one, if you want to go to the source:
 
-- **Cleanup rules**: auto-remove inactive Intune devices: [Automatically clean up devices with cleanup rules](https://learn.microsoft.com/en-us/intune/governance/configure-cleanup-rules)
-- **Manage stale devices**: identify and retire stale Entra devices: [How to manage stale devices in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/devices/manage-stale-devices)
-- **Retire action**: remove company data from a device: [Device action: Retire](https://learn.microsoft.com/en-us/intune/device-management/actions/retire)
+- **Cleanup rules** (auto-remove inactive Intune devices): [Automatically clean up devices with cleanup rules](https://learn.microsoft.com/en-us/intune/governance/configure-cleanup-rules)
+- **Manage stale devices** (identify and retire stale Entra devices): [How to manage stale devices in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/devices/manage-stale-devices)
+- **Retire action** (remove company data from a device): [Device action: Retire](https://learn.microsoft.com/en-us/intune/device-management/actions/retire)
 - **Delete action**, which removes the device from Intune and, for MDM devices, starts a retire: [Device action: Delete](https://learn.microsoft.com/en-us/intune/device-management/actions/delete)
 - **Device actions**, the full action set, bulk actions and the daily tenant limits: [Device actions in Intune](https://learn.microsoft.com/en-us/intune/device-management/actions/)
-- **Manage device identities**: reviewing devices in Entra: [Manage devices in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/devices/manage-device-identities)
+- **Manage device identities** (reviewing devices in Entra): [Manage devices in Microsoft Entra ID](https://learn.microsoft.com/en-us/entra/identity/devices/manage-device-identities)
 
 ---
 
