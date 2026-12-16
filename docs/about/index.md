@@ -1,6 +1,6 @@
 ---
 title: About
-description: "Modern Workplace Architect: 10 years in EUC, earned MD-102 and SC-300 in 2024, WNUG Finland and Denmark speaker, building read-only Intune and Entra tooling in a personal lab."
+description: "Modern Workplace Architect: 10 years in EUC, MD-102 and SC-300 (2024), WNUG Finland and Denmark speaker, building mostly read-only Intune and Entra tooling."
 hide:
   - navigation
   - toc
@@ -100,9 +100,9 @@ A lot of what ends up on this site starts in a room with other admins, whether I
   </div>
 </div>
 
-## The flagship: Zero-Access Agent
+## Zero-Access Agent
 
-My main project is the **[Zero-Access Agent](../projects/zero-access-agent/index.md)**, an AI that answers questions about an endpoint fleet **without ever touching a live system**. Read-only collectors export sanitised snapshots; Power BI and the agent read only those. The agent has no access to the tenant at all, so the boundary holds whatever the model decides to do.
+My main project is the **[Zero-Access Agent](../projects/zero-access-agent/index.md)**, an AI that answers questions about an endpoint fleet without touching a live system. Read-only collectors export sanitised snapshots; Power BI and the agent read only those. The agent has no access to the tenant at all, so the boundary holds whatever the model decides to do.
 
 ## Connect
 
