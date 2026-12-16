@@ -188,12 +188,12 @@
   @media(max-width:560px){.collectors{gap:8px}.collectors a{flex:1 1 calc(50% - 8px);justify-content:center;text-align:center}}
   .cred{margin-top:12px;display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--brand);background:color-mix(in srgb,var(--brand) 9%,var(--surface));border:1px solid color-mix(in srgb,var(--brand) 24%,var(--surface));padding:5px 12px;border-radius:999px}
 </style>
-<meta name="description" content="Ketan Kamble builds read-only scripts and Power BI reports for Intune, Entra and Microsoft Graph in a personal lab, and writes up how each one works.">
+<meta name="description" content="Ketan Kamble, Modern Workplace Architect, builds mostly read-only Intune, Entra and Microsoft Graph scripts and Power BI reports in a personal lab.">
 <link rel="canonical" href="https://ketankamble.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Ketan Kamble">
 <meta property="og:title" content="Ketan Kamble | Intune, Entra and Graph from my lab">
-<meta property="og:description" content="Read-only Intune, Entra and Graph scripts from my lab, and what the portal does underneath.">
+<meta property="og:description" content="Mostly read-only Intune, Entra and Graph scripts from my lab, and what the portal does underneath.">
 <meta property="og:image" content="https://ketankamble.com/assets/img/social-card.png?v=20261206b">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -201,7 +201,7 @@
 <meta property="og:url" content="https://ketankamble.com/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ketan Kamble | Intune, Entra and Graph from my lab">
-<meta name="twitter:description" content="Microsoft endpoint-management tooling, built and explained first-hand.">
+<meta name="twitter:description" content="Mostly read-only Intune, Entra and Graph scripts from my lab, and what the portal does underneath.">
 <meta name="twitter:image" content="https://ketankamble.com/assets/img/social-card.png?v=20261206b">
 
 <!-- Structured data: WebSite + author Person entity (helps Google / Gemini /
@@ -247,9 +247,8 @@
   <div class="wrap">
     <div class="hero-in">
       <div>
-        <span class="eyebrow"><span class="dot"></span>Microsoft Modern Workplace · Intune · Entra · Graph</span>
         <h1>Intune and Entra,<br><span class="grad">from my own lab</span>.</h1>
-        <p class="lede">I'm Ketan, a Modern Workplace Architect. I build tooling, mostly read-only, that helps IT teams manage a fleet of company laptops and phones (Intune, Entra, Microsoft Graph), and I write about how it actually works underneath the portal.</p>
+        <p class="lede">I'm Ketan, a Modern Workplace Architect. I build tooling, mostly read-only, that helps IT teams manage a fleet of company laptops and phones (Intune, Entra, Microsoft Graph), and I write about how it works underneath the portal.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="blog/">Read the blog</a>
           <a class="btn btn-ghost" href="projects/">Browse projects</a>
@@ -278,13 +277,13 @@
 <!-- FEATURED PROJECT -->
 <section id="projects" class="reveal">
   <div class="wrap">
-    <div class="sec-head"><span class="kicker">Flagship project</span><h2>Zero-Access Agent</h2><p>Ask your endpoint fleet anything in plain English, answered from read-only snapshots with <b>zero access to any live system</b>.</p></div>
+    <div class="sec-head"><span class="kicker">Main project</span><h2>Zero-Access Agent</h2><p>You ask questions about your devices in plain English. The agent answers from exported snapshots and can't reach the tenant.</p></div>
     <div class="feat">
       <div class="feat-in">
         <div class="feat-txt">
           <span class="feat-badge">Open source · MIT</span>
           <h3>An AI agent that only reads exported reports</h3>
-          <p>The agent has no tenant permissions and no keys. Scheduled read-only runbooks export CSV snapshots, and the agent answers only from those.</p>
+          <p>The agent has no tenant permissions and no keys. Scheduled read-only runbooks export sanitized snapshots, and the agent answers only from those.</p>
           <p style="margin-bottom:22px">You can try it without a tenant using the synthetic fleet generator. Ten read-only collectors feed it, and each one has its own write-up.</p>
           <div class="cta-row"><a class="btn btn-primary" href="blog/the-read-only-ai-agent-that-cant-touch-your-tenant/">Read the full story</a><a class="btn btn-ghost" href="projects/zero-access-agent/">Explore the project</a><a class="btn btn-ghost" href="https://github.com/KetanKamble3894/zero-access-agent" aria-label="Zero-Access Agent repository on GitHub">GitHub</a></div>
         </div>
@@ -318,17 +317,17 @@
       <a class="gcard" href="blog/">
         <div class="go"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
         <span class="cat">Writing</span>
-        <h3>The blog</h3><p>Deep-dives into what the portal actually fires against Graph, and the permission each call needs.</p>
+        <h3>The blog</h3><p>What the portal sends to Graph when you click, and which permission each call needs.</p>
       </a>
       <a class="gcard" href="scripts/">
         <div class="go"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
         <span class="cat">Reusable</span>
-        <h3>Scripts library</h3><p>Read-only PowerShell for Intune, Entra and Graph, each script standalone, each explained.</p>
+        <h3>Scripts library</h3><p>Mostly read-only PowerShell for Intune, Entra and Graph. Every script has its own write-up.</p>
       </a>
       <a class="gcard" href="powerbi/">
         <div class="go"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
         <span class="cat">Reporting</span>
-        <h3>Power BI reports</h3><p>Endpoint reports built on the sanitized snapshots, screenshots, templates and how they're wired.</p>
+        <h3>Power BI reports</h3><p>Built on the snapshots. Each page has screenshots, the template and how I wired it.</p>
       </a>
       <a class="gcard" href="about/">
         <div class="go"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>
@@ -345,9 +344,9 @@
     <div class="sec-head"><span class="kicker">From the blog</span><h2>Latest writing</h2><p>The newest posts. Tool posts tell the story behind a script or report on this site, and posts about Microsoft changes cover an announcement and what to check. If you're new, start with the main story below.</p></div>
 
     <a class="post feature" href="blog/the-read-only-ai-agent-that-cant-touch-your-tenant/" style="display:block;margin-bottom:18px">
-      <div class="meta">★ Start here · the main story</div>
+      <div class="meta">Start here</div>
       <h3>The read-only AI agent that can't touch your tenant</h3>
-      <p>Ask your whole endpoint fleet in plain English, from an agent that holds zero access to Intune, Graph or any live system. This is the capstone the ten read-only collectors feed.</p>
+      <p>How the agent is built, what it looks like in use, and how it compares with Microsoft's own Intune agents. The ten collectors below feed it.</p>
     </a>
 
     <div class="posts">
@@ -367,7 +366,7 @@
       <a href="blog/where-autopilot-actually-breaks-esp-phase-failure-category-per-deployment/">Autopilot operations</a>
       <a href="blog/whos-running-ollama-on-your-fleet-a-read-only-shadow-ai-inventory/">Shadow-AI inventory</a>
     </div>
-    <div style="text-align:center;margin-top:24px"><a class="btn btn-ghost" href="blog/">View all <!--KK_POST_COUNT--> posts &rarr;</a></div>
+    <div style="text-align:center;margin-top:24px"><a class="btn btn-ghost" href="blog/">View all <!--KK_POST_COUNT--> posts</a></div>
   </div>
 </section>
 
@@ -382,7 +381,7 @@
       {% if li.url %}
       <h2>{{ li.name }}</h2>
       <p>My weekly LinkedIn newsletter: practical updates on Microsoft 365 Copilot, AI agents, security and admin changes in the modern workplace.</p>
-      <div class="cta-row" style="justify-content:center;margin-bottom:0"><a class="btn btn-primary" href="{{ li.url }}" rel="noopener">Subscribe on LinkedIn &rarr;</a></div>
+      <div class="cta-row" style="justify-content:center;margin-bottom:0"><a class="btn btn-primary" href="{{ li.url }}" rel="noopener">Subscribe on LinkedIn</a></div>
       {% endif %}
       {% if nl.form_action %}
       <p style="margin-top:26px;margin-bottom:0">Or get new posts from this site by email, once a month.</p>
@@ -403,7 +402,7 @@
   <div class="wrap">
     <div class="final-card">
       <span class="kicker">Keep in touch</span>
-      <h2>New scripts and posts go to GitHub and LinkedIn first</h2>
+      <h2>Follow along</h2>
       <p>The scripts are on GitHub. I share new posts on LinkedIn, and the blog has an RSS feed.</p>
       <div class="cta-row"><a class="btn btn-primary" href="https://github.com/KetanKamble3894">Explore on GitHub</a></div>
       <p style="margin-top:16px;position:relative;font-size:14px"><a href="blog/" style="color:var(--brand-3);font-weight:600">Read the blog</a></p>
