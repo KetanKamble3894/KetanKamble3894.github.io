@@ -1,6 +1,6 @@
 ---
 title: Contact
-description: Connect with Ketan Kamble: independent, open Intune / Entra / endpoint content from a personal lab.
+description: "Connect with Ketan Kamble: independent, open Intune / Entra / endpoint content from a personal lab."
 hide:
   - navigation
   - toc

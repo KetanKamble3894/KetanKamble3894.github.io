@@ -1,6 +1,6 @@
 ---
 template: home.html
-title: Ketan Kamble — Modern Workplace, in the open
+title: "Ketan Kamble: Intune, Entra and Graph from my lab"
 hide:
   - navigation
   - toc
