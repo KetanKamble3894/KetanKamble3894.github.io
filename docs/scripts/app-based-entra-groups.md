@@ -1,6 +1,6 @@
 ---
 title: App-Based Entra Groups
-description: Two Azure Automation runbooks that rebuild SCCM-style collections in Intune - one creates an assigned Entra group per app, the other keeps each group's membership in sync with the devices that have the app.
+description: "Two Azure Automation runbooks that rebuild SCCM-style collections in Intune: one Entra group per app, kept in sync with devices that have it."
 tags:
   - Intune
   - Microsoft Graph

@@ -31,7 +31,7 @@ same collectors that **club together** into [Zero-Access Agent](../projects/zero
 | [Device Hygiene](./device-hygiene.md) | Compliance, encryption, stale check-ins and the small signals that separate a healthy fleet from a drifting one. | Intune · Defender / Security · Microsoft Graph |
 | [App Deployment Failures](./app-deployment-failures.md) | Surfaces app installs that failed and where, so remediation goes to the devices that actually failed. | Intune · Microsoft Graph |
 | [License Compliance](./license-compliance.md) | Maps assigned vs consumed licences across the tenant. The report finance and IT both ask for. | Entra ID · Microsoft 365 · Microsoft Graph |
-| [Windows 11 Readiness](./windows11-readiness.md) | Hardware-readiness across the estate: TPM, CPU, RAM, so the Windows 11 plan is grounded in data. | Intune · Windows / Autopilot · Microsoft Graph |
+| [Windows 11 Readiness](./windows11-readiness.md) | Checks TPM, CPU and RAM across the estate so the Windows 11 plan rests on data. | Intune · Windows / Autopilot · Microsoft Graph |
 | [Autopilot Operations](./autopilot-operations.md) | Autopilot registrations, profiles and deployment health. The enrolment funnel, made visible. | Windows / Autopilot · Intune · Microsoft Graph |
 | [Local AI Agent Inventory](./local-ai-agent-inventory.md) | Inventories local AI-agent tooling across managed devices: a modern-workspace signal most fleets can't see yet. | Intune · Microsoft Graph |
 | [Synthetic Fleet Generator](./synthetic-fleet.md) | Generates fake-but-realistic fleet CSVs (duplicates, missing values, reimaged serials) so you can run everything with no tenant. | Azure Automation |

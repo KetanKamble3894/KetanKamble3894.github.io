@@ -14,7 +14,7 @@ Generates fake-but-realistic fleet CSVs (duplicates, missing values, reimaged se
 
 ## 1 · The script
 
-Read-only by construction. It authenticates with a Managed Identity, calls Microsoft Graph read-only (`.Read.All` scopes), and writes a sanitized CSV snapshot. Set the three CONFIG values at the top, then run.
+It makes no Graph or tenant calls. It writes fake but realistic CSVs locally, in the same shape as the collectors' output. Set `-DeviceCount` and `-OutputPath`, then run, for example `./New-SyntheticFleet.ps1 -DeviceCount 500 -OutputPath ./sample-data`.
 
 ```powershell
 --8<-- "assets/scripts/New-SyntheticFleet.ps1"

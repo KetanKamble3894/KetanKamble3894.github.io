@@ -1,6 +1,6 @@
 ---
 title: Device Hygiene
-description: Stale, orphaned and inactive devices. Each with a recommended action and an owner team.
+description: Stale, orphaned and inactive devices, each with a recommended action and an owner team.
 tags:
   - Intune
   - Microsoft Graph
