@@ -8,7 +8,7 @@ tags:
   - Azure Automation
 ---
 
-# Non-Compliant Devices, how it actually works
+# Non-Compliant Devices: how it works
 
 The portal shows you a device with a red **Non-compliant** badge. It rarely shows you, at a glance,
 *which specific settings* failed across *which policies*, and it never hands you that as data you can
@@ -23,7 +23,7 @@ the snapshot.
 
 Everything is a **GET**. Nothing is ever written back to the tenant.
 
-1. **Get a token, no secrets.** The runbook authenticates with its **Managed Identity** via the
+1. **Get a token without secrets.** The runbook authenticates with its **Managed Identity** via the
    `IDENTITY_ENDPOINT`, so there are no stored keys or app secrets anywhere in the script.
 
 2. **Find the non-compliant Windows devices** (paged):

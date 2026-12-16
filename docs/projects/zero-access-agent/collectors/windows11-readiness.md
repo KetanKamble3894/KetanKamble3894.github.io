@@ -5,7 +5,7 @@ description: "The Windows 11 Readiness collector turns per-device hardware block
 # Collector teardown: Windows 11 Readiness
 
 Answers the migration-planning question every Windows shop is living with: "how many devices
-can take Windows 11, which can't and why, and, the one that actually matters, how many of the
+can take Windows 11, which can't and why, and (the one that actually matters) how many of the
 *not-capable* machines are still **active**?" A dead device that can't upgrade isn't a problem;
 an in-use one is a purchase order.
 

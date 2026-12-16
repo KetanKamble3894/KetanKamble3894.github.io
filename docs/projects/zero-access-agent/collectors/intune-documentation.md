@@ -127,10 +127,10 @@ rendering the Microsoft 365 / Intune configuration here. This collector's only c
 running that module unattended and read-only via an injected Managed-Identity token, as the
 document source for a zero-access agent.
 
-M365Documentation is licensed **GPL-3.0**. This collector *depends on* it, you install the
-module yourself from the PowerShell Gallery, and does not copy or redistribute its code, so
+M365Documentation is licensed **GPL-3.0**. This collector *depends on* it (you install the
+module yourself from the PowerShell Gallery) and does not copy or redistribute its code, so
 this script stays MIT. The module's source is intentionally **not** vendored into this repo;
-link to it and install it separately. (Not legal advice, the conservative, standard reading
+link to it and install it separately. (Not legal advice. This is the conservative, standard reading
 of "use vs. distribution" under the GPL.)
 
 *Microsoft, Intune, Entra, Microsoft Graph, Azure, and Windows 365 are trademarks of the

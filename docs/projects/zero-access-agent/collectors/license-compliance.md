@@ -1,6 +1,6 @@
 ---
 title: "License Compliance: collector teardown"
-description: "How the read-only runbook finds corporate Windows devices whose primary user is missing an Intune or Windows Enterprise licence. The Graph calls."
+description: "How the read-only runbook finds corporate Windows devices whose primary user is missing an Intune or Windows Enterprise licence, and the Graph calls behind it."
 tags:
   - Intune
   - Entra ID
@@ -8,7 +8,7 @@ tags:
   - Azure Automation
 ---
 
-# License Compliance, how it actually works
+# License Compliance: how it works
 
 Finance wants to know it isn't paying for licences nobody uses. IT wants to know a device isn't
 sitting *outside* management because its user was never given an Intune licence. Same question from
@@ -24,7 +24,7 @@ the report: Power BI and the agent only ever see the snapshot.
 
 Everything is a **GET**. Nothing is ever written back to the tenant.
 
-1. **Get a token, no secrets.** The runbook authenticates with its **Managed Identity** via the
+1. **Get a token without secrets.** The runbook authenticates with its **Managed Identity** via the
    `IDENTITY_ENDPOINT`, so there are no stored keys or app secrets anywhere in the script.
 
 2. **Pull the Windows corporate fleet with a primary user** (paged):

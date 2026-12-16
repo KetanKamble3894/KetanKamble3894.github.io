@@ -28,7 +28,7 @@ actually *have* failures, sorts by failed-device count, and only drills into the
 is what makes it run in minutes instead of hours: do the cheap query to decide where the
 expensive query is worth it.
 
-## The triage map, the actual moat
+## The triage map is the useful part
 
 `Get-TriageInfo` is a hashtable keyed by error code (`0x80070643`, `1603`, `0x87D00607`, ...).
 Each entry carries five fields: category, owner team, escalation tier, remediation steps, and
