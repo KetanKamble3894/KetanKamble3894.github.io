@@ -1,8 +1,8 @@
 site_name: Ketan Kamble
-site_description: Microsoft Modern Workplace, in the open. Intune, Entra, Graph, and how it actually works underneath the portal.
+site_description: Intune, Entra and Microsoft Graph scripts and notes from a personal lab, and what the portal does underneath.
 site_url: https://ketankamble.com/
 site_author: Ketan Kamble
-copyright: "© 2026 Ketan Kamble · Independent content, built in the open."
+copyright: "© 2026 Ketan Kamble · Independent content."
 
 edit_uri: ""
 
