@@ -47,5 +47,5 @@ then run with `-DryRun $true` and read the preview.
 
 ## Related
 
-- :material-book-open-variant: **The story** → [App-based Entra groups to replace SCCM collections](../blog/posts/app-based-entra-groups.md)
-- :material-cog: **One-time setup** → [Setting up the collection layer](../projects/zero-access-agent/azure-automation-setup.md)
+- :material-book-open-variant: **The story** > [App-based Entra groups to replace SCCM collections](../blog/posts/app-based-entra-groups.md)
+- :material-cog: **One-time setup** > [Setting up the collection layer](../projects/zero-access-agent/azure-automation-setup.md)
