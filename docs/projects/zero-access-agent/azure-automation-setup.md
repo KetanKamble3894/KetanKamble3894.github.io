@@ -1,17 +1,17 @@
 ---
-description: "Stand up the read-only COLLECT stage of the Zero-Access Pattern: Azure Automation, a Managed Identity and scheduled CSV snapshots — no secrets."
+description: "Stand up the read-only COLLECT stage of the Zero-Access Pattern: Azure Automation, a Managed Identity and scheduled CSV snapshots, no secrets."
 ---
 
-# Setting up the collection layer — Azure Automation, read-only
+# Setting up the collection layer: Azure Automation, read-only
 
 This guide stands up the **COLLECT** stage of the Zero-Access Pattern: scheduled
 Azure Automation runbooks that read from Microsoft Graph with a **Managed Identity**
 (no secrets, no app registration), pre-aggregate the results, and write CSV snapshots to
-Blob storage. The AI agent never appears here — it only reads the snapshots later.
+Blob storage. The AI agent never appears here. It only reads the snapshots later.
 
 > Everything below uses placeholders like `<resource-group>` and `<storage-account>`.
 > Swap in your own **personal lab** values. Never commit real tenant names, subscription
-> IDs, or account names — see the repo's identity rules.
+> IDs, or account names, see the repo's identity rules.
 
 Prerequisites: an Azure subscription (a personal lab), permission to create resources and
 to assign Graph app roles in the tenant, and PowerShell 7+ locally for the one-time
@@ -60,7 +60,7 @@ commit, or rotate.
 
 App-only Graph permissions are **application permissions** (app roles) assigned to the
 managed identity's service principal. The portal doesn't expose this for managed
-identities, so assign the roles with Graph PowerShell — **once**, from your workstation.
+identities, so assign the roles with Graph PowerShell: **once**, from your workstation.
 
 Grant only read scopes. These are the collectors' permissions; keep the list minimal.
 
@@ -87,10 +87,10 @@ foreach ($role in $readRoles) {
 ```
 
 > Every scope here ends in `.Read.All`. If you ever find yourself adding a `ReadWrite`
-> role to make something work, stop — that breaks the pattern. The collection layer reads;
+> role to make something work, stop. That breaks the pattern. The collection layer reads;
 > it never writes to the tenant.
 
-Also give the identity write access to **its own** storage (so it can drop CSVs) — this is
+Also give the identity write access to **its own** storage (so it can drop CSVs). This is
 storage, not the tenant:
 
 ```powershell
@@ -101,12 +101,12 @@ az role assignment create --assignee $miPrincipalId `
 
 ## 4. Import the modules
 
-In the Automation Account (portal → *Modules* → *Add a module*, "Browse from gallery"),
+In the Automation Account (portal > *Modules* > *Add a module*, "Browse from gallery"),
 import into the **PowerShell 7.2** runtime:
 
-- `Microsoft.Graph.Authentication` — for `Connect-MgGraph -Identity` and
+- `Microsoft.Graph.Authentication`, for `Connect-MgGraph -Identity` and
   `Invoke-MgGraphRequest`
-- `Az.Accounts` and `Az.Storage` — for `Connect-AzAccount -Identity` and the Blob upload
+- `Az.Accounts` and `Az.Storage`, for `Connect-AzAccount -Identity` and the Blob upload
 
 Keeping to `Microsoft.Graph.Authentication` + `Invoke-MgGraphRequest` (rather than the
 full SDK) keeps imports light and makes the actual Graph calls visible in the script.
@@ -156,7 +156,7 @@ $stats | Export-Csv $statsFile -NoTypeInformation -Encoding utf8
 Set-AzStorageBlobContent -File $statsFile -Container $AgentContainer -Blob $statsFile -Context $ctx -Force
 ```
 
-The pre-aggregation is not just for speed — it's a **trust boundary**. The counting logic
+The pre-aggregation is not just for speed. It's a **trust boundary**. The counting logic
 (distinct devices, not raw rows) lives in a reviewed runbook, so the agent reads a vetted
 number instead of improvising math over messy data.
 
@@ -187,14 +187,14 @@ agent (see the repo roadmap).
 
 ## What we still don't know
 
-- The cleanest way to keep the ten collectors' scopes minimal as the question set grows —
-  every new question tempts a new permission.
+- The cleanest way to keep the ten collectors' scopes minimal as the question set grows.
+Every new question tempts a new permission.
 - Where per-runbook size-gating should live (in each script vs. a shared helper).
 
 ---
 
 *Credit: the Azure Automation runbook-and-schedule approach is well-trodden in the
-community — see SMSAgent (Trevor Jones) among others. This guide applies it to a
+community, see SMSAgent (Trevor Jones) among others. This guide applies it to a
 read-only, Managed-Identity Graph collection pattern.*
 
 *Microsoft, Intune, Entra, Microsoft Graph, Azure, and Power BI are trademarks of the

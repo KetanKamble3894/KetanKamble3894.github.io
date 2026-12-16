@@ -1,19 +1,19 @@
 ---
-description: "Hands-on guide to building the read-only collection layer end to end — Azure Automation runbooks, Managed Identity and CSV snapshots."
+description: "Hands-on guide to building the read-only collection layer end to end: Azure Automation runbooks, Managed Identity and CSV snapshots."
 ---
 
-# Build it yourself — the read-only collection layer, end to end
+# Build it yourself, the read-only collection layer, end to end
 
 This is the hands-on guide. By the end you'll have Azure Automation runbooks pulling
 read-only data from Microsoft Graph with a Managed Identity, writing daily CSV snapshots
-to Blob storage, and a Power BI report reading those snapshots — the same pipeline the
+to Blob storage, and a Power BI report reading those snapshots. The same pipeline the
 rest of this repo builds on. No secrets, no app registration, read-only throughout.
 
-Work in a **personal lab tenant**. Everything below uses placeholder names — swap in your
+Work in a **personal lab tenant**. Everything below uses placeholder names: swap in your
 own. If you just want to see the shape of the data first, skip to [Try it with no tenant](#appendix-try-it-with-no-tenant).
 
 > 📷 *Screenshots in this guide are placeholders marked like this. Drop your own
-> personal-lab screenshots in, and check each one for identifiers before you commit it —
+> personal-lab screenshots in, and check each one for identifiers before you commit it:
 > the sanitize gate can't read text baked into an image.*
 
 **What you'll build**
@@ -24,7 +24,7 @@ Intune / Entra ──(read-only, Managed Identity)──▶ Automation runbook �
 
 **Prerequisites**
 
-- An Azure subscription (a personal lab is fine — the free tiers cover most of this).
+- An Azure subscription (a personal lab is fine. The free tiers cover most of this).
 - Rights to create resources and to assign Microsoft Graph app roles in the tenant.
 - PowerShell 7+ on your machine for the one-time permission step.
 - Power BI Desktop (free) to open the template.
@@ -33,7 +33,7 @@ Intune / Entra ──(read-only, Managed Identity)──▶ Automation runbook �
 
 ## Part 1 · Create the Automation Account and storage
 
-You can do this in the portal (Create a resource → Automation) or with the CLI. The CLI is
+You can do this in the portal (Create a resource > Automation) or with the CLI. The CLI is
 faster to copy:
 
 ```powershell
@@ -60,10 +60,10 @@ pre-aggregated snapshots the AI agent reads later.
 ## Part 2 · Turn on the Managed Identity
 
 This is what makes the whole thing secret-free. The runbook will sign in **as the
-Automation Account itself** — no stored password, no certificate, nothing to leak.
+Automation Account itself**, no stored password, no certificate, nothing to leak.
 
-Portal: Automation Account → **Identity** → **System assigned** → **On** → Save. Copy the
-**Object (principal) ID** it shows — you need it next.
+Portal: Automation Account > **Identity** > **System assigned** > **On** > Save. Copy the
+**Object (principal) ID** it shows. You need it next.
 
 ```powershell
 az automation account identity assign -g $rg -n $aa   # prints the principalId
@@ -79,7 +79,7 @@ The runbook needs to *read* Intune/Entra data. Those are **application permissio
 (app roles) assigned to the managed identity. The portal doesn't offer this for managed
 identities, so you assign them once with PowerShell.
 
-**Grant only `.Read.All` scopes.** This is the line that keeps the pattern honest — if you
+**Grant only `.Read.All` scopes.** This is the line that keeps the pattern honest, if you
 ever add a `ReadWrite` role to make something work, you've left the pattern.
 
 ```powershell
@@ -112,13 +112,13 @@ az role assignment create --assignee $miPrincipalId `
   --scope "/subscriptions/$subId/resourceGroups/$rg/providers/Microsoft.Storage/storageAccounts/$sa"
 ```
 
-> 📷 *Screenshot: Enterprise applications → your managed identity → Permissions, showing the read-only roles.*
+> 📷 *Screenshot: Enterprise applications > your managed identity > Permissions, showing the read-only roles.*
 
 ---
 
 ## Part 4 · Import the modules
 
-Automation Account → **Modules** → **Add a module** → **Browse from gallery**, into the
+Automation Account > **Modules** > **Add a module** > **Browse from gallery**, into the
 **PowerShell 7.2** runtime:
 
 - `Microsoft.Graph.Authentication`
@@ -133,7 +133,7 @@ Give them a few minutes to show **Available**.
 
 ## Part 5 · Add and run a runbook
 
-Automation Account → **Runbooks** → **Create a runbook** → PowerShell 7.2. Paste one of the
+Automation Account > **Runbooks** > **Create a runbook** > PowerShell 7.2. Paste one of the
 collectors from this repo's `scripts/` folder (or the skeleton below), **Publish**, then
 **Start** it once to confirm it works.
 
@@ -179,18 +179,18 @@ Set-AzStorageBlobContent -File $statsFile -Container $AgentContainer -Blob $stat
 
 **How it runs:** on Start, the runbook authenticates as the Automation Account's Managed
 Identity (Part 2), which already holds the read-only Graph roles (Part 3). It GETs the
-data, shapes it, and drops two files in Blob. That's the entire collection step — no
+data, shapes it, and drops two files in Blob. That's the entire collection step, no
 interactive login, no secret.
 
 > 📷 *Screenshot: a completed runbook job with the output pane showing the row count.*
 
-Check the storage account → Containers → `root/` and `agent-data/` to see the CSVs land.
+Check the storage account > Containers > `root/` and `agent-data/` to see the CSVs land.
 
 ---
 
 ## Part 6 · Schedule it
 
-Runbook → **Schedules** → **Add a schedule** → new daily schedule. Ten collectors on a
+Runbook > **Schedules** > **Add a schedule** > new daily schedule. Ten collectors on a
 daily schedule become the ten daily snapshots the rest of the pattern reads.
 
 ```powershell
@@ -207,17 +207,17 @@ az automation runbook schedule create -g $rg --automation-account-name $aa `
 ## Part 7 · Copy the Power BI template and connect it
 
 Download `powerbi/<template>.pbit` from this repo and **open it in Power BI Desktop**. A
-`.pbit` carries the report layout and queries but **no data** — on open it asks for the
+`.pbit` carries the report layout and queries but **no data**, on open it asks for the
 connection parameters, then pulls fresh from your Blob.
 
 You'll be prompted for the **storage account name** and **container** (`root`). Then choose
-how Power BI authenticates to the Blob — and this choice matters:
+how Power BI authenticates to the Blob, and this choice matters:
 
 - **Organizational account (recommended).** Sign in with your Entra account; Power BI uses
   Azure AD / RBAC to read the Blob. **No secret is stored in the file.** This keeps the
   whole pipeline true to "zero secrets," and it's the option this project uses.
 - **Account key (not recommended).** Pasting a storage-account key works, but the key is a
-  stored secret — it can end up saved in the file and is easy to leak. If you use it, never
+  stored secret. It can end up saved in the file and is easy to leak. If you use it, never
   commit or share the `.pbit` with a key inside.
 
 > Pick the organizational-account option so the "Managed Identity end-to-end · zero
@@ -237,7 +237,7 @@ So you can change it, not just run it:
   account + container come in as **parameters** (that's what the `.pbit` prompts for), so
   nothing about a specific tenant is baked into the file.
 - **Shaping:** Power Query trims columns and sets types. The "count devices, not rows"
-  problem is handled here — distinct-count measures over the device id, not raw row counts,
+  problem is handled here: distinct-count measures over the device id, not raw row counts,
   so duplicate sync rows don't inflate the numbers.
 - **Model:** tables relate on the device id / serial number.
 - **Report pages:** typically an overview (device totals, compliance %, Windows 11
@@ -254,24 +254,24 @@ Don't have a lab tenant yet? Generate a synthetic fleet and point Power BI at th
 ./scripts/New-SyntheticFleet.ps1 -DeviceCount 500 -OutputPath ./sample-data
 ```
 
-You get the same CSV shapes — including the messy realities (duplicate device rows,
-missing values, reimaged serials, in-flight installs) — with no real data anywhere. It's
+You get the same CSV shapes, including the messy realities (duplicate device rows,
+missing values, reimaged serials, in-flight installs), with no real data anywhere. It's
 the fastest way to see the pattern, and it's how the examples in this repo are demonstrated.
 
 ---
 
 ## What we still don't know
 
-- The cleanest way to keep the collectors' scopes minimal as the question set grows — every
+- The cleanest way to keep the collectors' scopes minimal as the question set grows. Every
   new question tempts a new permission.
 - Where per-runbook size-gating belongs (in each script vs. a shared helper).
 - Whether organizational-account auth in Power BI covers every refresh scenario teams hit,
-  or whether some setups still reach for a key — feedback welcome.
+  or whether some setups still reach for a key: feedback welcome.
 
 ---
 
-*Credit: the Azure Automation → Blob CSV → Power BI reporting approach is well-established
-in the community — see SMSAgent (Trevor Jones) among others, whose MEM-reporting templates
+*Credit: the Azure Automation > Blob CSV > Power BI reporting approach is well-established
+in the community, see SMSAgent (Trevor Jones) among others, whose MEM-reporting templates
 long predate this repo. What's added here is the read-only-by-construction discipline and
 the zero-access AI agent layer that reads the snapshots.*
 
