@@ -2,7 +2,7 @@
 description: "Hands-on guide to building the read-only collection layer end to end: Azure Automation runbooks, Managed Identity and CSV snapshots."
 ---
 
-# Build it yourself, the read-only collection layer, end to end
+# Build it yourself: the read-only collection layer, end to end
 
 This is the hands-on guide. By the end you'll have Azure Automation runbooks pulling
 read-only data from Microsoft Graph with a Managed Identity, writing daily CSV snapshots
