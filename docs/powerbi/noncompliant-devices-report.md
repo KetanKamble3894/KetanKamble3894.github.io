@@ -1,6 +1,6 @@
 ---
 title: "Non-Compliant Windows Devices: Power BI"
-description: The Power BI report built on the non-compliance snapshot, which devices fail, and on which settings.
+description: "The Power BI report built on the non-compliance snapshot: which devices fail, and on which settings."
 tags:
   - Intune
   - Defender / Security

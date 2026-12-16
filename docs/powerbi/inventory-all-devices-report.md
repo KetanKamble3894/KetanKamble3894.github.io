@@ -1,12 +1,12 @@
 ---
-title: "Inventory: All Devices: Power BI"
+title: "Inventory (All Devices): Power BI"
 description: "The Power BI report built on the read-only Inventory: All Devices snapshot: template, DAX and layout included."
 tags:
   - Intune
   - Power BI
 ---
 
-# Inventory: All Devices: Power BI report
+# Inventory (All Devices): Power BI report
 
 Built on the read-only snapshot from the **[Inventory: All Devices script](../scripts/inventory-all-devices.md)**, no live tenant connection, just the sanitized CSV. One row per device, everything already joined.
 
