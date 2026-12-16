@@ -19,7 +19,7 @@ Nothing on this site was invented in a vacuum. The endpoint-management community
 
 ## Community aggregators & newsletters
 
-Feeds and newsletters that curate endpoint-management and PowerShell writing from across the community: good places to keep up with the whole space:
+Feeds and newsletters that curate endpoint-management and PowerShell writing from across the community. Good places to keep up:
 
 - **[IntuneFans](https://intunefans.com/)**: a live community "radar" of Intune blogs, news and conferences.
 - **[EndpointWeekly](https://endpointweekly.com/)**: a free weekly roundup of MVP and community endpoint-management posts.
