@@ -1,6 +1,6 @@
 ---
 title: About
-description: "Modern Workplace Architect: 10 years in EUC, earned MD-102 and SC-300 in 2024, WNUG Finland and Denmark speaker, building Intune and Entra tooling in the open."
+description: "Modern Workplace Architect: 10 years in EUC, MD-102 and SC-300 (2024), WNUG Finland and Denmark speaker, building mostly read-only Intune and Entra tooling."
 hide:
   - navigation
   - toc
@@ -28,12 +28,12 @@ hide:
   <div class="stat"><b>Speaker</b><span>WNUG Finland &amp; Denmark</span></div>
 </div>
 
-I'm **Ketan Kamble**, a Modern Workplace Architect with **10 years** across End-User Computing and IT, designing and running Intune, Entra ID, Microsoft Graph, Autopilot, Defender, Azure Automation and Power BI environments. I build tooling **in the open** and write about what the portal is actually doing underneath: the Graph calls it fires and the permission each one needs.
+I'm **Ketan Kamble**, a Modern Workplace Architect with **10 years** across End-User Computing and IT, designing and running Intune, Entra ID, Microsoft Graph, Autopilot, Defender, Azure Automation and Power BI environments. I publish my tooling on GitHub and write about what the portal is actually doing underneath: the Graph calls it fires and the permission each one needs.
 
 <div class="pillars">
   <div class="pillar"><span class="pi-k">Practical</span><p>The tool posts come from my personal lab and use synthetic data, and they keep the parts I got wrong. Posts about Microsoft changes are written from Microsoft's announcements and documentation.</p></div>
   <div class="pillar"><span class="pi-k">Read-only first</span><p>Most scripts use only read Graph permissions and run under a Managed Identity, with no stored secrets. A few can write, and each starts in a dry-run or report-only mode: the <a href="../scripts/auth-method-readiness-groups/">passkey readiness runbook</a>, the <a href="../scripts/app-based-entra-groups/">app-based Entra groups runbooks</a> and the <a href="../scripts/lenovo-warranty-enrichment/">Lenovo warranty tool</a>. Each one names its write permission on its own page.</p></div>
-  <div class="pillar"><span class="pi-k">In the open</span><p>Scripts, reports and the flagship project are open source (MIT) on GitHub. If it helps you ship with more confidence, that's the point.</p></div>
+  <div class="pillar"><span class="pi-k">Open source</span><p>Scripts, reports and the Zero-Access project are open source (MIT) on GitHub, so you can read the code before you run it.</p></div>
 </div>
 
 ## What I work with
@@ -100,9 +100,9 @@ A lot of what ends up on this site starts in a room with other admins, whether I
   </div>
 </div>
 
-## The flagship: Zero-Access Agent
+## Zero-Access Agent
 
-My main project is the **[Zero-Access Agent](../projects/zero-access-agent/index.md)**, an AI that answers questions about an endpoint fleet **without ever touching a live system**. Read-only collectors export sanitised snapshots; Power BI and the agent read only those. The agent has no access to the tenant at all, so the boundary holds whatever the model decides to do.
+My main project is the **[Zero-Access Agent](../projects/zero-access-agent/index.md)**, an AI that answers questions about an endpoint fleet without touching a live system. Read-only collectors export sanitised snapshots; Power BI and the agent read only those. The agent has no access to the tenant at all, so the boundary holds whatever the model decides to do.
 
 ## Connect
 

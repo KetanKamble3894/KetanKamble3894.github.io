@@ -145,10 +145,10 @@ Run it in **report-only mode** first, which needs no write scope. Run it interac
 
 The Microsoft Learn documentation behind this one, if you want to go to the source:
 
-- **managedDevice resource**: the Notes property on an Intune device: [managedDevice resource type](https://learn.microsoft.com/en-us/graph/api/resources/intune-devices-manageddevice?view=graph-rest-1.0)
-- **Update managedDevice**: PATCH the device Notes field: [Update managedDevice](https://learn.microsoft.com/en-us/graph/api/intune-devices-manageddevice-update?view=graph-rest-1.0)
-- **Get managedDevice**: read a single device's details: [Get managedDevice](https://learn.microsoft.com/en-us/graph/api/intune-devices-manageddevice-get?view=graph-rest-1.0)
-- **List managedDevices**: enumerate enrolled devices: [List managedDevices](https://learn.microsoft.com/en-us/graph/api/intune-devices-manageddevice-list?view=graph-rest-1.0)
+- **managedDevice resource** (the Notes property on an Intune device): [managedDevice resource type](https://learn.microsoft.com/en-us/graph/api/resources/intune-devices-manageddevice?view=graph-rest-1.0)
+- **Update managedDevice** (PATCH the device Notes field): [Update managedDevice](https://learn.microsoft.com/en-us/graph/api/intune-devices-manageddevice-update?view=graph-rest-1.0)
+- **Get managedDevice** (read a single device's details): [Get managedDevice](https://learn.microsoft.com/en-us/graph/api/intune-devices-manageddevice-get?view=graph-rest-1.0)
+- **List managedDevices** (enumerate enrolled devices): [List managedDevices](https://learn.microsoft.com/en-us/graph/api/intune-devices-manageddevice-list?view=graph-rest-1.0)
 
 ---
 

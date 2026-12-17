@@ -1,6 +1,6 @@
 ---
 title: Lenovo Warranty Enrichment
-description: The one opt-in tool in the Zero-Access pipeline that writes: it adds Lenovo warranty dates to Intune device Notes and runs report-only by default.
+description: "The one opt-in tool in the Zero-Access pipeline that writes: it adds Lenovo warranty dates to Intune device Notes and runs report-only by default."
 tags:
   - Intune
   - Microsoft Graph

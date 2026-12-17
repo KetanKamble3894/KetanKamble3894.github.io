@@ -1,25 +1,25 @@
 ---
-description: "The shadow-AI collector — inventories local AI tooling across managed devices as read-only snapshots for the zero-access agent."
+description: "The shadow-AI collector: inventories local AI tooling across managed devices as read-only snapshots for the zero-access agent."
 ---
 
-# Collector teardown — Local AI Agent Inventory (shadow-AI governance)
+# Collector teardown: Local AI Agent Inventory (shadow-AI governance)
 
-The most *timely* collector in the set: it inventories **local AI tooling** across the fleet —
-Ollama, local LLM runners, unsanctioned copilots and the like — so security and EUC can answer
+The most *timely* collector in the set: it inventories **local AI tooling** across the fleet:
+Ollama, local LLM runners, unsanctioned copilots and the like, so security and EUC can answer
 "who's running shadow AI, where, and is any of it on a leaver's machine?" It's also the clearest
 demonstration of the zero-access idea end to end: the detection runs *on the device* (a Proactive
-Remediation), and this collector never touches a device — it only reads the reported result.
+Remediation), and this collector never touches a device. It only reads the reported result.
 
 Script: [`scripts/Collect-LocalAIAgentInventory.ps1`](https://github.com/KetanKamble3894/zero-access-agent/blob/main/scripts/Collect-LocalAIAgentInventory.ps1).
 Read-only, Managed-Identity. Writes:
 
-- `root/AIAgentInventory.csv` — full, identifiable, for Power BI
-- `agent-data/AIAgentInventory_Agent.csv` — slim (user identifiers optional)
-- `agent-data/AIAgentInventory_Stats.csv` — pre-computed counts + coverage gaps
+- `root/AIAgentInventory.csv`: full, identifiable, for Power BI
+- `agent-data/AIAgentInventory_Agent.csv`: slim (user identifiers optional)
+- `agent-data/AIAgentInventory_Stats.csv`: pre-computed counts + coverage gaps
 
 > **Dependency.** This reads a companion Intune **detection script** (a Proactive Remediation you
 > deploy separately) that emits, per device, a line listing detected AI tooling. That script
-> isn't in this repo — point `$DetectionScriptName` / `$DetectionScriptId` at yours. The parser's
+> isn't in this repo: point `$DetectionScriptName` / `$DetectionScriptId` at yours. The parser's
 > expected format is documented in `ConvertFrom-DetectionOutput`.
 >
 > **Beta endpoint.** `deviceHealthScripts` run states use `/beta`; devices/users use `/v1.0`.
@@ -27,21 +27,21 @@ Read-only, Managed-Identity. Writes:
 ## The shape of the thing
 
 The detection script's output is a compact string; the collector parses it into structured agents
-(name, category, signals, and — crucially — sanctioned vs unsanctioned), then joins each device to
+(name, category, signals, and, crucially, sanctioned vs unsanctioned), then joins each device to
 its primary user's department, location, and **account status**. The result is one row per
 device-per-agent, with pre-computed stats layered on top.
 
 ## Four ideas worth stealing
 
-**Detection on the device, reading off the tenant.** The heavy lifting — actually scanning a
-machine for AI tooling — happens in the Proactive Remediation, on the endpoint. This collector
+**Detection on the device, reading off the tenant.** The heavy lifting, actually scanning a
+machine for AI tooling, happens in the Proactive Remediation, on the endpoint. This collector
 just reads `deviceRunStates`. That's the pattern in miniature: put the work where the data is, and
 keep the central job read-only.
 
 **Plain-English stat labels, because the index tokenises PascalCase.** Azure AI Search's default
 analyzer treats a category like `DevicesByAgent` as one opaque token, so a natural-language
-question never matches it. Every stat therefore carries a `StatLabel` — "Number of distinct
-devices with unsanctioned AI tooling in the Finance department" — which is what the agent actually
+question never matches it. Every stat therefore carries a `StatLabel`: "Number of distinct
+devices with unsanctioned AI tooling in the Finance department", which is what the agent actually
 retrieves on. If your snapshots feed an index, write for the analyzer, not just for Power BI.
 
 **A deterministic document key (`RowKey`).** A blob indexer keyed by row position is fragile: a
@@ -57,15 +57,15 @@ answered correctly, and `AgentCountOnDevice` carries the per-device tally.
 Two coverage stats exist purely so the totals reconcile and nobody reads a gap as a clean bill of
 health: **`DevicesNotSuccessfullyScanned`** (scan errored / not yet reported / skipped in OOBE) and
 **`DevicesWithNoCountry` / `NoOfficeLocation`** (excluded from geographic breakdowns). *Absent is
-not the same as clean* — the collector says so out loud. It also publishes total devices per
+not the same as clean*. The collector says so out loud. It also publishes total devices per
 country/office so you can compute a *rate*, not just a raw count that a big country will always top.
-And it flags the sharp one: **disabled accounts still carrying AI tooling** — a leaver-risk signal.
+And it flags the sharp one: **disabled accounts still carrying AI tooling**: a leaver-risk signal.
 
 ## Privacy dial
 
 Because this report is inherently about people, the agent copy has a switch:
 `$IncludeUserIdentifiersInAgentCopy`. Turn it off and the indexed copy keeps department, country,
-and office (where the exposure sits) but drops the individual's name and UPN — governance questions
+and office (where the exposure sits) but drops the individual's name and UPN: governance questions
 are usually about *where*, not *who to discipline*.
 
 ## Permissions
@@ -80,7 +80,7 @@ to the tenant.
 - **It's only as good as the detection script.** This collector reports what the on-device script
   found; a tool the script doesn't recognise is invisible here. The sanctioned/unsanctioned split
   is defined by that script, not this one.
-- **Absent ≠ clean.** Devices that couldn't be evaluated are surfaced as their own coverage number,
+- **Absent doesn't mean clean.** Devices that couldn't be evaluated are surfaced as their own coverage number,
   never folded into "no AI detected."
 - **Detection recency.** Results are as fresh as each device's last remediation run.
 

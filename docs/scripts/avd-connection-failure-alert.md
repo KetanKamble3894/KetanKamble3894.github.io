@@ -1,6 +1,6 @@
 ---
 title: AVD Connection-Failure Alert
-description: A Log Analytics KQL alert that catches Azure Virtual Desktop session failures and emails the AVD admins — read-only observability.
+description: "A Log Analytics KQL alert that catches Azure Virtual Desktop session failures and emails the AVD admins: read-only observability."
 tags:
   - Azure Virtual Desktop
   - Log Analytics
@@ -9,7 +9,7 @@ tags:
 
 # AVD Connection-Failure Alert
 
-A short Log Analytics (KQL) query, wired into a scheduled alert rule, that catches Azure Virtual Desktop session failures the moment the session hosts log them — and emails the AVD admins with the host pool, machine and user already extracted. Read-only observability.
+A short Log Analytics (KQL) query, wired into a scheduled alert rule, that catches Azure Virtual Desktop session failures the moment the session hosts log them, and emails the AVD admins with the host pool, machine and user already extracted. Read-only observability.
 
 [:material-github: View on GitHub](https://github.com/KetanKamble3894/zero-access-agent/blob/main/scripts/WVD-ConnectionFailure.kql){ .md-button .md-button--primary }
 
@@ -33,4 +33,4 @@ sending the *Errors* category to the workspace first, or `WVDErrors` won't exist
 
 ## Related
 
-- :material-book-open-variant: **The story** → [When AVD won't connect: alerting before the tickets](../blog/posts/avd-connection-failure-alert.md)
+- :material-book-open-variant: **The story** > [When AVD won't connect: alerting before the tickets](../blog/posts/avd-connection-failure-alert.md)

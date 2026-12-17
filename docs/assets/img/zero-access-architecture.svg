@@ -27,7 +27,7 @@
 
   <!-- title -->
   <text x="48" y="74" fill="#E2E8F0" font-size="34" font-weight="800" letter-spacing="-0.5">The Zero-Access Pattern</text>
-  <text x="48" y="106" fill="#5eead4" font-size="19" font-weight="700">Give the AI the reports — never the systems.</text>
+  <text x="48" y="106" fill="#5eead4" font-size="19" font-weight="700">The agent only reads exported reports.</text>
 
   <!-- ===== main pipeline (y center 300) ===== -->
   <!-- connectors first (under cards) -->

@@ -11,5 +11,5 @@
   <rect x="650" y="60" width="60" height="120" fill="url(#g)" opacity="0.9"/>
   <rect x="740" y="130" width="60" height="50" fill="url(#g)" opacity="0.5"/>
   <text x="480" y="380" fill="#93A2BE" font-family="Segoe UI,Inter,sans-serif" font-size="26" text-anchor="middle" font-weight="700">Power BI report</text>
-  <text x="480" y="415" fill="#6B7A96" font-family="Segoe UI,Inter,sans-serif" font-size="16" text-anchor="middle">Example report — replace with your screenshot</text>
+  <text x="480" y="415" fill="#6B7A96" font-family="Segoe UI,Inter,sans-serif" font-size="16" text-anchor="middle">Example report: replace with your screenshot</text>
 </svg>
