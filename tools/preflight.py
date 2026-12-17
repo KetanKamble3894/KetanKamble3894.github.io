@@ -107,8 +107,6 @@ for md in sorted(POSTS.glob("*.md")):
             if (int(dw.group(1)), int(dh.group(1))) != actual:
                 fail(name, f"cover declares {dw.group(1)}x{dh.group(1)} but file is {actual[0]}x{actual[1]} (layout shift)")
 
-    if '!!! success "The payoff"' not in t:
-        warn(name, 'no `!!! success "The payoff"` beat')
     if "hook-embed" not in t:
         warn(name, "no animated hook embed (ok if intentional)")
     if PLACEHOLDERS.search(t):
@@ -205,6 +203,51 @@ else:
             for req in ("headline", "datePublished", "author"):
                 if not posting.get(req):
                     fail(str(f.relative_to(SITE)), f"BlogPosting missing `{req}`")
+
+# ---- 3a. Front matter, plain ASCII and template wording (set 17 Dec 2026) ----
+# Lessons from PR #59: two pages shipped with unquoted colons in front matter
+# (raw metadata showed on the page), and long dashes survived in hook
+# animations and SVG labels after the posts were cleaned.
+import yaml as _yaml
+NON_ASCII_PUNCT = re.compile('[\u2014\u2013\u2018\u2019\u201c\u201d\u2026]')
+TEMPLATE_WORDS = re.compile(r'\b(flagship|capstone|moat|by construction|decoded in the open|in the open|first-hand|game-changer)\b|The short version|\(Illustrative\.\)', re.I)
+DOUBLE_COLON_REF = re.compile(r'^\s*[-*] \*\*[^*]+\*\*: [^:\[\]]+: \[', re.M)
+
+def _prose(text, kind):
+    """Strip code, styles and scripts so only reader-facing text is checked."""
+    if kind == "md":
+        text = re.sub(r'```.*?```', '', text, flags=re.S)
+        text = re.sub(r'`[^`\n]+`', '', text)
+    text = re.sub(r'<style.*?</style>|<script(?![^>]*ld\+json).*?</script>', '', text, flags=re.S)
+    return text
+
+for f in sorted((ROOT / "docs").rglob("*.md")):
+    t = f.read_text(encoding="utf-8")
+    rel = str(f.relative_to(ROOT))
+    if t.startswith("---\n"):
+        end = t.find("\n---", 4)
+        try:
+            _yaml.safe_load(t[4:end])
+        except Exception as e:
+            fail(rel, f"front matter is not valid YAML (quote values that contain ': '): {str(e).splitlines()[0]}")
+    prose = _prose(t, "md")
+    m = NON_ASCII_PUNCT.search(prose)
+    if m:
+        fail(rel, f"long dash, curly quote or ellipsis outside code: {prose[max(0,m.start()-30):m.end()+30]!r}")
+    if DOUBLE_COLON_REF.search(prose):
+        warn(rel, "reference list item reads '**Label**: desc: [link]'; use '**Label** (desc): [link]'")
+    tw = sorted(set(x.group(0).lower() for x in TEMPLATE_WORDS.finditer(prose)))
+    if tw:
+        warn(rel, f"template wording: {', '.join(tw)}")
+
+for base, kind in ((ROOT / "docs" / "assets" / "hooks", "html"), (ROOT / "overrides", "html"),
+                   (ROOT / "docs" / "assets", "svg")):
+    pattern = "*.svg" if kind == "svg" else "*.html"
+    for f in sorted(base.rglob(pattern)):
+        prose = _prose(f.read_text(encoding="utf-8", errors="ignore"), kind)
+        m = NON_ASCII_PUNCT.search(prose)
+        if m:
+            fail(str(f.relative_to(ROOT)), f"long dash, curly quote or ellipsis in visible text: {prose[max(0,m.start()-30):m.end()+30]!r}")
 
 # ---- 3b. Embedded provenance metadata in assets -------------------------------
 # Some export and copy tools write a C2PA manifest into images and SVGs (a
