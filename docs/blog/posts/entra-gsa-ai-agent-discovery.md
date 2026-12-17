@@ -4,6 +4,7 @@ title_suffix: false
 description: "AI agent discovery in Entra Global Secure Access is in preview. What it finds, what local agents need (TLS inspection, Defender) and a read-only client check."
 date:
   created: 2026-12-10
+  updated: 2026-12-17
 slug: entra-gsa-ai-agent-discovery
 ga_watch: "Agent and agent risk discovery (Global Secure Access), public preview in the October 2026 Entra what's new"
 draft: false
@@ -64,7 +65,7 @@ Defender for Endpoint has its own local AI agent discovery on the device, and Ag
 
 1. **TLS inspection.** Local agent discovery needs the Internet Access traffic forwarding profile and TLS inspection turned on. If you haven't rolled out TLS inspection, that's the real project, and it's the step I'd expect to take longest. Plan the certificate rollout and talk to your privacy team and works council first.
 2. **Client version.** For local agent type discovery, Windows devices need Global Secure Access client 2.34.222.0 or later. The script below shows what you have.
-3. **Defender.** For local agent type discovery, devices need Microsoft Defender Antivirus platform 4.18.26090.9 (2609) or later and have to meet Defender's prerequisites for local AI agent discovery. Those include the commercial cloud, a Defender for Endpoint Plan 2 licence, onboarded devices, and Defender Antivirus in active mode with real-time protection on. Microsoft doesn't spell out what happens on a device that misses them. My reading is that it won't get named local agent types, though its traffic can still appear as agentic traffic. Test that on a couple of devices first.
+3. **Defender.** For local agent type discovery, devices need Microsoft Defender Antivirus platform 4.18.26090.9 (2609) or later and have to meet Defender's prerequisites for local AI agent discovery. Those include the commercial cloud, a Defender for Endpoint Plan 2 licence, onboarded devices, and Defender Antivirus in active mode with real-time protection on. The one exception is the VS Code extension inventory on Windows and macOS, which works without active mode, but MCP server discovery still needs it. Linux and WSL devices can be discovered too, in preview. Microsoft doesn't spell out what happens on a device that misses them. My reading is that it won't get named local agent types, though its traffic can still appear as agentic traffic. Test that on a couple of devices first.
 4. **Licence.** You need a Global Secure Access licence. You can get Microsoft Entra Internet Access on its own or as part of the Microsoft Entra Suite. Entra ID P1 or P2 includes Microsoft Entra Internet Access for Microsoft services, and because the prerequisite names the Internet Access profile, I wouldn't assume P1 or P2 alone covers local agent discovery. Check the licensing overview against what your tenant holds.
 5. **Who can see it.** The Global Secure Access Log Reader role is enough to view the list, and the details show user principal names and device IDs. Sort out who holds that role before people start browsing the list.
 6. **Copilot Studio.** Cloud agents only appear with the Copilot Studio integration on. Decide whether you want them in the same view as local tools.

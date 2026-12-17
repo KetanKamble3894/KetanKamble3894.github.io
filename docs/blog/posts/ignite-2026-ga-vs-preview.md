@@ -3,7 +3,7 @@ title: "Ignite 2026 GA vs preview: Intune and Entra"
 description: "What Ignite 2026 made generally available for Intune, Windows 365, Defender and Entra admins, what's still preview, and a short plan for next week."
 date:
   created: 2026-11-20
-  updated: 2026-12-05
+  updated: 2026-12-17
 slug: ignite-2026-ga-vs-preview-admins
 ga_watch: "The items under Still in preview after Ignite 2026 (Book of News and each product's what's new)"
 draft: false
@@ -48,7 +48,7 @@ Microsoft lists two kinds of protection. Agent-native protection covers Claude C
 
 Before you switch it on, read Microsoft's AI agent support matrix. It still labels the Windows runtime protection tables as preview, which doesn't match the Book of News, and it says an agent being supported doesn't mean protection is enabled on the device. Network inspection also doesn't cover agents that use certificate pinning or HTTP/3, so start in Audit.
 
-Local agent discovery in Defender is generally available on managed Windows and macOS devices, and it shows which agents sit on which device and user before you block anything. Discovery under Windows Subsystem for Linux is still preview though. If you want that list outside the Defender portal, my [read-only local AI agent inventory](local-ai-agent-inventory.md) builds the same kind of list from a script.
+Local agent discovery in Defender is generally available on supported Windows and macOS devices, and it shows which agents sit on which device and user before you block anything. Discovery on Linux and under Windows Subsystem for Linux is still preview, and Linux was added to the support matrix on 16 December. If you want that list outside the Defender portal, my [read-only local AI agent inventory](local-ai-agent-inventory.md) builds the same kind of list from a script.
 
 ### Agent 365 plugins and skills governance
 
