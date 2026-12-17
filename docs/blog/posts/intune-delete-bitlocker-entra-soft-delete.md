@@ -9,6 +9,7 @@ slug: intune-delete-bitlocker-entra-soft-delete
 tested: lab
 draft: false
 comments: true
+linkedin: "https://www.linkedin.com/feed/update/urn:li:activity:7539336788356587520/"
 categories:
   - Behind the portal
   - Intune
