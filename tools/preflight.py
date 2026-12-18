@@ -249,6 +249,23 @@ for base, kind in ((ROOT / "docs" / "assets" / "hooks", "html"), (ROOT / "overri
         if m:
             fail(str(f.relative_to(ROOT)), f"long dash, curly quote or ellipsis in visible text: {prose[max(0,m.start()-30):m.end()+30]!r}")
 
+# ---- 3a2. Spelling (set 18 Dec 2026) -----------------------------------------
+# Uses codespell when it is installed (pip install codespell). Every hit is a
+# WARN to read by hand. Terms that are right on purpose go in SPELL_OK.
+import shutil as _shutil, subprocess as _sp
+SPELL_OK = "requestor,requestors,unparseable,foundin,rin"
+if _shutil.which("codespell"):
+    _r = _sp.run(["codespell", str(ROOT / "docs"), str(ROOT / "overrides"),
+                  "--skip=*.ps1,*.svg,*.csv,*.png,*.webp,*.jpg,*.pbit,*.json,*.js",
+                  "--ignore-regex=data:[a-z/+]+;base64,[A-Za-z0-9+/=]+|[A-Za-z0-9+/=]{30,}",
+                  "-L", SPELL_OK, "-q", "3"], capture_output=True, text=True)
+    for line in _r.stdout.splitlines():
+        if line.strip():
+            path, _, rest = line.partition(":")
+            warn(str(pathlib.Path(path).resolve().relative_to(ROOT)) if path.startswith("/") else path, "spelling: " + rest.split(":", 1)[-1].strip())
+else:
+    warn("tools", "codespell not installed, spelling not checked (pip install codespell)")
+
 # ---- 3b. Embedded provenance metadata in assets -------------------------------
 # Some export and copy tools write a C2PA manifest into images and SVGs (a
 # caBX chunk in PNG, a C2PA chunk in WebP, APP11 in JPEG, <metadata> in SVG).
