@@ -20,7 +20,7 @@ tags:
   - Windows Autopilot
 ---
 
-# In my lab, an Intune delete suspended BitLocker both times. Entra only hid the key when the device wasn't Autopilot.
+# In my lab, an Intune delete suspended BitLocker both times. Entra only soft-deleted the device when it wasn't Autopilot.
 
 ![Lab test: deleting a BitLocker protected, Entra joined device from Intune suspended BitLocker both times, only the non-Autopilot run was soft-deleted in Entra, and the Autopilot run was still suspended after a restart](../../assets/img/banners/intune-delete-bitlocker-entra-soft-delete.webp){ .post-cover width="1200" height="630" fetchpriority=high }
 
@@ -29,10 +29,10 @@ Every helpdesk has the story. Someone deletes the wrong laptop from Intune, the 
 <!-- more -->
 
 <div class="hook-embed" markdown="0">
-<iframe scrolling="no" src="/assets/hooks/intune-delete-bitlocker-entra-soft-delete.html" title="Animation: the same VM deleted from Intune twice. Run 1, not Autopilot: BitLocker suspended 6 seconds after the delete and the Entra device was soft-deleted with its keys hidden. Run 2, Autopilot: BitLocker suspended 2 minutes 37 seconds after the delete, and the Entra device stayed active with all 3 keys listed." loading="lazy" style="display:block;width:100%;aspect-ratio:1200/470;border:0;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)"></iframe>
+<iframe scrolling="no" src="/assets/hooks/intune-delete-bitlocker-entra-soft-delete.html" title="Animation: the same VM deleted from Intune twice. Run 1, not Autopilot: BitLocker suspended 6 seconds after the delete and the Entra device was soft-deleted, with 0 keys in the Graph keys list. Run 2, Autopilot: BitLocker suspended 2 minutes 37 seconds after the delete, and the Entra device stayed active with all 3 keys listed." loading="lazy" style="display:block;width:100%;aspect-ratio:1200/470;border:0;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)"></iframe>
 </div>
 
-I did it twice on the same VM. Both times the delete suspended BitLocker and the VM dropped its Entra join. The first time, as a plain Entra joined device, Entra soft-deleted it in the same second and its keys disappeared from the list until I restored it. The second time I'd deployed the VM with Autopilot, and Entra left the object alone, with every key still listed.
+I did it twice on the same VM. Both times the delete suspended BitLocker and the VM dropped its Entra join. The first time, as a plain Entra joined device, Entra soft-deleted it in the same second and its keys disappeared from the Graph keys list until I restored it. The second time I'd deployed the VM with Autopilot, and Entra left the object alone, with every key still listed.
 
 Microsoft's [Suspend-BitLocker](https://learn.microsoft.com/en-us/powershell/module/bitlocker/suspend-bitlocker) page says suspension makes the key that decrypts the data available to everyone in the clear. Rudy Ooms tested what that means back in 2022, in [Bitlocker Suspended | Intune Object Deleted | Data accessible](https://call4cloud.nl/2022/04/bitlocker-suspended-deleted-intune-object/). Moved to another device, his disk still asked for the recovery key, but when he booted the same machine from Windows install media, he could open the drive from the recovery command prompt. On my Autopilot run, a restart didn't resume protection, and the sign-in screen only offered the local account, so the user couldn't sign in with their work account.
 
