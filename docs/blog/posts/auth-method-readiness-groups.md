@@ -4,7 +4,7 @@ title_suffix: false
 description: "Entra SMS/voice MFA retirement on 1 Feb 2027 (MC1426371): a runbook that finds phone-only users and groups them by passkey readiness, dry run by default."
 date:
   created: 2026-10-22
-  updated: 2026-12-14
+  updated: 2026-12-18
 slug: passkey-readiness-entra-auth-method-groups
 draft: false
 comments: true
@@ -25,12 +25,12 @@ tags:
 
 ![Cover: Microsoft retiring its own SMS and voice delivery and defaulting to passkeys, and a runbook, read-only by default, that sorts every Entra user into method-strength groups so the telephony-only list is ready to act on](../../assets/img/banners/auth-method-readiness-groups.webp){ .post-cover width="1200" height="630" fetchpriority=high }
 
-Microsoft stops delivering SMS and voice MFA codes itself on 1 February 2027 for most users, and on 1 July 2027 for Global Administrators and external users. After each date, phone codes only keep working if you configure a telephony provider through the Microsoft Security Store. The first question that comes up is who's still on a phone code. Microsoft's [Entra SMS/Voice Policy Scanner](https://github.com/microsoft/entra-sms-voice-usage-analyzer) (`entra-sms-voice-usage-analyzer`) shows which groups and users your SMS and voice policies target, but it doesn't expand group membership or check which methods anyone has registered. This runbook does that part. It finds who has nothing stronger than a phone code, and keeps those people in Entra groups you can use for a registration campaign and for system-preferred authentication. The script and setup steps are on the [runbook page](../../scripts/auth-method-readiness-groups.md).
+Microsoft stops delivering SMS and voice MFA codes itself on 1 February 2027 for most users, and on 1 July 2027 for Global Administrators and external users. After each date, phone codes for MFA only keep working if you configure a telephony provider through the Microsoft Security Store. The first question that comes up is who's still on a phone code. Microsoft's [Entra SMS/Voice Policy Scanner](https://github.com/microsoft/entra-sms-voice-usage-analyzer) (`entra-sms-voice-usage-analyzer`) shows which groups and users your SMS and voice policies target, but it doesn't expand group membership or check which methods anyone has registered. This runbook does that part. It finds who has nothing stronger than a phone code, and keeps those people in Entra groups you can use for a registration campaign and for system-preferred authentication. The script and setup steps are on the [runbook page](../../scripts/auth-method-readiness-groups.md).
 
 <!-- more -->
 
 <div class="hook-embed" markdown="0">
-<iframe scrolling="no" src="/assets/hooks/auth-method-readiness-groups.html" title="Animation: from 1 February 2027 (1 July 2027 for Global Administrators and external users) a user with a passkey or Authenticator still signs in, while a user on SMS only with no telephony provider gets no code and is in the telephony-only group" loading="lazy" style="display:block;width:100%;aspect-ratio:1200/470;border:0;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)">Animation: from 1 February 2027 (1 July 2027 for Global Administrators and external users) a user with a passkey or Authenticator still signs in, while a user on SMS only with no telephony provider gets no code and is in the telephony-only group.</iframe>
+<iframe scrolling="no" src="/assets/hooks/auth-method-readiness-groups.html" title="Animation: from 1 February 2027 (1 July 2027 for Global Administrators and external users) a user with a passkey or Authenticator still signs in, while a user on SMS only with no telephony provider gets no code, has to register a passkey at sign-in, and is in the telephony-only group" loading="lazy" style="display:block;width:100%;aspect-ratio:1200/470;border:0;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)">Animation: from 1 February 2027 (1 July 2027 for Global Administrators and external users) a user with a passkey or Authenticator still signs in, while a user on SMS only with no telephony provider gets no code, has to register a passkey at sign-in, and is in the telephony-only group.</iframe>
 </div>
 
 !!! success "The payoff"
@@ -38,7 +38,7 @@ Microsoft stops delivering SMS and voice MFA codes itself on 1 February 2027 for
 
 ## What's retiring, and when
 
-Passkeys became the default on 1 September 2026. Microsoft stops delivering SMS and voice codes itself on 1 February 2027, and Global Administrators and external users follow on 1 July 2027 ([MC1426371](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement), [FAQ](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement-faq)). Internal guests stay on the February date with members, so the runbook keeps them in scope. The SMS and voice methods themselves aren't being removed, only Microsoft's delivery service for them. They keep working if you configure your own telephony provider through the Microsoft Security Store, available from 30 October 2026, and if you don't, anyone whose only method is a phone number loses their way in.
+Passkeys became the default on 1 September 2026. Microsoft stops delivering SMS and voice codes itself on 1 February 2027, and Global Administrators and external users follow on 1 July 2027 ([MC1426371](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement), [FAQ](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement-faq)). Internal guests stay on the February date with members, so the runbook keeps them in scope. The SMS and voice methods themselves aren't being removed, only Microsoft's delivery service for them. They keep working for MFA if you configure your own telephony provider through the Microsoft Security Store, available from 30 October 2026. If you don't, anyone whose only MFA method is SMS or voice has to register a passkey at sign-in before they can get in. Microsoft says that prompt blocks sign-in and has no opt-out. Microsoft does document a temporary opt-out, but it only pauses the automatic passkey enablement that started on 1 September 2026. It doesn't apply to this prompt.
 
 Run the policy scanner first if you want your SMS and voice targets, registration campaign state and migration state in one view. To get to the people who need help, the runbook takes each active user's strongest registered method and puts them in one of four buckets:
 
@@ -138,7 +138,7 @@ System-preferred authentication only changes which registered method Entra promp
 - Windows Hello for Business on one laptop counts as phishing-resistant, but it won't help that person on a phone browser. The runbook flags people whose only strong credential is tied to one machine. The practical fix for them is a passkey on their phone, in Microsoft Authenticator or as a synced passkey if your tenant allows them, or a FIDO2 security key if they sign in from mobile browsers a lot.
 - Passkeys for internal guests were scheduled to roll out from late October 2026 and finish by late November 2026 ([MC1459133](https://mc.merill.net/message/MC1459133)). Microsoft Authenticator app passkeys are coming to internal guests but not to external users, and Microsoft hasn't announced the timing for external users yet. Until the rollout reaches your tenant, the registration campaign nudges guests for Authenticator rather than a passkey.
 - The later date for Global Administrators only counts while the role is active. Microsoft's [FAQ](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement-faq) says someone who is only eligible for Global Administrator in PIM, through a role-assignable group, is treated as a regular user and gets 1 February. Internal guests get 1 February too, so only external users and active Global Administrators have until 1 July 2027.
-- People who use SMS sign-in as their only primary method aren't nudged by the registration campaign by default, because the prompt only appears after a user completes MFA. Find them yourself and plan their move to a passkey instead of waiting for the nudge.
+- People who use SMS sign-in as their only primary method aren't nudged by the registration campaign by default, because the prompt only appears after a user completes MFA. Find them yourself and plan their move to a passkey instead of waiting for the nudge. Your own telephony provider won't keep SMS sign-in working after the retirement either, so these users have to move.
 - The name-pattern fallback can catch real people. Short fragments like "sa" aren't checked against display names, but with `employeeType` empty a person signing in as sa.nguyen still lands in the exclusion group. `employeeType` always wins over the patterns, so filling it in for people is the fix.
 
 ## Get the complete runbook
@@ -154,7 +154,7 @@ After go-live, check weekly until the people count in the run summary reaches ze
 ## Questions people ask
 
 **When is Microsoft-provided SMS and voice MFA retiring?**
-On 1 February 2027 for most users and 1 July 2027 for active Global Administrators and external users. Internal guests and people who are only eligible for Global Administrator follow 1 February. You can keep SMS and voice by configuring your own telephony provider from 30 October 2026.
+On 1 February 2027 for most users and 1 July 2027 for active Global Administrators and external users. Internal guests and people who are only eligible for Global Administrator follow 1 February. You can keep SMS and voice for MFA by configuring your own telephony provider from 30 October 2026, but it won't cover SMS sign-in. Without a provider, users whose only MFA method is SMS or voice have to register a passkey at sign-in.
 
 **How do I find users who only use SMS or voice?**
 Read `userRegistrationDetails` from Microsoft Graph and take each user's strongest method from `methodsRegistered`. This runbook does that and keeps the phone-only users in a group.
@@ -196,54 +196,12 @@ Not by default. It starts as a dry run, and when you turn that off it only chang
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "When is Microsoft-provided SMS and voice MFA retiring?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "On 1 February 2027 for most users and 1 July 2027 for active Global Administrators and external users. Internal guests and people who are only eligible for Global Administrator follow 1 February. You can keep SMS and voice by configuring your own telephony provider from 30 October 2026."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How do I find users who only use SMS or voice?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Read userRegistrationDetails from Microsoft Graph and take each user's strongest method from methodsRegistered. This runbook does that and keeps the phone-only users in a group."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does the Entra SMS voice usage analyzer list users on SMS or voice?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No. Microsoft's entra-sms-voice-usage-analyzer, the Entra SMS/Voice Policy Scanner, shows which groups your SMS and voice policies include or exclude and any users they target directly, plus your registration campaign and migration state. It doesn't expand group membership or read registered methods, so for the user list read userRegistrationDetails or run this runbook."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Can a dynamic group target users by their authentication method?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "No, membership rules only see user attributes and methods come from the registration report, so you need assigned groups kept in sync by automation."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Which groups should the registration campaign and system-preferred authentication target?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Include the telephony-only group in the registration campaign and the parent of the phishing-resistant and strong groups in system-preferred authentication, and exclude the non-human accounts group from the registration campaign. System-preferred authentication takes only one include group, which is why the two are nested under a parent."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Does this runbook change anything in my tenant?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Not by default. It starts as a dry run, and when you turn that off it only changes membership of groups you created, after four gates pass."
-      }
-    }
+    {"@type": "Question", "name": "When is Microsoft-provided SMS and voice MFA retiring?", "acceptedAnswer": {"@type": "Answer", "text": "On 1 February 2027 for most users and 1 July 2027 for active Global Administrators and external users. Internal guests and people who are only eligible for Global Administrator follow 1 February. You can keep SMS and voice for MFA by configuring your own telephony provider from 30 October 2026, but it won't cover SMS sign-in. Without a provider, users whose only MFA method is SMS or voice have to register a passkey at sign-in."}},
+    {"@type": "Question", "name": "How do I find users who only use SMS or voice?", "acceptedAnswer": {"@type": "Answer", "text": "Read userRegistrationDetails from Microsoft Graph and take each user's strongest method from methodsRegistered. This runbook does that and keeps the phone-only users in a group."}},
+    {"@type": "Question", "name": "Does the Entra SMS voice usage analyzer list users on SMS or voice?", "acceptedAnswer": {"@type": "Answer", "text": "No. Microsoft's entra-sms-voice-usage-analyzer, the Entra SMS/Voice Policy Scanner, shows which groups your SMS and voice policies include or exclude and any users they target directly, plus your registration campaign and migration state. It doesn't expand group membership or read registered methods, so for the user list read userRegistrationDetails or run this runbook."}},
+    {"@type": "Question", "name": "Can a dynamic group target users by their authentication method?", "acceptedAnswer": {"@type": "Answer", "text": "No, membership rules only see user attributes and methods come from the registration report, so you need assigned groups kept in sync by automation."}},
+    {"@type": "Question", "name": "Which groups should the registration campaign and system-preferred authentication target?", "acceptedAnswer": {"@type": "Answer", "text": "Include the telephony-only group in the registration campaign and the parent of the phishing-resistant and strong groups in system-preferred authentication, and exclude the non-human accounts group from the registration campaign. System-preferred authentication takes only one include group, which is why the two are nested under a parent."}},
+    {"@type": "Question", "name": "Does this runbook change anything in my tenant?", "acceptedAnswer": {"@type": "Answer", "text": "Not by default. It starts as a dry run, and when you turn that off it only changes membership of groups you created, after four gates pass."}}
   ]
 }
 </script>
