@@ -1,7 +1,9 @@
 ---
 title: "Audit your new Intune Suite features, read-only first"
 description: "Intune Suite features landed in Microsoft 365 E3 and E5 in July 2026. Run a read-only Graph audit of what each tier gained before you enable anything."
-date: 2026-08-25
+date:
+  created: 2026-08-25
+  updated: 2026-12-21
 slug: audit-intune-suite-before-you-enable-it
 draft: false
 comments: true
@@ -193,7 +195,7 @@ Still a read. You now know a policy exists, roughly what it does, and who it hit
 
 ## Why this is the pattern, not a one-off
 
-This is the same move I make with everything on this site. When something new shows up, the first thing I point at it can only read. It shows me what's there and who it's assigned to, and it can't change a thing even if I fat-finger it. I'd rather know what's on before I touch it.
+This is the same move I make with everything on this site. When something new shows up, the first thing I point at it can only read. It shows me what's there and who it's assigned to, and it can't change a thing even if I fat-finger it. I'd rather know what's on before I touch it. When the [eSIM profile status endpoint](intune-esim-profile-status.md) reached Graph beta in December 2026, I started with a read-only export for it too.
 
 ## References, Microsoft documentation
 
