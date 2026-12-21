@@ -21,7 +21,7 @@ I speak at community user groups about the tooling on this site: read-only autom
 </div>
 
 <div class="community">
-  <img src="../assets/img/about/wnug-finland.jpg" alt="Ketan Kamble next to the Workplace Ninja User Group Finland banner" class="comm-photo" width="772" height="762" loading="lazy">
+  <img src="../assets/img/about/wnug-finland-2025.jpg" alt="Four photos from Ketan Kamble's talk at Workplace Ninja User Group Finland: presenting Azure Automation runbook code on the big screens, the opening slide The Automation Evolution: From Ideas to Impact, his speaker badge, and Ketan next to the event banner. Account and tenant details on the screens are blurred." class="comm-photo" width="800" height="800" loading="lazy">
   <div class="comm-body">
     <span class="comm-badge">Speaker</span>
     <h3>The Automation Evolution: From Ideas to Impact</h3>
