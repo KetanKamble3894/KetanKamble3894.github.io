@@ -24,21 +24,15 @@ tags:
 
 ![Web-based iOS/iPadOS enrollment becomes the Intune default for new enrollment profiles in early 2027. Existing profiles stay as they are, Company Portal stays, and web-based enrollment needs iOS/iPadOS 15 or later](../../assets/img/banners/ios-web-based-enrollment-default.webp){ .post-cover width="1200" height="630" fetchpriority=high }
 
-The iOS web enrollment URL for Intune is:
-
-```text
-https://portal.manage.microsoft.com/enrollment/webenrollment/ios
-```
-
-Users open it in Safari on iOS/iPadOS 15 or later to enroll a personal iPhone or iPad without installing the Company Portal app. From early 2027, web-based enrollment becomes the Intune default when you create a new iOS/iPadOS enrollment profile, and existing profiles aren't touched.
+The iOS web enrollment URL for Intune is https://portal.manage.microsoft.com/enrollment/webenrollment/ios. Users open it in Safari on iOS/iPadOS 15 or later to enroll a personal iPhone or iPad without installing the Company Portal app. From early 2027, web-based enrollment becomes the Intune default when you create a new iOS/iPadOS enrollment profile, and existing profiles aren't touched.
 
 Before then I'd look at Microsoft Authenticator, the SSO extension policy for Just-in-Time registration, and any personal iPhones or iPads still below iOS/iPadOS 15.
+
+<!-- more -->
 
 Enrollment for personal iPhones and iPads is moving away from the Company Portal app, though Company Portal isn't being deprecated on iOS/iPadOS. The blog says the web-based flow itself gets an update in early 2027, and MC1565959 narrows that to late January.
 
 Microsoft announced it on the Intune Customer Success blog on 23 November 2026, and the details are in MC1476216 for the new default and MC1565959 for the updated flow.
-
-<!-- more -->
 
 <div class="hook-embed" markdown="0">
 <iframe scrolling="no" src="/assets/hooks/ios-web-based-enrollment-default.html" title="Animation: a new iOS/iPadOS enrollment profile defaults to web-based enrollment, an iPhone on iOS 17 enrolls in Safari, and an iPhone on iOS 14 gets app-based enrollment with the Company Portal app instead" loading="lazy" style="display:block;width:100%;aspect-ratio:1200/470;border:0;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)"></iframe>

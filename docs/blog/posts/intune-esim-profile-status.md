@@ -23,7 +23,15 @@ tags:
 
 ![Banner: Intune eSIM profile status across the tenant from one Microsoft Graph beta endpoint, deviceESimStatuses. It's read-only and covers Windows, and Microsoft hasn't published its permission yet](../../assets/img/banners/intune-esim-profile-status.webp){ .post-cover width="1200" height="630" fetchpriority=high }
 
-`GET https://graph.microsoft.com/beta/deviceManagement/deviceESimStatuses` returns eSIM profile status across your Intune tenant in one paged list. Microsoft announced it in the Intune what's new for the week of 14 December 2026 as "Report tenant-wide eSIM profile status with Microsoft Graph (beta)", for Windows, and the API is read-only. Each status object holds an `eSimProfiles` collection with each profile's state, its download and install errors, and identifiers such as the ICCID, IMEI and phone number. The export further down keeps the state and errors and leaves those identifiers out of the CSV.
+Intune now reports eSIM profile status for your whole tenant through one Microsoft Graph beta endpoint, `deviceESimStatuses`. It's read-only, it covers Windows, and it lists each profile's state, its download and install errors, and identifiers such as the ICCID, IMEI and phone number.
+
+<!-- more -->
+
+<div class="hook-embed" markdown="0">
+<iframe scrolling="no" src="/assets/hooks/intune-esim-profile-status.html" title="Animation: the read-only export keeps each eSIM profile's state and errors in the CSV, and leaves the ICCID, IMEI and phone number out" loading="lazy" style="display:block;width:100%;aspect-ratio:1200/470;border:0;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)"></iframe>
+</div>
+
+The call is `GET https://graph.microsoft.com/beta/deviceManagement/deviceESimStatuses`, and it returns one paged list. Microsoft announced it in the Intune what's new for the week of 14 December 2026 as "Report tenant-wide eSIM profile status with Microsoft Graph (beta)". Each status object holds an `eSimProfiles` collection for that device. The export further down keeps the state and errors and leaves the identifiers out of the CSV.
 
 There's no Graph reference page for it yet, so I couldn't find the permission it needs or what the fields mean on Learn. I looked in the Graph docs repo on GitHub too and found nothing. The beta `$metadata` does define it, and this is the entity as it stood on 21 December 2026:
 
@@ -33,12 +41,6 @@ There's no Graph reference page for it yet, so I couldn't find the permission it
   <Property Name="lastSyncDateTime" Type="Edm.DateTimeOffset" />
 </EntityType>
 ```
-
-<!-- more -->
-
-<div class="hook-embed" markdown="0">
-<iframe scrolling="no" src="/assets/hooks/intune-esim-profile-status.html" title="Animation: the read-only export keeps each eSIM profile's state and errors in the CSV, and leaves the ICCID, IMEI and phone number out" loading="lazy" style="display:block;width:100%;aspect-ratio:1200/470;border:0;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.35)"></iframe>
-</div>
 
 ## What does deviceESimStatuses return?
 

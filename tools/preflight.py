@@ -81,6 +81,25 @@ for md in sorted(POSTS.glob("*.md")):
         fail(name, "no `categories:` with at least one entry")
     if "<!-- more -->" not in t:
         fail(name, "no `<!-- more -->` excerpt marker")
+    else:
+        # Everything above <!-- more --> becomes the blog-index card (set 21 Dec 2026, after
+        # the eSIM post's card showed a GET URL chip and an XML code block). Keep the excerpt
+        # to plain prose: no code blocks, tables or images other than the cover.
+        _fm_end = re.match(r'^---\n.*?\n---\n', t, re.S)
+        exc = t[_fm_end.end() if _fm_end else 0:].split("<!-- more -->", 1)[0]
+        exc_body = re.sub(r'!\[[^\]]*\]\([^)]+\)\{[^}]*\.post-cover[^}]*\}', '', exc)
+        if re.search(r'^\s*(```|~~~)', exc_body, re.M):
+            fail(name, "code block above `<!-- more -->`; it shows in the blog-index card (move it below the marker)")
+        if re.search(r'^\s*\|.*\|\s*$', exc_body, re.M):
+            fail(name, "table above `<!-- more -->`; it shows in the blog-index card")
+        if re.search(r'!\[[^\]]*\]\(', exc_body) or re.search(r'<img\b', exc_body):
+            fail(name, "image other than the cover above `<!-- more -->`; it shows in the blog-index card")
+        paras = [x for x in re.split(r'\n\s*\n', exc_body) if x.strip() and not x.strip().startswith(('#', '<'))]
+        if len(paras) > 2:
+            warn(name, f"blog-index card has {len(paras)} paragraphs above `<!-- more -->`; 1-2 keeps the card short")
+        first = next((ln for ln in exc_body.splitlines() if ln.strip() and not ln.startswith('#')), "")
+        if first.lstrip().startswith('`'):
+            warn(name, "blog-index card text starts with inline code; start the opener with a sentence")
     # A post about a preview names the Microsoft entry to recheck in `ga_watch:`. When that
     # feature goes GA, update this post in place (same URL) instead of writing a new one.
     gw = re.search(r'^\s*ga_watch:\s*(.+)$', fm, re.M)
