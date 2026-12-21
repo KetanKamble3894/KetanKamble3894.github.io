@@ -4,10 +4,11 @@ title_suffix: false
 description: "Intune eSIM profile status with Microsoft Graph beta: what deviceESimStatuses returns for Windows, which fields are personal data, and a read-only export."
 date:
   created: 2026-12-21
+  updated: 2026-12-21
 slug: intune-esim-profile-status-graph-beta
 draft: false
 comments: true
-tested: docs
+tested: docs-mock
 categories:
   - Microsoft changes
   - Intune
@@ -75,7 +76,7 @@ It's also useful if you already build reports from Graph. One paged list is easi
 
 ## What I'd check before using it
 
-1. **The permission.** Microsoft hasn't listed one. The older eSIM API lists `DeviceManagementConfiguration.Read.All`, so I'd try that first in a test tenant. If it comes back 403, try another read scope before anything that can write. A 403 doesn't always mean a missing scope, though. In [the 403 that started Zero-Access](zero-access-origin-story.md) the permission was there and the per-site grant was missing.
+1. **The permission.** Microsoft hasn't listed one. The older eSIM API lists `DeviceManagementConfiguration.Read.All`, so I'd try that first in a test tenant. My lab call returned 200 with it, but my sign-in also held other Intune scopes, including write ones, so that doesn't prove it's enough on its own. If it comes back 403, try another read scope before anything that can write. A 403 doesn't always mean a missing scope, though. In [the 403 that started Zero-Access](zero-access-origin-story.md) the permission was there and the per-site grant was missing.
 2. **Personal data.** The response includes ICCID, IMEI, EID and phone numbers. Treat a raw export the way you'd treat any file of phone numbers, and keep only the columns you need.
 3. **Paging.** Follow `@odata.nextLink` until it runs out, or a large tenant's report will miss devices.
 4. **Beta drift.** Graph beta APIs can change. Keep it out of scheduled production automation unless it moves to v1.0, and re-check the property names when you rerun it. I'd approach it the same way I [audit any new Intune feature](intune-suite-read-only-audit.md), with something that can only read.
@@ -83,16 +84,17 @@ It's also useful if you already build reports from Graph. One paged list is easi
 
 ## A read-only export
 
-This pages through every status object and writes one CSV row per profile, plus one row for any status object with no profiles. It leaves out the ICCID, IMEI, MEID, EID and phone number, and it lists the profiles that report an error.
+This pages through every status object and writes one CSV row per profile, plus one row for any status object with no profiles. It leaves out the ICCID, IMEI, MEID, EID and phone number, and it lists the profiles that report an error. If Graph returns no status objects, it says so and doesn't write a CSV.
 
 ```powershell
 # Reads eSIM profile status from Graph beta and writes a CSV. Changes nothing in the tenant.
 # Microsoft hasn't published the permission yet. DeviceManagementConfiguration.Read.All is
 # what the older eSIM API uses, so it's a guess here. Change it with -Scope if it 403s.
 param(
-    [string]$Scope   = 'DeviceManagementConfiguration.Read.All',
+    [string]$Scope = 'DeviceManagementConfiguration.Read.All',
     [string]$OutFile = '.\esim-profile-status.csv'
 )
+
 Connect-MgGraph -Scopes $Scope -NoWelcome
 
 $uri = 'https://graph.microsoft.com/beta/deviceManagement/deviceESimStatuses'
@@ -107,8 +109,10 @@ while ($uri) {
 $rows = foreach ($s in $statuses) {
     $profiles = @($s.eSimProfiles | Where-Object { $_ })
     if ($profiles.Count -eq 0) {
-        [pscustomobject]@{ StatusId = $s.id; LastSync = $s.lastSyncDateTime; Label = $null; Carrier = $null
-            State = 'no profiles'; Active = $null; ErrorDetail = $null; DownloadError = $null }
+        [pscustomobject]@{
+            StatusId = $s.id; LastSync = $s.lastSyncDateTime; Label = $null; Carrier = $null
+            State = 'no profiles'; Active = $null; ErrorDetail = $null; DownloadError = $null
+        }
         continue
     }
     foreach ($p in $profiles) {
@@ -126,19 +130,42 @@ $rows = foreach ($s in $statuses) {
 }
 
 "Status objects: $($statuses.Count). CSV rows: $(@($rows).Count)."
+
+if ($statuses.Count -eq 0) {
+    'Graph returned no eSIM status objects, so there was nothing to check. No CSV written.'
+    return
+}
+
 $failed = $rows | Where-Object {
     $_.State -eq 'error' -or
     ($_.ErrorDetail -and $_.ErrorDetail -ne 'none') -or
     ($_.DownloadError -and $_.DownloadError -ne 'none')
 }
-if ($failed) { $failed | Sort-Object State, ErrorDetail, DownloadError | Format-Table StatusId, LastSync, Label, State, ErrorDetail, DownloadError -AutoSize }
-else { 'No profile reports an error.' }
+if ($failed) {
+    $failed | Sort-Object State, ErrorDetail, DownloadError |
+        Format-Table StatusId, LastSync, Label, State, ErrorDetail, DownloadError -AutoSize
+} else {
+    'No profile reports an error.'
+}
+
 $rows | Export-Csv -Path $OutFile -NoTypeInformation
 ```
 
 It needs only the `Microsoft.Graph.Authentication` module. Graph normally returns enum values as their names, such as `installed` or `none`, and the filter assumes that.
 
-I haven't run this yet, either against a tenant or against mocked responses. I checked the path, every property name and the enum values against the Graph beta metadata on 21 December 2026. Run it in a test tenant first and look at the CSV before you trust the error list.
+I ran the first version of this script in my lab tenant on 21 December 2026, with PowerShell 7.7.1 and Microsoft.Graph.Authentication 2.42.0. The endpoint answered 200 with an empty list, because my lab has no eSIM data to report. I also ran it against mocked responses. Paging, the row per profile, the error list and leaving out the identifiers all worked there, and a mocked 403 stopped it before it wrote a CSV. I still haven't seen it return a real eSIM profile, so compare the CSV with a device you know before you trust the error list.
+
+The lab run doesn't settle the permission question. My sign-in had other Intune scopes from earlier tests, write ones included, so I can't say `DeviceManagementConfiguration.Read.All` is enough on its own.
+
+The first version printed "No profile reports an error." when there was nothing to check, and wrote an empty CSV. So I added the empty-result check after the lab run, and I've only run that check against mocked responses. Save the script as a `.ps1` file and run that. If you paste it into a console, `return` may not stop the lines after it, and you'd still get an empty CSV. PowerShell 7.7.1 also warns that `-NoTypeInformation` is obsolete. You can ignore it. The switch is still there for Windows PowerShell 5.1.
+
+![PowerShell output from the lab tenant: GET deviceESimStatuses returned HTTP 200 with 0 status objects, PowerShell warned that NoTypeInformation is obsolete, the script printed No profile reports an error, and the CSV was 0 bytes](../../assets/img/media/esim-status-01-live-result.webp){ width="1732" height="210" loading=lazy }
+
+First version of the script in my lab tenant: the endpoint answers 200 with an empty list.
+
+![PowerShell output against mocked responses: 4 status objects and 5 CSV rows, three profiles listed with errors, and every check passed, including no ICCID, IMEI or phone number in the CSV](../../assets/img/media/esim-status-02-mock-result.webp){ width="832" height="321" loading=lazy }
+
+The same script against mocked responses. These are not real devices.
 
 ## Questions people ask
 
@@ -146,7 +173,7 @@ I haven't run this yet, either against a tenant or against mocked responses. I c
 A Graph beta endpoint, GET /deviceManagement/deviceESimStatuses, that lists eSIM profile status across an Intune tenant. Each object holds an eSimProfiles collection with each profile's state, its download and install errors, and its identifiers. Microsoft lists it for Windows.
 
 **Which permission does deviceESimStatuses need?**
-Microsoft hasn't published one as of 21 December 2026. The older eSIM activation code pool API lists DeviceManagementConfiguration.Read.All, so I'd try that first in a test tenant.
+Microsoft hasn't published one as of 21 December 2026. The older eSIM activation code pool API lists DeviceManagementConfiguration.Read.All, so I'd try that first in a test tenant. My lab call returned 200 with it, but my sign-in also held other Intune scopes, so that doesn't confirm it's enough on its own.
 
 **Can I create or delete eSIM profiles with deviceESimStatuses?**
 No. Microsoft says the API doesn't create, update or delete eSIM profiles. It only reads status.
@@ -181,7 +208,7 @@ Yes. Each profile can include the ICCID, IMEI, MEID, EID and phone number. My sc
       "name": "Which permission does deviceESimStatuses need?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Microsoft hasn't published one as of 21 December 2026. The older eSIM activation code pool API lists DeviceManagementConfiguration.Read.All, so I'd try that first in a test tenant."
+        "text": "Microsoft hasn't published one as of 21 December 2026. The older eSIM activation code pool API lists DeviceManagementConfiguration.Read.All, so I'd try that first in a test tenant. My lab call returned 200 with it, but my sign-in also held other Intune scopes, so that doesn't confirm it's enough on its own."
       }
     },
     {
@@ -214,4 +241,4 @@ Yes. Each profile can include the ICCID, IMEI, MEID, EID and phone number. My sc
 
 ---
 
-*Everything here comes from Microsoft Learn and the Microsoft Graph beta metadata as of 21 December 2026. I haven't run the script against a tenant or against mocked responses, and `deviceESimStatuses` is a Graph beta endpoint, which can change. Synthetic values only. Independent content, not affiliated with, sponsored by, or endorsed by Microsoft. Microsoft, Microsoft Intune, Microsoft Graph, Microsoft Learn, GitHub, Windows and PowerShell are trademarks of the Microsoft group of companies.*
+*The API details come from Microsoft Learn and the Microsoft Graph beta metadata as of 21 December 2026. I ran the first version of the script in my lab tenant, which had no eSIM data, and against mocked responses. I've only run the empty-result check in this version against mocked responses. `deviceESimStatuses` is a Graph beta endpoint, which can change. Synthetic values only. Independent content, not affiliated with, sponsored by, or endorsed by Microsoft. Microsoft, Microsoft Intune, Microsoft Graph, Microsoft Learn, GitHub, Windows and PowerShell are trademarks of the Microsoft group of companies.*
