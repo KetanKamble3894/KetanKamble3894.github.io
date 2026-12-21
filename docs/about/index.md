@@ -42,7 +42,7 @@ Microsoft Intune · Microsoft Entra ID · Microsoft Graph (v1.0 + beta) · Windo
 
 ## Certifications & continued learning
 
-On the Microsoft side I earned the two associate certifications for endpoint and identity in 2024: MD-102 and SC-300.
+On the Microsoft side I earned the two associate certifications for endpoint and identity in 2024: MD-102 and SC-300. In December 2026 I also earned Claude Certified Architect - Foundations from Anthropic, which ties in with the AI agent and MCP posts on this site.
 
 <div class="cert-grid">
   <div class="cert">
@@ -54,6 +54,11 @@ On the Microsoft side I earned the two associate certifications for endpoint and
     <span class="cert-code">SC-300</span>
     <span class="cert-name">Microsoft Certified: Identity and Access Administrator Associate</span>
     <span class="cert-sub">Entra ID identity, access management and hybrid identity.</span>
+  </div>
+  <div class="cert">
+    <span class="cert-code">Anthropic</span>
+    <span class="cert-name">Claude Certified Architect - Foundations</span>
+    <span class="cert-sub">Earned December 2026, valid until December 2027. <a href="https://www.credly.com/badges/0bd92357-ecf2-45d4-98f3-fd957bde1892" target="_blank" rel="noopener">Verify on Credly</a>.</span>
   </div>
 </div>
 
