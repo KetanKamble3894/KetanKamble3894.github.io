@@ -3,7 +3,7 @@ title: "Ignite 2026 GA vs preview: Intune and Entra"
 description: "What Ignite 2026 made generally available for Intune, Windows 365, Defender and Entra admins, what's still preview, and a short plan for next week."
 date:
   created: 2026-11-20
-  updated: 2026-12-17
+  updated: 2026-12-21
 slug: ignite-2026-ga-vs-preview-admins
 ga_watch: "The items under Still in preview after Ignite 2026 (Book of News and each product's what's new)"
 draft: false
@@ -40,7 +40,7 @@ Four items are generally available now, according to the Book of News: Windows 3
 
 ### Windows 365 context-based redirections
 
-You can now allow or restrict clipboard, drive, printer and USB redirection per connection, depending on how trusted that connection is, using Microsoft Entra authentication context. According to the Windows 365 blog it's GA in Azure Virtual Desktop too.
+You can now allow or restrict clipboard, drive, printer and USB redirection per connection, depending on how trusted that connection is, using Microsoft Entra authentication context. According to the Windows 365 blog it's GA in Azure Virtual Desktop too. In Intune you set it in Remote Connection Experience, one of the Cloud PC Settings objects, which can now target All devices. I covered those in [Cloud PC Settings for All users and All devices](windows-365-cloud-pc-settings-all-users.md).
 
 ### Defender runtime protection for local AI agents on Windows
 
@@ -48,7 +48,7 @@ Microsoft lists two kinds of protection. Agent-native protection covers Claude C
 
 Before you switch it on, read Microsoft's AI agent support matrix. It still labels the Windows runtime protection tables as preview, which doesn't match the Book of News, and it says an agent being supported doesn't mean protection is enabled on the device. Network inspection also doesn't cover agents that use certificate pinning or HTTP/3, so start in Audit.
 
-Local agent discovery in Defender is generally available on supported Windows and macOS devices, and it shows which agents sit on which device and user before you block anything. Discovery on Linux and under Windows Subsystem for Linux is still preview, and Linux was added to the support matrix on 16 December. If you want that list outside the Defender portal, my [read-only local AI agent inventory](local-ai-agent-inventory.md) builds the same kind of list from a script.
+Local agent discovery in Defender is generally available on supported Windows and macOS devices, and it shows which agents sit on which device and user before you block anything. Discovery on Linux and under Windows Subsystem for Linux is still preview, and Linux was added to the support matrix on 16 December. If you want that list outside the Defender portal, my [read-only local AI agent inventory](local-ai-agent-inventory.md) builds the same kind of list from a script. Global Secure Access has its own agent discovery preview that builds the list from network traffic instead, which I wrote up in [Global Secure Access AI agent discovery](entra-gsa-ai-agent-discovery.md).
 
 ### Agent 365 plugins and skills governance
 
