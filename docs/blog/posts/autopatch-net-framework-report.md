@@ -4,7 +4,7 @@ title_suffix: false
 description: "Windows Autopatch .NET Framework updates report: what it shows, how to read it and which devices need action first. Written for admins who run Autopatch."
 date:
   created: 2026-12-03
-  updated: 2026-12-07
+  updated: 2026-12-21
 slug: windows-autopatch-net-framework-updates-report
 draft: false
 comments: true
@@ -55,6 +55,8 @@ Scope tags and role-based access control apply to the report too. If your role c
 With that filter on, I'd start with Needs review. Some of those releases will be held on purpose and some just never got approved, and you want to know which is which. Then look at Failed and check the Alerts and Last scan time columns, because a device that hasn't scanned in weeks has a different problem from one with an install error. If it hasn't checked in to Intune lately either, it may be one of the [devices no one owns anymore](device-hygiene.md).
 
 Last, clear the filter and look for Windows 11 devices where Quality update policy shows None. They aren't in any quality update policy, so Autopatch doesn't manage their .NET Framework updates and their own Windows Update settings decide what they get. A device you've just removed from its last policy stays enrolled in Autopatch for 24 hours before its own settings take over.
+
+Another Autopatch change is coming. Microsoft is retiring the Client Broker app, and the Remove button in Intune doesn't take it off devices straight away. An app update planned for shortly after 1 February 2027 should. I covered what to check in [Autopatch Client Broker retirement](autopatch-client-broker-retirement.md).
 
 ## When a device is in more than one policy
 

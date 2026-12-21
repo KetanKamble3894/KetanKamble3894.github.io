@@ -4,7 +4,7 @@ title_suffix: false
 description: "AI agent discovery in Entra Global Secure Access is in preview. What it finds, what local agents need (TLS inspection, Defender) and a read-only client check."
 date:
   created: 2026-12-10
-  updated: 2026-12-17
+  updated: 2026-12-21
 slug: entra-gsa-ai-agent-discovery
 ga_watch: "Agent and agent risk discovery (Global Secure Access), public preview in the October 2026 Entra what's new"
 draft: false
@@ -44,7 +44,7 @@ Here's what you'll see in it:
 
 - Shadow local agents: known agents from the agent catalog that aren't registered in your directory. Microsoft's examples of local agents include GitHub Copilot CLI, Cursor, Ollama Desktop and Claude Code.
 - Cloud agents: agents that run in Microsoft Copilot Studio. They only appear once the Copilot Studio integration with Global Secure Access is on, and each one has its own agent ID.
-- Agentic traffic: traffic that behaves like an agent, such as calls to an MCP server or a large language model, but doesn't match a known agent type. That's how agents outside the Microsoft Agent 365 catalog can show up, including custom-built ones. It's the bucket I'd look at first.
+- Agentic traffic, which Microsoft now also calls unclassified agents: traffic that behaves like an agent, such as calls to an MCP server or a large language model, but doesn't match a known agent type. That's how agents outside the Microsoft Agent 365 catalog can show up, including custom-built ones. It's the bucket I'd look at first.
 
 Each row is an agent type. You get the platform (`clientPlatform` for a local agent, `aiAgentPlatform` for a cloud agent), whether Microsoft Agent 365 manages it, and the usual counts: transactions, users, devices, destinations, bytes sent and received, and first and last access. You can drill into users, devices or destinations. From a row you can also jump to the traffic logs filtered to that agent type, or download the whole list.
 
