@@ -1,0 +1,51 @@
+---
+title: "Windows enrollment atlas: I break Intune enrollment on purpose"
+title_suffix: false
+description: "Windows enrollment atlas: a lab series where I break Intune enrollment one cause at a time and record what the screen, the event logs and the portal show."
+date:
+  created: 2026-12-23
+slug: intune-enrollment-atlas
+tested: lab
+draft: false
+comments: true
+categories:
+  - Behind the portal
+  - Intune
+tags:
+  - Intune
+  - Windows enrollment
+---
+
+# Windows enrollment atlas: I break Intune enrollment on purpose
+
+![Banner: Windows enrollment atlas. I break Intune enrollment on purpose in my lab, one cause per part, and record what the screen, the event logs and the portal show](../../assets/img/banners/intune-enrollment-atlas.webp){ .post-cover width="1200" height="630" fetchpriority=high }
+
+When Windows enrollment fails, the error on the user's screen rarely names the real cause, and the docs list error codes without showing you what each failure looks like end to end. So I'm breaking enrollment on purpose in my lab tenant, one cause per post, and writing down what I actually see.
+
+<!-- more -->
+
+## How every part works
+
+Every part starts from the same clean Windows 11 VM checkpoint. I change one thing in the tenant, sign in at OOBE and collect:
+
+- what the user sees on screen
+- `dsregcmd` and the enrollment event logs inside the VM
+- what Entra and Intune record, through the portal and a read-only Graph script
+- whether the enrollment failures report shows anything
+
+Every part compares against the same baseline: a licensed user in scope, which joins Entra and enrolls in Intune in about four seconds with nothing in the failures report.
+
+Each part says what Microsoft's docs say should happen, what happened in my lab, and what to check in your own tenant. It's one trial tenant, so treat every result as something I saw in my lab and test it in yours.
+
+## The parts
+
+| Part | What I break | Status |
+|---|---|---|
+| 1 | [The user has no Intune licence](intune-enrollment-atlas-part-1-unlicensed-user.md) | Live |
+| 2 | The user isn't in the MDM user scope | Coming next |
+
+Tested a failure I haven't covered, or seen a different result? Tell me in the comments and I'll try it in the lab.
+
+---
+
+*A lab series in my personal tenant. Each part says when and how it was tested. Independent content, not affiliated with, sponsored by, or endorsed by Microsoft. Microsoft, Microsoft Intune, Microsoft Entra, Microsoft Graph, Windows and Windows 11 are trademarks of the Microsoft group of companies.*
