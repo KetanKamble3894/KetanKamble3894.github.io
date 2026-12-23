@@ -4,7 +4,7 @@ title_suffix: false
 description: "I deleted the same BitLocker VM from Intune twice, plain and then with Autopilot. BitLocker suspended both times. Only the plain one was soft-deleted in Entra."
 date:
   created: 2026-12-15
-  updated: 2026-12-17
+  updated: 2026-12-23
 slug: intune-delete-bitlocker-entra-soft-delete
 tested: lab
 draft: false
@@ -311,6 +311,7 @@ Not in my test. The VM stayed unjoined and BitLocker stayed suspended. The resto
 - [The devices no one owns anymore](device-hygiene.md)
 - [Governing Intune device wipes with Multi Admin Approval](maa-wipe-retire-governance.md)
 - [Graph 412 Precondition Failed: Intune MAA](multi-admin-approval-graph-api.md)
+- [Can an unlicensed user enroll in Intune? Enrollment atlas, part 1](intune-enrollment-atlas-part-1-unlicensed-user.md), tested on the same VM
 
 ## Sources
 
