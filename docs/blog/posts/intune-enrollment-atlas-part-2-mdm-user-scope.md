@@ -4,9 +4,9 @@ title_suffix: false
 description: "Device in Entra but not in Intune? In my lab, a licensed user outside the MDM user scope joined Entra at OOBE and never enrolled, with no error. Atlas, part 2."
 date:
   created: 2026-12-24
-  updated: 2026-12-24
+  updated: 2026-12-25
 slug: intune-enrollment-mdm-user-scope
-tested: lab
+tested: lab-tenant
 draft: false
 comments: true
 categories:
@@ -218,7 +218,7 @@ For each hit, check the primary user against your MDM user scope group first. In
 
 ## What I haven't tested
 
-Scope set to **None**, scope **All**, adding the user back to the scope group afterwards to see if the device enrolls on its own, hybrid join, Autopilot, and whether a Conditional Access policy that requires a compliant device stops these devices at sign-in. If you've watched any of those, tell me in the comments.
+Scope set to **None**, scope **All**, adding the user back to the scope group afterwards to see if the device enrolls on its own, hybrid join, Autopilot, and whether a Conditional Access policy that requires a compliant device stops these devices at sign-in. If you've watched any of those, tell me on LinkedIn.
 
 ## Questions people ask
 
@@ -236,7 +236,7 @@ Not on its own. In my test it said Microsoft Intune for a device that wasn't enr
 
 ## Next part
 
-[Part 3](intune-enrollment-atlas-part-3-platform-restriction.md): Intune error 80180014 when a platform restriction blocks Windows.
+[Part 3](intune-enrollment-atlas-part-3-platform-restriction.md): Intune error 80180014 at OOBE.
 
 ## Sources
 

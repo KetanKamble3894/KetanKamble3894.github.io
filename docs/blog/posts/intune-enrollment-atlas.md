@@ -4,9 +4,9 @@ title_suffix: false
 description: "Windows enrollment atlas: a lab series where I break Intune enrollment one cause at a time and record what the screen, the event logs and the portal show."
 date:
   created: 2026-12-23
-  updated: 2026-12-24
+  updated: 2026-12-25
 slug: intune-enrollment-atlas
-tested: lab
+tested: lab-tenant
 draft: false
 comments: true
 categories:
@@ -44,9 +44,9 @@ Each part says what Microsoft's docs say should happen, what happened in my lab,
 |---|---|---|
 | 1 | [The user has no Intune licence](intune-enrollment-atlas-part-1-unlicensed-user.md) | Live |
 | 2 | [The user isn't in the MDM user scope](intune-enrollment-atlas-part-2-mdm-user-scope.md) | Live |
-| 3 | [Windows blocked by a device platform restriction](intune-enrollment-atlas-part-3-platform-restriction.md) | Live |
+| 3 | [Windows blocked by a device platform restriction (80180014)](intune-enrollment-atlas-part-3-platform-restriction.md) | Live |
 
-Tested a failure I haven't covered, or seen a different result? Tell me in the comments and I'll try it in the lab.
+Tested a failure I haven't covered, or seen a different result? Tell me on LinkedIn and I'll try it in the lab.
 
 ---
 
