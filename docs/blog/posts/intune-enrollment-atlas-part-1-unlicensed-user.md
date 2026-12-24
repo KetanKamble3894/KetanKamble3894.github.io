@@ -143,7 +143,7 @@ It's one trial tenant on one Windows build. Test it in yours before you build an
 
 ## What I'd check in your tenant
 
-- **Offboarding.** If your leaver or contractor process removes the licence and expects that to stop new enrollments, try it with a test account. Taking the user out of MDM scope is the control I'd rely on.
+- **Offboarding.** If your leaver or contractor process removes the licence and expects that to stop new enrollments, try it with a test account. Taking the user out of the MDM user scope stopped enrollment in my [part 2](intune-enrollment-atlas-part-2-mdm-user-scope.md) test.
 - **Enrolled devices of unlicensed users.** The Troubleshoot pane shows "Not Intune licensed" right next to the device count. A report of managed devices whose primary user has no Intune service plan is worth having. My read-only [licence gap collector](license-compliance.md) builds one for corporate Windows devices.
 - **Device-targeted policy.** In my test it reached the unlicensed user's device, BitLocker included. Don't assume an unlicensed user's device is unmanaged.
 - **The error your users actually see.** My blocked user got the MDM terms of use screen with `invalid_client` and "failed to authenticate user". Microsoft lists a missing licence and a wrong MDM terms of use URL as causes. I'd also check MDM scope.
@@ -168,7 +168,7 @@ I don't know. It might be a grace period by design. What I can say is that remov
 
 ## Next part
 
-Part 2: a licensed user who isn't in the MDM user scope.
+[Part 2](intune-enrollment-atlas-part-2-mdm-user-scope.md): a licensed user who isn't in the MDM user scope.
 
 ## Sources
 
