@@ -19,7 +19,7 @@ tags:
 
 # Windows enrollment atlas: I break Intune enrollment on purpose
 
-![Banner: Windows enrollment atlas. I break Intune enrollment on purpose in my lab, one cause per part, and record what the screen, the event logs and the portal show](../../assets/img/banners/intune-enrollment-atlas.webp){ .post-cover width="1200" height="630" fetchpriority=high }
+![Banner: Windows enrollment atlas. I break Intune enrollment on purpose in my lab, one cause per part, and record what the screen, the event logs and the portal show. Part 1: unlicensed user, Part 2: MDM user scope, Part 3: platform block](../../assets/img/banners/intune-enrollment-atlas.webp){ .post-cover width="1200" height="630" fetchpriority=high }
 
 When Windows enrollment fails, the error on the user's screen rarely names the real cause, and the docs list error codes without showing you what each failure looks like end to end. So I'm breaking enrollment on purpose in my lab tenant, one cause per post, and writing down what I actually see.
 
@@ -44,6 +44,7 @@ Each part says what Microsoft's docs say should happen, what happened in my lab,
 |---|---|---|
 | 1 | [The user has no Intune licence](intune-enrollment-atlas-part-1-unlicensed-user.md) | Live |
 | 2 | [The user isn't in the MDM user scope](intune-enrollment-atlas-part-2-mdm-user-scope.md) | Live |
+| 3 | [Windows blocked by a device platform restriction](intune-enrollment-atlas-part-3-platform-restriction.md) | Live |
 
 Tested a failure I haven't covered, or seen a different result? Tell me in the comments and I'll try it in the lab.
 

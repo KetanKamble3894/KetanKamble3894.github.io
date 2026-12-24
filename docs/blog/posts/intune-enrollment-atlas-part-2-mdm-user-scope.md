@@ -4,6 +4,7 @@ title_suffix: false
 description: "Device in Entra but not in Intune? In my lab, a licensed user outside the MDM user scope joined Entra at OOBE and never enrolled, with no error. Atlas, part 2."
 date:
   created: 2026-12-24
+  updated: 2026-12-24
 slug: intune-enrollment-mdm-user-scope
 tested: lab
 draft: false
@@ -235,7 +236,7 @@ Not on its own. In my test it said Microsoft Intune for a device that wasn't enr
 
 ## Next part
 
-Part 3 goes on the [series page](intune-enrollment-atlas.md) once I've run it.
+[Part 3](intune-enrollment-atlas-part-3-platform-restriction.md): Intune error 80180014 when a platform restriction blocks Windows.
 
 ## Sources
 
