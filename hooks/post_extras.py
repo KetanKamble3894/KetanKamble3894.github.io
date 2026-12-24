@@ -5,7 +5,7 @@ Two small site-wide extras for blog posts.
    ``<!-- more -->`` marker, or the H1 if there's no marker). Microsoft changes
    posts default to ``docs`` (no label shown), every other post defaults to ``lab``. A post can
    override it with front matter
-   ``tested: lab | mock | docs | docs-mock | pattern``.
+   ``tested: lab | lab-tenant | mock | docs | docs-mock | pattern``.
 
 2. The homepage "Latest writing" cards and post count are generated from the
    real posts at build time, so the homepage can't drift from the blog again.
@@ -22,6 +22,8 @@ log = logging.getLogger("mkdocs.hooks.post_extras")
 
 LABELS = {
     "lab": "Built in my personal lab. Examples use synthetic data.",
+    # Lab series run with real test accounts in the lab tenant (enrollment atlas).
+    "lab-tenant": "Built in my personal lab. Test accounts in my lab tenant.",
     "mock": "Built in my personal lab with synthetic data. The script has only "
             "run against mocked Graph responses so far.",
     # Microsoft changes posts ("docs", "docs-mock") get no label: each one

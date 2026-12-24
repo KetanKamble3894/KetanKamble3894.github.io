@@ -4,8 +4,9 @@ title_suffix: false
 description: "Intune error 80180014 at OOBE: in my lab a Windows platform restriction blocked enrollment. The device joined Entra, then unjoined 5 seconds later. Part 3."
 date:
   created: 2026-12-24
+  updated: 2026-12-25
 slug: intune-enrollment-80180014-platform-restriction
-tested: lab
+tested: lab-tenant
 draft: false
 comments: true
 categories:
@@ -118,7 +119,7 @@ Three minutes after the block, Intune's enrollment failures report had nothing. 
 
 ## What I haven't tested
 
-Company Portal enrollment with the same restriction, the personal-device block (a separate setting), a version range instead of a full block, Autopilot, and what happens if the user clicks **Try again** after the restriction is removed. If you've seen any of those, tell me in the comments.
+Company Portal enrollment with the same restriction, the personal-device block (a separate setting), a version range instead of a full block, Autopilot, and what happens if the user clicks **Try again** after the restriction is removed. If you've seen any of those, tell me on LinkedIn.
 
 ## Questions people ask
 
