@@ -3,7 +3,7 @@ title: "Error 801c03ed at OOBE: when Entra join is limited to selected users"
 title_suffix: false
 description: "Entra join limited to selected users stopped a Windows device at OOBE with 801c03ed. No device object, no Intune entry, and a sign-in log that says Success. Enrollment atlas, part 4."
 date:
-  created: 2026-12-28
+  created: 2026-12-25
 slug: intune-enrollment-801c03ed-entra-join-restricted
 tested: lab-tenant
 draft: false
