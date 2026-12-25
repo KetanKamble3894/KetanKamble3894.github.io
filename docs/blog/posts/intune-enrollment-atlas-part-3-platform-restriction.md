@@ -137,7 +137,7 @@ Yes, as "Device platform blocked", but not straight away. It was empty after 3 m
 
 ## Next part
 
-Part 4 goes on the [series page](intune-enrollment-atlas.md) once I've run it.
+[Part 4](intune-enrollment-atlas-part-4-entra-join-restricted.md): error 801c03ed at OOBE when Entra join is limited to selected users.
 
 ## Sources
 
