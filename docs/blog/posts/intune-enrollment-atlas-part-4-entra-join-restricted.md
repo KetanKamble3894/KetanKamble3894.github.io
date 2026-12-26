@@ -4,6 +4,7 @@ title_suffix: false
 description: "Entra join limited to selected users stopped a Windows device at OOBE with 801c03ed. No device object, no Intune entry, and a sign-in log that says Success. Enrollment atlas, part 4."
 date:
   created: 2026-12-25
+  updated: 2026-12-27
 slug: intune-enrollment-801c03ed-entra-join-restricted
 tested: lab-tenant
 draft: false
@@ -128,7 +129,7 @@ No. The user's sign-ins showed Success. The join was refused after the sign-in.
 
 ## Next part
 
-That's the fourth failure in this series. The [series page](intune-enrollment-atlas.md) lists all of them.
+[Part 5](intune-enrollment-atlas-part-5-block-personal-windows.md): blocking personal Windows devices also blocked Entra join at OOBE until the device was in Autopilot.
 
 ## Sources
 
