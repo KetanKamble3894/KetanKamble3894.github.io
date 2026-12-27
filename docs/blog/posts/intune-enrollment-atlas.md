@@ -34,7 +34,7 @@ Every part starts from the same clean Windows 11 VM checkpoint. I change one thi
 - what Entra and Intune record, through the portal and a read-only Graph script
 - whether the enrollment failures report shows anything
 
-Every part compares against the same baseline: a licensed user in scope, which joins Entra and enrolls in Intune in about four seconds with nothing in the failures report.
+Every part compares against the same baseline: a licensed user in scope, who joins Entra and enrolls in Intune in about four seconds with nothing in the failures report.
 
 Each part says what Microsoft's docs say should happen, what happened in my lab, and what to check in your own tenant. It's one trial tenant, so treat every result as something I saw in my lab and test it in yours.
 

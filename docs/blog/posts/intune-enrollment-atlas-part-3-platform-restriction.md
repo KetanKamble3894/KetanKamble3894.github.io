@@ -28,7 +28,7 @@ Parts 1 and 2 of this series were mostly about failures nobody sees. In this one
 
 This is part 3 of my Windows enrollment atlas, where I break Windows enrollment in my lab tenant one cause at a time. The [series page](intune-enrollment-atlas.md) has every part, and [part 1](intune-enrollment-atlas-part-1-unlicensed-user.md) explains the lab.
 
-In my lab, a Windows device platform restriction set to **Block** stopped the user at OOBE with error **80180014**. Behind the screen, the device had already joined Entra, and Windows unjoined it again five seconds later. Entra's device list ends up empty. The audit log, the Enrollment event log and, after a delay, the enrollment failures report show what happened.
+In my lab, a Windows device platform restriction set to **Block** stopped the user at OOBE with error **80180014**. Behind the screen, the device had already joined Entra, and Windows unjoined it again 5 seconds later. Entra's device list ends up empty. The audit log, the Enrollment event log and, after a delay, the enrollment failures report show what happened.
 
 ## How I tested
 
@@ -103,11 +103,11 @@ If a user calls about this and you search Entra for their device, you won't find
 
 ## The enrollment failures report, eventually
 
-Three minutes after the block, Intune's enrollment failures report had nothing. About eighteen minutes after, it did:
+Three minutes after the block, Intune's enrollment failures report had nothing. About 18 minutes after, it did:
 
 ![Intune enrollment failures: 24 December 11:32 PM, Device platform blocked, Windows10, Microsoft Entra Join](../../assets/img/media/atlas-3-08-enrollment-failures-platform-blocked.webp){ width="1106" height="182" loading=lazy }
 
-**Device platform blocked**, Windows10, enrollment method **Microsoft Entra Join**, the right user and time. That's the first time in this series the report showed anything. Parts 1 and 2 never got an entry, not even the never-licensed user who was blocked at OOBE in part 1.
+**Device platform blocked**, Windows10, enrollment method **Microsoft Entra Join**, the right user and time. That's the first time in this series the report showed anything. Parts 1 and 2 never got an entry, not even for the never-licensed user who was blocked at OOBE in part 1.
 
 ## What I'd check in your tenant
 
@@ -127,7 +127,7 @@ Company Portal enrollment with the same restriction, the personal-device block (
 In my lab it came from a Windows device platform restriction set to Block for that user's group. Microsoft's troubleshooting page lists the same code for Windows MDM enrollment being disabled.
 
 **Does the device stay joined to Entra?**
-No. It joined, then Windows unjoined it five seconds later. Entra's audit log shows both.
+No. It joined, then Windows unjoined it 5 seconds later. Entra's audit log shows both.
 
 **Which event log shows the failure?**
 `Microsoft-Windows-DeviceManagement-Enterprise-Diagnostics-Provider/Enrollment`, event 71. The Admin log next to it had nothing.
@@ -161,7 +161,7 @@ Yes, as "Device platform blocked", but not straight away. It was empty after 3 m
       "name": "Does the device stay joined to Entra?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. It joined, then Windows unjoined it five seconds later. Entra's audit log shows both."
+        "text": "No. It joined, then Windows unjoined it 5 seconds later. Entra's audit log shows both."
       }
     },
     {

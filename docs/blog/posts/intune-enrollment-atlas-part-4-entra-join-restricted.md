@@ -107,7 +107,7 @@ That fits with everything else here. The device never reached Intune, so Intune 
 - **Read the Server message.** In my test it named the reason exactly. Ask users for a photo of the whole screen, not just the code.
 - **Match the correlation ID** to event 204 in `User Device Registration/Admin` on the device. In my test they were the same value.
 - **Don't expect traces in Entra or Intune.** No device object, nothing in the device audit log for the attempt, nothing in Intune's failures report, and sign-ins that show Success.
-- **Remember it's tenant-wide.** Changing this setting affects every Entra join in the tenant, including admins.
+- **Remember it's tenant-wide.** Changing this setting affects every Entra join in the tenant, including joins by admins.
 
 ## What I haven't tested
 

@@ -1,5 +1,5 @@
 ---
-title: "Intune 'block personal' blocked my Entra join until Autopilot"
+title: 'Intune "block personal" blocked my Entra join until Autopilot'
 title_suffix: false
 description: "Blocking personally owned Windows devices in Intune also stopped a normal Entra join at OOBE in my lab. The screen said 'not supported'. Autopilot registration let it through."
 date:

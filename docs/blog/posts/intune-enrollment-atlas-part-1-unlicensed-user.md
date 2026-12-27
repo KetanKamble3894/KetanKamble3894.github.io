@@ -56,7 +56,7 @@ On 15 December the licensed user went through OOBE on the clean checkpoint. Entr
 
 I removed E5 from `jv-test-enroll-x` on 15 December and left it alone for five days. On 20 December I restored the VM and signed in as that user at OOBE.
 
-No error. It asked me to register Authenticator, I did, the privacy screens came, then the desktop. Entra registered the device at 21:02:17 UTC, Intune enrolled it at 21:02:21 UTC.
+No error. It asked me to register Authenticator, I did, the privacy screens came, then the desktop. Entra registered the device at 21:02:17 UTC and Intune enrolled it at 21:02:21 UTC.
 
 First I made sure the licence really was gone. Graph `licenseDetails` for the user returns nothing:
 
