@@ -69,7 +69,7 @@ The device log says the same. `DeviceManagement-Enterprise-Diagnostics-Provider/
 
 ![Enrollment event log: event 71 MDM Enroll Failed, the MDM server doesn't support this platform or version](../../assets/img/media/atlas-5-03-runA-event-71.webp)
 
-One surprise in Entra: even this "device management only" path made a registered device for three seconds. The device audit log shows it registered at 22:49:11 and deleted at 22:49:14.
+One surprise in Entra: even this "device management only" path made a registered device for 3 seconds. The device audit log shows it registered at 22:49:11 and deleted at 22:49:14.
 
 ## Run B: Entra join at OOBE
 
@@ -125,7 +125,7 @@ The first time, the join failed with 801c03f2 and a "Resource ... does not exist
 
 ## What I haven't tested
 
-Corporate device identifiers (Microsoft lists them as another way to mark a device corporate), a device enrollment manager account, provisioning packages, co-management, and Windows Autopilot device preparation. I also didn't check whether the Autopilot profile has to be assigned, or if registration alone is enough. If you've seen any of these, tell me on LinkedIn.
+Corporate device identifiers (Microsoft lists them as another way to mark a device corporate), a device enrollment manager account, provisioning packages, co-management and Windows Autopilot device preparation. I also didn't check whether the Autopilot profile has to be assigned or whether registration alone is enough. If you've seen any of these, tell me on LinkedIn.
 
 ## Questions people ask
 
