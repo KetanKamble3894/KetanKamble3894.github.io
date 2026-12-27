@@ -28,7 +28,7 @@ tags:
 
 This is part 2 of my Windows enrollment atlas, where I break Windows enrollment in my lab tenant one cause at a time. The [series page](intune-enrollment-atlas.md) has every part, and [part 1](intune-enrollment-atlas-part-1-unlicensed-user.md) explains the lab.
 
-In my lab, a licensed user who isn't in the MDM user scope signs in at OOBE, the device joins Entra, and that's it. The device never enrolled, and nothing showed up on screen or in Intune. The part that surprised me: Entra's MDM column for that device still said **Microsoft Intune**.
+In my lab, a licensed user who isn't in the MDM user scope signed in at OOBE, the device joined Entra, and that was it. The device never enrolled, and nothing showed up on screen or in Intune. The part that surprised me: Entra's MDM column for that device still said **Microsoft Intune**.
 
 ## How I tested
 
@@ -74,7 +74,7 @@ So there is no enrollment in that log, just Windows setting its own policy. If y
 
 The device never tried to enroll. That's the important bit: there's no failed enrollment to find, because there was no enrollment attempt.
 
-Two more things in that log. Windows Hello for Business didn't provision (event 360, "provisioning will not be launched"), and the AAD log has a few token broker errors (`0xCAA5001C`, `0xCAA90056`). I haven't dug into either, so I'm only noting them.
+Two more things in the logs. Windows Hello for Business didn't provision (event 360, "provisioning will not be launched"), and the AAD log has a few token broker errors (`0xCAA5001C`, `0xCAA90056`). I haven't dug into either, so I'm only noting them.
 
 One more thing I only found because my script failed. I tried to copy the logs off the VM disk from the host, and Windows refused: access denied. The disk was encrypted:
 
@@ -127,9 +127,9 @@ That's the other way round from my [device hygiene report](device-hygiene.md), w
 
 The script is read-only, only GET requests. I ran it in my lab on 24 December, the morning after this test.
 
-It flagged two devices, and left the third alone:
+It flagged two devices and left the third alone:
 
-- This VM, as **RejoinedSinceSync**: Entra registered it at 22:28 UTC on 23 December, Intune last heard from it at 15:38 UTC on 22 December. Note that `isManaged` on the Entra object was still **True**. That's the stale MDM value again, this time in Graph.
+- This VM, as **RejoinedSinceSync**: Entra registered it at 22:28 UTC on 23 December, and Intune last heard from it at 15:38 UTC on 22 December. Note that `isManaged` on the Entra object was still **True**. That's the stale MDM value again, this time in Graph.
 - The licensed user's device from 15 December, as **NoIntuneRecord**. I deleted its Intune record on 22 December to clean up, and the Entra object stayed behind.
 - Not flagged: the device from part 1 that's still enrolled and checking in.
 
@@ -206,7 +206,7 @@ For each hit, check the primary user against your MDM user scope group first. In
 ## What I'd check in your tenant
 
 - **Onboarding.** If MDM user scope is Some, being in that group is part of "the user is ready". In my test nothing told the user, or me, that they weren't.
-- **Don't trust one column.** Entra's MDM column said Intune for a device Intune had never seen tonight. Compare against Intune's own list.
+- **Don't trust one column.** Entra's MDM column said Intune for a device Intune hadn't seen tonight. Compare against Intune's own list.
 - **The device side.** `dsregcmd /status` with `AzureAdJoined : YES` and an empty `MdmUrl` is the quickest confirmation on a single machine.
 - **Side effects.** Windows Hello for Business didn't provision on this device in my test.
 
