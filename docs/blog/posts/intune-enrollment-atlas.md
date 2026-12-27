@@ -4,7 +4,7 @@ title_suffix: false
 description: "Windows enrollment atlas: a lab series where I break Intune enrollment one cause at a time and record what the screen, the event logs and the portal show."
 date:
   created: 2026-12-23
-  updated: 2026-12-28
+  updated: 2026-12-27
 slug: intune-enrollment-atlas
 tested: lab-tenant
 draft: false

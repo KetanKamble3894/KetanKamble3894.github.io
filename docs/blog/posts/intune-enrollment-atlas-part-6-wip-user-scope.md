@@ -3,7 +3,7 @@ title: "0x80192EE7 on Connect: a leftover WIP scope in Intune"
 title_suffix: false
 description: "In my lab, a user in the old WIP user scope couldn't add a work account from Settings: 0x80192EE7. With the scope set to None, the same Connect enrolled."
 date:
-  created: 2026-12-28
+  created: 2026-12-27
 slug: intune-enrollment-80192ee7-wip-user-scope
 tested: lab-tenant
 draft: false

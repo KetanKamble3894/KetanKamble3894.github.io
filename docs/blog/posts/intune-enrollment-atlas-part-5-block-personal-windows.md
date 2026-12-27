@@ -4,7 +4,7 @@ title_suffix: false
 description: "Blocking personally owned Windows devices in Intune also stopped a normal Entra join at OOBE in my lab. The screen said 'not supported'. Autopilot registration let it through."
 date:
   created: 2026-12-27
-  updated: 2026-12-28
+  updated: 2026-12-27
 slug: intune-enrollment-block-personal-windows-autopilot
 tested: lab-tenant
 draft: false
