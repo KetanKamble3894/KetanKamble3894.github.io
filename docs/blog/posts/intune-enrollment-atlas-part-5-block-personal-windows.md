@@ -45,6 +45,8 @@ The user was `jv-test-enroll-x`, licensed and in the MDM user scope. I gave that
 
 Runs A and B were on 25 December 2026, run C on 27 December. Times are Finland time (UTC+2).
 
+The "Set device registration policy" entries in the audit logs are my lab script writing the same saved device settings back before each run.
+
 ## What Microsoft says
 
 The [enrollment restrictions page](https://learn.microsoft.com/en-us/intune/device-enrollment/restrictions) says that when you block personal Windows devices, Intune only allows enrollments it sees as authorized for corporate use. Autopilot, GPO or co-management, provisioning packages and device enrollment manager accounts are on that list.
@@ -107,7 +109,7 @@ In Intune the device is there as **Corporate** and Compliant, and no new row app
 
 ![Intune Windows devices: DESKTOP-TJGVHBT, Intune, Corporate, Compliant](../../assets/img/media/atlas-5-09-intune-corporate-enrolled.webp)
 
-The profile status said "Not assigned" right after the import and "Assigned" when I checked again after the run. I didn't catch it at the moment of sign-in, so I can't say whether the profile played any part. What I can say is that the device was registered in Autopilot, and that was the only thing I changed from run B.
+The profile status said "Not assigned" right after the import and "Assigned" when I checked again after the run. I didn't catch it at the moment of sign-in, so I can't say whether the profile played any part. What I can say is that the device was registered in Autopilot. The only other difference from run B was that I'd deleted old records of earlier test devices on this VM first (more on that below).
 
 ### My first try at run C failed
 
