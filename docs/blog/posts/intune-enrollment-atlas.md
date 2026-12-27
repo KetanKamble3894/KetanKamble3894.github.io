@@ -19,7 +19,7 @@ tags:
 
 # Windows enrollment atlas: I break Intune enrollment on purpose
 
-![Banner: Windows enrollment atlas. I break Intune enrollment on purpose in my lab, one cause per part, and record what the screen, the event logs and the portal show. Part 1: unlicensed user, Part 2: MDM user scope, Part 3: platform block, Part 4: Entra join limited, Part 5: personal block](../../assets/img/banners/intune-enrollment-atlas.webp){ .post-cover width="1200" height="630" fetchpriority=high }
+![Banner: Windows enrollment atlas. I break Intune enrollment on purpose in my lab, one cause per part, and record what the screen, the event logs and the portal show. Part 1: unlicensed user, Part 2: MDM user scope, Part 3: platform block, Part 4: Entra join limited, Part 5: personal block, Part 6: WIP user scope](../../assets/img/banners/intune-enrollment-atlas.webp){ .post-cover width="1200" height="630" fetchpriority=high }
 
 When Windows enrollment fails, the error on the user's screen rarely names the real cause, and the docs list error codes without showing you what each failure looks like end to end. So I'm breaking enrollment on purpose in my lab tenant, one cause per post, and writing down what I actually see.
 
@@ -47,6 +47,7 @@ Each part says what Microsoft's docs say should happen, what happened in my lab,
 | 3 | [Windows blocked by a device platform restriction (80180014)](intune-enrollment-atlas-part-3-platform-restriction.md) | Live |
 | 4 | [801c03ed at OOBE - Entra join limited to selected users](intune-enrollment-atlas-part-4-entra-join-restricted.md) | Live |
 | 5 | [Block personal Windows devices - Entra join blocked until Autopilot](intune-enrollment-atlas-part-5-block-personal-windows.md) | Live |
+| 6 | [0x80192EE7 on Connect - leftover WIP user scope](intune-enrollment-atlas-part-6-wip-user-scope.md) | Live |
 
 Tested a failure I haven't covered, or seen a different result? Tell me on LinkedIn and I'll try it in the lab.
 

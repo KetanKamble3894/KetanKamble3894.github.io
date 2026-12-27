@@ -4,6 +4,7 @@ title_suffix: false
 description: "Blocking personally owned Windows devices in Intune also stopped a normal Entra join at OOBE in my lab. The screen said 'not supported'. Autopilot registration let it through."
 date:
   created: 2026-12-27
+  updated: 2026-12-27
 slug: intune-enrollment-block-personal-windows-autopilot
 tested: lab-tenant
 draft: false
@@ -143,7 +144,7 @@ Yes, in my lab. With the device registered in Autopilot and the block still on, 
 
 ## Next part
 
-That's the fifth failure in this series. The [series page](intune-enrollment-atlas.md) lists all of them.
+[Part 6](intune-enrollment-atlas-part-6-wip-user-scope.md): 0x80192EE7 when adding a work account from Settings, with a leftover WIP user scope.
 
 ## Sources
 
