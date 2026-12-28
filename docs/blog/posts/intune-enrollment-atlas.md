@@ -1,7 +1,7 @@
 ---
-title: "Windows enrollment atlas: I break Intune enrollment on purpose"
+title: "Intune Windows enrollment failures: causes I reproduced"
 title_suffix: false
-description: "Windows enrollment atlas: a lab series where I break Intune enrollment one cause at a time and record what the screen, the event logs and the portal show."
+description: "Intune Windows enrollment failures I reproduced in my lab, one cause per part, with what the screen, the event logs and the portal showed for each."
 date:
   created: 2026-12-23
   updated: 2026-12-27

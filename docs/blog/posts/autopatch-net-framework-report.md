@@ -47,7 +47,7 @@ Autopatch can't manage .NET Framework 3.5 updates through quality update policie
 
 Scope tags and role-based access control apply to the report too. If your role can't see everything, it shows "Some data is not available because of restricted permissions."
 
-## How to find and filter the report
+## How do I check .NET Framework updates in Windows Autopatch?
 
 1. In the Intune admin center, go to Reports > Windows Autopatch > Windows quality updates, open the Reports tab and select .NET Framework updates report. Pick a release from the .NET Framework release list and select Generate report.
 2. Set the Release applicability filter to Yes. That leaves devices that are in a quality update policy and on an OS build the update applies to.
