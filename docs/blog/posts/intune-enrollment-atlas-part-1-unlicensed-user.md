@@ -16,6 +16,10 @@ tags:
   - Intune
   - Windows enrollment
   - Microsoft Entra
+series: enrollment-atlas
+series_part: 1
+series_short: "Unlicensed user"
+series_result: "Licence removed: enrolled, no error. Never licensed: invalid_client"
 ---
 
 # Can an unlicensed user enroll in Intune? My lab says it depends

@@ -49,6 +49,19 @@ Each part says what Microsoft's docs say should happen, what happened in my lab,
 | 5 | [Block personal Windows devices - Entra join blocked until Autopilot](intune-enrollment-atlas-part-5-block-personal-windows.md) | Live |
 | 6 | [0x80192EE7 on Connect - leftover WIP user scope](intune-enrollment-atlas-part-6-wip-user-scope.md) | Live |
 
+## Errors I've reproduced
+
+The same code can come from different causes, so the third column is what told them apart in my lab. For Microsoft's full list of codes, see [Troubleshoot Windows device enrollment errors](https://learn.microsoft.com/en-us/troubleshoot/mem/intune/device-enrollment/troubleshoot-windows-enrollment-errors).
+
+| What the user saw | Where | What told it apart | Part |
+|---|---|---|---|
+| `invalid_client`, "we can't connect to the URL for your organization's MDM terms of use" | OOBE | The user had never had an Intune licence | [1](intune-enrollment-atlas-part-1-unlicensed-user.md) |
+| No error | OOBE finishes, the device is in Entra but not in Intune | The user is outside the MDM user scope | [2](intune-enrollment-atlas-part-2-mdm-user-scope.md) |
+| 80180014, "This feature is not supported" | OOBE | Enrollment failures report says "Device platform blocked" | [3](intune-enrollment-atlas-part-3-platform-restriction.md) |
+| 801c03ed, server message "Administrator policy does not allow user ... to device join" | OOBE | Entra join limited to selected users, no device object | [4](intune-enrollment-atlas-part-4-entra-join-restricted.md) |
+| 80180014 at OOBE, or -2145910764 from Settings | OOBE or Settings | Enrollment failures report says "Device cannot be enrolled as personal" | [5](intune-enrollment-atlas-part-5-block-personal-windows.md) |
+| 0x80192EE7 (-2145833241), "Device management could not be enabled" | Settings > Accounts > Access work or school > Connect | The user is in the WIP user scope | [6](intune-enrollment-atlas-part-6-wip-user-scope.md) |
+
 Tested a failure I haven't covered, or seen a different result? Tell me on LinkedIn and I'll try it in the lab.
 
 ---

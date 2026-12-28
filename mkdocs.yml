@@ -12,8 +12,7 @@ theme:
   language: en
   logo: assets/logo.svg
   favicon: assets/logo.svg
-  # Clean, native-feeling humanist sans (like scloud.work's Segoe UI) but a distinct
-  # typeface, so the site reads similarly without looking identical.
+  # Clean, native-feeling humanist sans.
   font: false   # self-hosted Inter/JetBrains Mono via extra.css — no Google Fonts (privacy + CWV)
   icon:
     repo: fontawesome/brands/github
@@ -52,6 +51,7 @@ hooks:
   - hooks/og_banner.py
   - hooks/tag_feed.py
   - hooks/post_extras.py
+  - hooks/series_nav.py
   - hooks/lastmod.py
 
 extra_css:

@@ -16,6 +16,10 @@ tags:
   - Intune
   - Windows enrollment
   - Microsoft Entra
+series: enrollment-atlas
+series_part: 2
+series_short: "Outside the MDM user scope"
+series_result: "Joined Entra, never enrolled, no error"
 ---
 
 # Device in Entra but not in Intune? Check the MDM user scope
