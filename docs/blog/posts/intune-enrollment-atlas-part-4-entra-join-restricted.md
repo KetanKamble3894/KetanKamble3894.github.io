@@ -16,6 +16,10 @@ tags:
   - Intune
   - Windows enrollment
   - Microsoft Entra
+series: enrollment-atlas
+series_part: 4
+series_short: "Entra join limited to selected users"
+series_result: "801c03ed, no device object"
 ---
 
 # Error 801c03ed at OOBE: when Entra join is limited to selected users

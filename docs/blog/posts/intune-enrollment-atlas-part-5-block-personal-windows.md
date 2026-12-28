@@ -16,6 +16,10 @@ tags:
   - Intune
   - Windows enrollment
   - Windows Autopilot
+series: enrollment-atlas
+series_part: 5
+series_short: "Personal Windows devices blocked"
+series_result: "80180014, enrolled once registered in Autopilot"
 ---
 
 # Intune "block personal" blocked my Entra join until Autopilot

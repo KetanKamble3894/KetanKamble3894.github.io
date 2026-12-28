@@ -15,6 +15,10 @@ tags:
   - Intune
   - Windows enrollment
   - Microsoft Entra
+series: enrollment-atlas
+series_part: 6
+series_short: "Leftover WIP user scope"
+series_result: "0x80192EE7 on Connect from Settings"
 ---
 
 # 0x80192EE7 on Connect: a leftover WIP scope in Intune

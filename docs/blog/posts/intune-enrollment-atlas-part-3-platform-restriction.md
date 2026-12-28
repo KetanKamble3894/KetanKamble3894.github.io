@@ -16,6 +16,10 @@ tags:
   - Intune
   - Windows enrollment
   - Microsoft Entra
+series: enrollment-atlas
+series_part: 3
+series_short: "Windows platform restriction"
+series_result: "80180014, Entra join undone 5 seconds later"
 ---
 
 # Intune error 80180014 at OOBE: what a Windows platform block does
