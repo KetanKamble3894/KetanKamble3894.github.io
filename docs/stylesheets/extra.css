@@ -246,6 +246,9 @@ html { font-size: 118.75%; }
   font-size: .75rem; font-weight: 600; color: var(--md-default-fg-color--light); text-decoration: none;
   transition: border-color .15s, color .15s, background .15s;
 }
+/* markdown wraps the chips in a <p>; make that the flex row so chips never split or overlap on phones */
+.topic-chips > p { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: 0; }
+.topic-chips .topic-chip { display: inline-block; white-space: nowrap; }
 .topic-chips .topic-chip:hover { border-color: var(--md-accent-fg-color); color: var(--md-accent-fg-color); background: color-mix(in srgb, var(--md-accent-fg-color) 8%, transparent); }
 /* newsletter block sits centered under the intro on the blog home */
 .md-content__inner:has(.md-post--excerpt) .nl { max-width: 46rem; margin-left: auto; margin-right: auto; }
