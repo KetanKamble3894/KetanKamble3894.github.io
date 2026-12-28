@@ -281,6 +281,11 @@ html { font-size: 118.75%; }
 .post-author .pa-bio { font-size: .82rem; color: var(--md-default-fg-color--light); margin: .5rem 0 .6rem; line-height: 1.5; }
 .post-author .pa-links { display: flex; gap: 1.1rem; font-size: .8rem; font-weight: 600; }
 .post-author .pa-links a { color: var(--md-primary-fg-color); }
+/* phones: links wrap as whole words, and the photo takes less width so the bio column isn't squeezed */
+.post-author .pa-links { flex-wrap: wrap; row-gap: .3rem; }
+.post-author .pa-links a { white-space: nowrap; }
+.post-author .pa-body { min-width: 0; }
+@media (max-width: 600px) { .post-author { flex-direction: column; gap: .7rem; padding: 1rem; } .post-author .pa-photo { width: 56px; height: 56px; } }
 
 /* ============ About page ============ */
 .about-hero{display:flex;gap:1.8rem;align-items:center;flex-wrap:wrap;margin:.5rem 0 1.6rem}
