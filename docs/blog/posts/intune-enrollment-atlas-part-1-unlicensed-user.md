@@ -1,5 +1,5 @@
 ---
-title: "Can an unlicensed user enroll in Intune? My lab says it depends"
+title: "Can an unlicensed user enroll a device into Intune?"
 title_suffix: false
 description: "Can an unlicensed user enroll in Intune? In my lab, two users whose licence was removed enrolled at OOBE and got BitLocker. A never-licensed user was blocked."
 date:
