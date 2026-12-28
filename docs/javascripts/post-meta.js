@@ -2,7 +2,7 @@
  * Editorial byline for blog posts.
  * Material renders a post's date / reading-time / category into the left
  * sidebar. This clones those items (icon + text) into a single compact row
- * placed directly under the post H1 — the scloud.work-style masthead —
+ * placed directly under the post H1, as a compact masthead,
  * without duplicating any data or touching the template. Progressive
  * enhancement: with JS off, the meta still lives in the sidebar.
  */
