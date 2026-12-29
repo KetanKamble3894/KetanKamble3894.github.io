@@ -147,7 +147,7 @@ Setting the WIP user scope to None. The same Connect then registered the device 
 
 ## Next part
 
-That's the sixth failure in this series. The [series page](intune-enrollment-atlas.md) lists all of them.
+[Part 7](intune-enrollment-atlas-part-7-ca-require-compliant.md): a Conditional Access policy that requires a compliant device, with no exclusion for Intune enrollment.
 
 ## Sources
 
