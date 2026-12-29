@@ -4,7 +4,7 @@ title_suffix: false
 description: "Intune Windows enrollment failures I reproduced in my lab, one cause per part, with what the screen, the event logs and the portal showed for each."
 date:
   created: 2026-12-23
-  updated: 2026-12-27
+  updated: 2026-12-29
 slug: intune-enrollment-atlas
 tested: lab-tenant
 draft: false
@@ -19,7 +19,7 @@ tags:
 
 # Windows enrollment atlas: I break Intune enrollment on purpose
 
-![Banner: Windows enrollment atlas. I break Intune enrollment on purpose in my lab, one cause per part, and record what the screen, the event logs and the portal show. Part 1: unlicensed user, Part 2: MDM user scope, Part 3: platform block, Part 4: Entra join limited, Part 5: personal block, Part 6: WIP user scope](../../assets/img/banners/intune-enrollment-atlas.webp){ .post-cover width="1200" height="630" fetchpriority=high }
+![Banner: Windows enrollment atlas. I break Intune enrollment on purpose in my lab, one cause per part, and record what the screen, the event logs and the portal show. Part 1: unlicensed user, Part 2: MDM user scope, Part 3: platform block, Part 4: Entra join limited, Part 5: personal block, Part 6: WIP user scope, Part 7: require compliant CA](../../assets/img/banners/intune-enrollment-atlas.webp){ .post-cover width="1200" height="630" fetchpriority=high }
 
 When Windows enrollment fails, the error on the user's screen rarely names the real cause, and the docs list error codes without showing you what each failure looks like end to end. So I'm breaking enrollment on purpose in my lab tenant, one cause per post, and writing down what I actually see.
 
@@ -48,6 +48,7 @@ Each part says what Microsoft's docs say should happen, what happened in my lab,
 | 4 | [801c03ed at OOBE - Entra join limited to selected users](intune-enrollment-atlas-part-4-entra-join-restricted.md) | Live |
 | 5 | [Block personal Windows devices - Entra join blocked until Autopilot](intune-enrollment-atlas-part-5-block-personal-windows.md) | Live |
 | 6 | [0x80192EE7 on Connect - leftover WIP user scope](intune-enrollment-atlas-part-6-wip-user-scope.md) | Live |
+| 7 | [Require compliant device CA policy, no exclusion](intune-enrollment-atlas-part-7-ca-require-compliant.md) | Live |
 
 ## Errors I've reproduced
 
@@ -61,6 +62,7 @@ The same code can come from different causes, so the third column is what told t
 | 801c03ed, server message "Administrator policy does not allow user ... to device join" | OOBE | Entra join limited to selected users, no device object | [4](intune-enrollment-atlas-part-4-entra-join-restricted.md) |
 | 80180014 at OOBE, or -2145910764 from Settings | OOBE or Settings | Enrollment failures report says "Device cannot be enrolled as personal" | [5](intune-enrollment-atlas-part-5-block-personal-windows.md) |
 | 0x80192EE7 (-2145833241), "Device management could not be enabled" | Settings > Accounts > Access work or school > Connect | The user is in the WIP user scope | [6](intune-enrollment-atlas-part-6-wip-user-scope.md) |
+| No error, enrolled anyway | Settings > Accounts > Access work or school > Connect | Sign-in log showed the policy as Failure. Same policy blocked office.com in Edge InPrivate with 53000 (device state Unregistered). | [7](intune-enrollment-atlas-part-7-ca-require-compliant.md) |
 
 Tested a failure I haven't covered, or seen a different result? Tell me on LinkedIn and I'll try it in the lab.
 
