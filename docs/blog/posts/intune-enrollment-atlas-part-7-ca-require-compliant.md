@@ -159,7 +159,7 @@ Office.com in Edge InPrivate: error 53000, device state Unregistered.
 
 ## Next part
 
-That's the seventh part of this series. The [series page](intune-enrollment-atlas.md) lists all of them.
+[Part 8](intune-enrollment-atlas-part-8-device-limit-80180013.md): 0x80180013 when the user is over their Intune device limit.
 
 ## Sources
 
