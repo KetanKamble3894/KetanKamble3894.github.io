@@ -61,7 +61,7 @@ At 21:15 I did the same on the second VM:
 
 ![Device management could not be enabled. Error code -2145910765. The account has too many devices enrolled to Mobile Device Management (MDM)](../../assets/img/media/atlas-8-03-error.webp)
 
-Error code -2145910765 is the decimal form of **0x80180013**. The message is clear about the cause this time, which isn't true of every enrollment error in this series.
+Error code -2145910765 is the signed decimal form of **0x80180013**. The message is clear about the cause this time, which isn't true of every enrollment error in this series.
 
 ## What Windows logged
 
@@ -95,7 +95,7 @@ Opening the row gives the reason and the recommended steps:
 
 ![Enrollment failure details: The user attempted to enroll more devices than maximum allowed. Recommended steps include raw \n\t characters](../../assets/img/media/atlas-8-08-failure-details.webp)
 
-"The user attempted to enroll more devices than maximum allowed." The recommended steps are useful, but in my tenant they showed literal `\n\t` characters in the text, so read past those.
+"The user attempted to enroll more devices than maximum allowed." The recommended steps are useful, but in my tenant they showed literal `\n` and `\n\t` characters in the text, so read past those.
 
 ## The fix, and the wait
 
@@ -125,7 +125,7 @@ The Intune support team also has a [support tip on device cap reached](https://t
 
 ## What I haven't tested
 
-Fixing it by deleting or unenrolling an old device instead of raising the limit, the Entra device quota, Entra join at OOBE, Windows Autopilot, device enrollment manager accounts, and mobile platforms. I also didn't test how stale records from failed attempts count toward the limit. If you've seen any of these behave differently, tell me on LinkedIn.
+Fixing it by deleting or unenrolling an old device instead of raising the limit, the Entra device quota, Entra join at OOBE, Windows Autopilot, device enrollment manager accounts, co-managed, Group Policy and bulk enrollments, and mobile platforms. I also didn't test how stale records from failed attempts count toward the limit. If you've seen any of these behave differently, tell me on LinkedIn.
 
 ## Questions people ask
 
@@ -146,7 +146,7 @@ Microsoft says no, and it points to a hard limit in Microsoft Entra ID for those
 
 ## Next part
 
-That's the eighth part of this series. The [series page](intune-enrollment-atlas.md) lists all of them.
+[Part 9](intune-enrollment-atlas-part-9-entra-device-quota-801c000e.md): "We couldn't sign you in" and 0x801c000e when the user is at the Entra device quota.
 
 ## Sources
 
