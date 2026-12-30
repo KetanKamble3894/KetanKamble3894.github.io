@@ -19,7 +19,7 @@ tags:
 
 # Windows enrollment atlas: I break Intune enrollment on purpose
 
-![Banner: Windows enrollment atlas. I break Intune enrollment on purpose in my lab, one cause per part, and record what the screen, the event logs and the portal show. Part 1: unlicensed user, Part 2: MDM user scope, Part 3: platform block, Part 4: Entra join limited, Part 5: personal block, Part 6: WIP user scope, Part 7: require compliant CA, Part 8: device limit](../../assets/img/banners/intune-enrollment-atlas.webp){ .post-cover width="1200" height="630" fetchpriority=high }
+![Banner: Windows enrollment atlas. I break Intune enrollment on purpose in my lab, one cause per part, and record what the screen, the event logs and the portal show. Part 1: unlicensed user, Part 2: MDM user scope, Part 3: platform block, Part 4: Entra join limited, Part 5: personal block, Part 6: WIP user scope, Part 7: require compliant CA, Part 8: device limit, Part 9: Entra device quota](../../assets/img/banners/intune-enrollment-atlas.webp){ .post-cover width="1200" height="630" fetchpriority=high }
 
 When Windows enrollment fails, the error on the user's screen rarely names the real cause, and the docs list error codes without showing you what each failure looks like end to end. So I'm breaking enrollment on purpose in my lab tenant, one cause per post, and writing down what I actually see.
 
@@ -50,6 +50,7 @@ Each part says what Microsoft's docs say should happen, what happened in my lab,
 | 6 | [0x80192EE7 on Connect - leftover WIP user scope](intune-enrollment-atlas-part-6-wip-user-scope.md) | Live |
 | 7 | [Require compliant device CA policy, no exclusion](intune-enrollment-atlas-part-7-ca-require-compliant.md) | Live |
 | 8 | [0x80180013 on Connect - user over the Intune device limit](intune-enrollment-atlas-part-8-device-limit-80180013.md) | Live |
+| 9 | [0x801C000E behind "We couldn't sign you in" - user at the Entra device quota](intune-enrollment-atlas-part-9-entra-device-quota-801c000e.md) | Live |
 
 ## Errors I've reproduced
 
@@ -64,7 +65,8 @@ The same code can come from different causes, so the third column is what told t
 | 80180014 at OOBE, or -2145910764 from Settings | OOBE or Settings | Enrollment failures report says "Device cannot be enrolled as personal" | [5](intune-enrollment-atlas-part-5-block-personal-windows.md) |
 | 0x80192EE7 (-2145833241), "Device management could not be enabled" | Settings > Accounts > Access work or school > Connect | The user is in the WIP user scope | [6](intune-enrollment-atlas-part-6-wip-user-scope.md) |
 | No error, enrolled anyway | Settings > Accounts > Access work or school > Connect | Sign-in log showed the policy as Failure. Same policy blocked office.com in Edge InPrivate with 53000 (device state Unregistered). | [7](intune-enrollment-atlas-part-7-ca-require-compliant.md) |
-| -2145910765 (0x80180013), 'The account has too many devices enrolled to MDM' | Settings > Accounts > Access work or school > Connect | The user is over their Intune device limit (Intune report: Device cap reached) | [8](intune-enrollment-atlas-part-8-device-limit-80180013.md) |
+| -2145910765 (0x80180013), "The account has too many devices enrolled to Mobile Device Management (MDM)" | Settings > Accounts > Access work or school > Connect | The user is over their Intune device limit (Intune report: Device cap reached) | [8](intune-enrollment-atlas-part-8-device-limit-80180013.md) |
+| -894697458 (0xCAAC000E), "We couldn't sign you in", DeviceCapReached; event 204 0x801c000e | Settings > Accounts > Access work or school > Connect | The user is at the Entra maximum number of devices per user | [9](intune-enrollment-atlas-part-9-entra-device-quota-801c000e.md) |
 
 Tested a failure I haven't covered, or seen a different result? Tell me on LinkedIn and I'll try it in the lab.
 
