@@ -4,7 +4,7 @@ title_suffix: false
 description: "Intune Windows enrollment failures I reproduced in my lab, one cause per part, with what the screen, the event logs and the portal showed for each."
 date:
   created: 2026-12-23
-  updated: 2026-12-30
+  updated: 2027-01-01
 slug: intune-enrollment-atlas
 tested: lab-tenant
 draft: false
@@ -19,7 +19,7 @@ tags:
 
 # Windows enrollment atlas: I break Intune enrollment on purpose
 
-![Banner: Windows enrollment atlas. I break Intune enrollment on purpose in my lab, one cause per part, and record what the screen, the event logs and the portal show. Part 1: unlicensed user, Part 2: MDM user scope, Part 3: platform block, Part 4: Entra join limited, Part 5: personal block, Part 6: WIP user scope, Part 7: require compliant CA, Part 8: device limit, Part 9: Entra device quota](../../assets/img/banners/intune-enrollment-atlas.webp){ .post-cover width="1200" height="630" fetchpriority=high }
+![Banner: Windows enrollment atlas. I break Intune enrollment on purpose in my lab, one cause per part, and record what the screen, the event logs and the portal show. Part 1: unlicensed user, Part 2: MDM user scope, Part 3: platform block, Part 4: Entra join limited, Part 5: personal block, Part 6: WIP user scope, Part 7: require compliant CA, Part 8: device limit, Part 9: Entra device quota, Part 10: MDM-only outside scope](../../assets/img/banners/intune-enrollment-atlas.webp){ .post-cover width="1200" height="630" fetchpriority=high }
 
 When Windows enrollment fails, the error on the user's screen rarely names the real cause, and the docs list error codes without showing you what each failure looks like end to end. So I'm breaking enrollment on purpose in my lab tenant, one cause per post, and writing down what I actually see.
 
@@ -51,6 +51,7 @@ Each part says what Microsoft's docs say should happen, what happened in my lab,
 | 7 | [Require compliant device CA policy, no exclusion](intune-enrollment-atlas-part-7-ca-require-compliant.md) | Live |
 | 8 | [0x80180013 on Connect - user over the Intune device limit](intune-enrollment-atlas-part-8-device-limit-80180013.md) | Live |
 | 9 | [0x801C000E behind "We couldn't sign you in" - user at the Entra device quota](intune-enrollment-atlas-part-9-entra-device-quota-801c000e.md) | Live |
+| 10 | [Outside the MDM user scope, MDM-only still enrolled](intune-enrollment-atlas-part-10-mdm-only-outside-scope.md) | Live |
 
 ## Errors I've reproduced
 
@@ -67,6 +68,7 @@ The same code can come from different causes, so the third column is what told t
 | No error, enrolled anyway | Settings > Accounts > Access work or school > Connect | Sign-in log showed the policy as Failure. Same policy blocked office.com in Edge InPrivate with 53000 (device state Unregistered). | [7](intune-enrollment-atlas-part-7-ca-require-compliant.md) |
 | -2145910765 (0x80180013), "The account has too many devices enrolled to Mobile Device Management (MDM)" | Settings > Accounts > Access work or school > Connect | The user is over their Intune device limit (Intune report: Device cap reached) | [8](intune-enrollment-atlas-part-8-device-limit-80180013.md) |
 | -894697458 (0xCAAC000E), "We couldn't sign you in", DeviceCapReached; event 204 0x801c000e | Settings > Accounts > Access work or school > Connect | The user is at the Entra maximum number of devices per user | [9](intune-enrollment-atlas-part-9-entra-device-quota-801c000e.md) |
+| "We couldn't auto-discover a management endpoint matching the username entered" | Settings > Accounts > Access work or school > Enroll only in device management | Not the MDM user scope: a user outside it still enrolled once the enrollment URL was typed in | [10](intune-enrollment-atlas-part-10-mdm-only-outside-scope.md) |
 
 Tested a failure I haven't covered, or seen a different result? Tell me on LinkedIn and I'll try it in the lab.
 

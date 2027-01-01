@@ -145,7 +145,7 @@ In my lab, raising Entra ID > Devices > Device settings > Maximum number of devi
 
 ## Next part
 
-That's the ninth part of this series. The [series page](intune-enrollment-atlas.md) lists all of them.
+[Part 10](intune-enrollment-atlas-part-10-mdm-only-outside-scope.md): outside the MDM user scope, Enroll only in device management still enrolled once the URL was typed in.
 
 ## Sources
 
