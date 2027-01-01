@@ -265,6 +265,9 @@ html { font-size: 118.75%; }
   min-height: 3.6em;
 }
 
+/* cards show only the first text paragraph of the excerpt, so every card is the same height */
+.md-post--excerpt .md-post__content > p:not(:has(> img)) ~ p:not(:has(> img)) { display: none; }
+
 /* ============ FIX: card title is <h2> with a.toclink (not h1) ============ */
 .md-post--excerpt .md-post__content h2 {
   font-size: 1.1rem !important; font-weight: 750 !important; line-height: 1.3 !important;
