@@ -3,7 +3,7 @@ title: "How to block Windows 11 Cloud rebuild with Intune (0x80070422)"
 title_suffix: false
 description: "Block Windows 11 Cloud rebuild with an Intune custom profile: the two OMA-URIs, the 0x80070422 error users get, and what came back after a real rebuild."
 date:
-  created: 2027-01-02
+  created: 2027-01-01
 slug: intune-block-cloud-rebuild
 tested: lab-tenant
 draft: false
