@@ -125,7 +125,7 @@ The Intune support team also has a [support tip on device cap reached](https://t
 
 ## What I haven't tested
 
-Fixing it by deleting or unenrolling an old device instead of raising the limit, the Entra device quota, Entra join at OOBE, Windows Autopilot, device enrollment manager accounts, co-managed, Group Policy and bulk enrollments, and mobile platforms. I also didn't test how stale records from failed attempts count toward the limit. If you've seen any of these behave differently, tell me on LinkedIn.
+Fixing it by deleting or unenrolling an old device instead of raising the limit, the Entra device quota (tested in [part 9](intune-enrollment-atlas-part-9-entra-device-quota-801c000e.md)), Entra join at OOBE, Windows Autopilot, device enrollment manager accounts, co-managed, Group Policy and bulk enrollments, and mobile platforms. I also didn't test how stale records from failed attempts count toward the limit. If you've seen any of these behave differently, tell me on LinkedIn.
 
 ## Questions people ask
 
