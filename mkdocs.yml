@@ -2,7 +2,7 @@ site_name: Ketan Kamble
 site_description: Intune, Entra and Microsoft Graph scripts and notes from a personal lab, and what the portal does underneath.
 site_url: https://ketankamble.com/
 site_author: Ketan Kamble
-copyright: "© 2026 Ketan Kamble · Independent content."
+copyright: "© 2026-{year} Ketan Kamble · Independent content."
 
 edit_uri: ""
 
@@ -53,6 +53,7 @@ hooks:
   - hooks/post_extras.py
   - hooks/series_nav.py
   - hooks/lastmod.py
+  - hooks/copyright_year.py
 
 extra_css:
   - stylesheets/extra.css
