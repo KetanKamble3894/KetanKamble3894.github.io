@@ -28,11 +28,11 @@ Microsoft documents the settings. I wanted to see it for myself, so in my lab I 
 
 <!-- more -->
 
-**Short version, from my lab:**
+Short version, from my lab:
 
 - An Intune custom profile with EnableLocalRebuild and EnableCustomRebuild set to False blocked Cloud rebuild, from Settings and from the recovery menu.
 - The **Rebuild PC** button stayed active. Windows asked for an admin and a restart first, and only then showed error 0x80070422.
-- I removed the assignment, synced once, and Cloud rebuild worked again.
+- I removed the assignment, synced once, and Cloud rebuild was offered again.
 - After a real rebuild, the Autopilot PC came back as the same Entra device, with its app. It had a new name, a new Intune device ID and a second BitLocker key.
 - On Windows 11 Enterprise Evaluation, Cloud rebuild failed with 0x8000FFFF. If your lab uses that ISO, [read this part first](#cloud-rebuild-error-0x8000ffff-on-the-evaluation-edition).
 
@@ -55,7 +55,7 @@ The settings do exist in Windows, in the Recovery CSP, and Microsoft's [Cloud re
 
 ![Intune custom profile with EnableLocalRebuild and EnableCustomRebuild, both Boolean](../../assets/img/media/cloud-rebuild-02-custom-profile.webp)
 
-EnableLocalRebuild covers reinstalling the build that's on the PC, which is what the button does. EnableCustomRebuild covers a rebuild to another build that an admin picks. I set both, so I can't tell you what each one does alone.
+Microsoft says EnableLocalRebuild covers reinstalling the build that's on the PC, and EnableCustomRebuild a rebuild to another build that an admin picks. I set both, so I can't tell you what each one does alone.
 
 One limit to know about: blocking this way worked for me, but Microsoft says *starting* a rebuild from a custom OMA-URI profile isn't supported yet.
 
@@ -117,11 +117,11 @@ That's the work sign-in, and nobody had touched the PC. It was already registere
 
 Some of this can catch you later.
 
-**The name changed.** My Autopilot profile has no name template, so Windows made up a new one. If your scripts or reports go by computer name, they lose the PC.
+The name changed. My Autopilot profile has no name template, so Windows made up a new one. If your scripts or reports go by computer name, they lose the PC.
 
-**There are two BitLocker keys now.** Entra kept the old one and added the new one. After the rebuild the PC itself listed only the new key ID, so match the key ID on the recovery screen before you read a key to anybody. I looked at what Entra keeps of BitLocker keys after an Intune delete in [an earlier post](intune-delete-bitlocker-entra-soft-delete.md).
+There are two BitLocker keys now. Entra kept the old one and added the new one. After the rebuild the PC itself listed only the new key ID, so match the key ID on the recovery screen before you read a key to anybody. I looked at what Entra keeps of BitLocker keys after an Intune delete in [an earlier post](intune-delete-bitlocker-entra-soft-delete.md).
 
-![BitLocker recovery keys in Intune: two key IDs for the same device, both operating system drive](../../assets/img/media/cloud-rebuild-10-two-bitlocker-keys.webp)
+![BitLocker recovery keys in Intune: two key IDs for the same device, both operating system drives](../../assets/img/media/cloud-rebuild-10-two-bitlocker-keys.webp)
 
 Encryption also took a few minutes on this small VM. Five minutes after the desktop appeared, BitLocker was still encrypting and protection was off. I checked again less than three minutes later and it was on.
 
@@ -131,7 +131,7 @@ The app came back without any help:
 
 ## Cloud rebuild error 0x8000FFFF on the Evaluation edition
 
-My first run failed. The VM had Windows 11 Enterprise Evaluation, the ISO many people use for labs. Cloud rebuild offered it, I clicked **Erase and install**, and 46 seconds later:
+My first run failed. The VM had Windows 11 Enterprise Evaluation, the ISO many people use for labs. Cloud rebuild was offered, I clicked **Erase and install**, and 46 seconds later:
 
 ![Cloud rebuild failed. Error occurred during Rebuild. Error code 0x8000FFFF](../../assets/img/media/cloud-rebuild-12-evaluation-0x8000ffff.webp)
 
