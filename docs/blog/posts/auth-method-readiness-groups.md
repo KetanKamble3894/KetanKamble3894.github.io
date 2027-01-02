@@ -183,6 +183,7 @@ Not by default. It starts as a dry run, and when you turn that off it only chang
 
 - [MC1426371](https://mc.merill.net/message/MC1426371), Passkeys by default and retirement of Microsoft-provided SMS and voice (message center)
 - [SMS and voice retirement](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement) and its [FAQ](https://learn.microsoft.com/en-us/entra/identity/authentication/concept-sms-voice-retirement-faq) (Microsoft Learn, the authoritative dates)
+- [Migrate SMS and voice users to Microsoft Authenticator passwordless phone sign-in](https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-migrate-sms-voice-passwordless-phone-sign-in) (Microsoft Learn, if you pick phone sign-in instead of passkeys)
 - [MC1519855](https://mc.merill.net/message/MC1519855), Choose your own telephony provider for SMS and voice (message center)
 - [MC1459133](https://mc.merill.net/message/MC1459133), Passkey support for B2B users, including the internal-guest rollout dates (message center)
 - [Entra SMS/Voice Policy Scanner](https://github.com/microsoft/entra-sms-voice-usage-analyzer), `entra-sms-voice-usage-analyzer` (Microsoft, a read-only scanner of your SMS and voice policy scope)

@@ -162,7 +162,7 @@ No. A guest with any Entra role assignment, or in a restricted administrative un
 Microsoft's docs say 20 per tenant in one place and 10 per subject type in another. I'd plan for 10.
 
 **Can I manage guest lifecycle policies with Microsoft Graph?**
-Yes. They're the guestLifecyclePolicy type under /identityGovernance/lifecycleWorkflows/lifecyclePolicies in Graph v1.0. Reading them needs LifecyclePolicies-Guests.Read.All and a role such as Global Reader.
+Yes. They're the guestLifecyclePolicy type under /identityGovernance/lifecycleWorkflows/lifecyclePolicies in Graph v1.0. With delegated access, as in my script, reading them needs LifecyclePolicies-Guests.Read.All and a role such as Global Reader. Microsoft's Graph docs say app-only access works with the application permission alone, with no directory role.
 
 ## Sources
 
@@ -239,7 +239,7 @@ Yes. They're the guestLifecyclePolicy type under /identityGovernance/lifecycleWo
       "name": "Can I manage guest lifecycle policies with Microsoft Graph?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. They're the guestLifecyclePolicy type under /identityGovernance/lifecycleWorkflows/lifecyclePolicies in Graph v1.0. Reading them needs LifecyclePolicies-Guests.Read.All and a role such as Global Reader."
+        "text": "Yes. They're the guestLifecyclePolicy type under /identityGovernance/lifecycleWorkflows/lifecyclePolicies in Graph v1.0. With delegated access, as in my script, reading them needs LifecyclePolicies-Guests.Read.All and a role such as Global Reader. Microsoft's Graph docs say app-only access works with the application permission alone, with no directory role."
       }
     }
   ]
